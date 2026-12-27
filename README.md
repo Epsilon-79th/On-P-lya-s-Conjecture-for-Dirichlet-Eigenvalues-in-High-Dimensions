@@ -4,31 +4,39 @@
 
 *The authors are listed in alphabetical order by surname.*
 
-[Read the preprint (PDF)](main.pdf)
+[Read the preprint (PDF)](main.pdf) · [LaTeX source](main.tex)
 
-For an open set $\Omega\subset\mathbb{R}^n$ of finite positive measure, let $\lambda_j(\Omega)$ denote the Dirichlet eigenvalues, counted with multiplicity. We study the best constant in Pólya’s conjectured lower bound for Dirichlet eigenvalues in dimension $n$
+## Main results
 
-$$
-c_n=\inf_{\Omega,\,j\ge1}\frac{\lambda_j(\Omega)}{4\pi^2\left(j/(\omega_n|\Omega|)\right)^{2/n}},
-$$
+We prove **two limsup-type upper bounds** on $1-c_n$ as $n\to\infty$. Here $c_n$ is the best constant in Pólya’s conjectured lower bound for individual Dirichlet eigenvalues. Both estimates are uniform over all open sets of finite positive measure and all eigenvalue indices.
 
-where $\omega_n$ is the volume of the unit ball. The infimum is taken over all open sets of finite positive measure and all positive indices. Pólya’s conjecture asserts that $c_n=1$. We prove that, as $n$ tends to infinity,
+For an open set $\Omega\subset\mathbb{R}^n$ of finite positive measure, let $\lambda_j(\Omega)$ be its $j$th Dirichlet eigenvalue, counted with multiplicity. We define
 
 $$
-0\le 1-c_n=O\left(n^{-137/81}(\log n)^{-25/81}\right).
+c_n=\inf_{\Omega,\,j\ge1}\frac{\lambda_j(\Omega)}{4\pi^2\left(j/(\omega_n|\Omega|)\right)^{2/n}}.
 $$
 
-A separate heat trace argument gives the explicit bound
+Here $\omega_n$ is the volume of the unit ball in $\mathbb{R}^n$. Pólya’s conjecture asserts that $c_n=1$ in every dimension.
+
+**Explicit bound (Theorem 1.1).** A dimension-independent estimate for the derivative of the normalized heat trace gives
 
 $$
-\limsup_{n\to\infty}n^{3/2}(\log n)^{1/2}(1-c_n)<7.93846.
+\limsup_{n\to\infty} n^{3/2}(\log n)^{1/2}(1-c_n)
+\le \frac{8\pi}{3}\sqrt{\frac{M}{2}}<7.93846,
+\qquad M=\frac{26765}{14904}.
 $$
 
-The stronger estimate uses a fourth-moment bound for pairs of eigenvalues. In particular, $n^{3/2}(\log n)^{1/2}(1-c_n)$ tends to zero.
+**Stronger rate (Theorem 1.2).** A fourth-moment estimate for pairs of eigenvalues yields
+
+$$
+\limsup_{n\to\infty} n^{137/81}(\log n)^{25/81}(1-c_n)<\infty.
+$$
+
+In particular, $n^{3/2}(\log n)^b(1-c_n)\to 0$ for every fixed $b\in\mathbb{R}$.
 
 ## Author affiliations
 
-- **Chenhao Jin** — School of Mathematical Sciences, University of Science and Technology of China, Hefei, Anhui 230026, China.
+- **Chenhao Jin** — SKLMS, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, No. 55 Zhongguancun Donglu, Beijing 100190, China.
 - **Yifan Wang** — School of Statistics and Mathematics, Central University of Finance and Economics, Beijing 102206, China.
 - **Hehu Xie**
   - SKLMS, NCMIS, Institute of Computational Mathematics, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, No. 55 Zhongguancun Donglu, Beijing 100190, China.
