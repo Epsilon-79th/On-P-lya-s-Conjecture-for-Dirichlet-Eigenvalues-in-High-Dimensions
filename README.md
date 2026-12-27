@@ -1,6 +1,10 @@
 # On Pólya’s Conjecture for Dirichlet Eigenvalues in High Dimensions
 
-[Read the anonymous preprint (PDF)](main.pdf)
+**Chenhao Jin, Yifan Wang, and Hehu Xie**
+
+*The authors are listed in alphabetical order by surname.*
+
+[Read the preprint (PDF)](main.pdf)
 
 For an open set $\Omega\subset\mathbb{R}^n$ of finite positive measure, let $\lambda_j(\Omega)$ denote the Dirichlet eigenvalues, counted with multiplicity. We study the best constant in Pólya’s conjectured lower bound for Dirichlet eigenvalues in dimension $n$
 
@@ -21,6 +25,14 @@ $$
 $$
 
 The stronger estimate uses a fourth-moment bound for pairs of eigenvalues. In particular, $n^{3/2}(\log n)^{1/2}(1-c_n)$ tends to zero.
+
+## Author affiliations
+
+- **Chenhao Jin** — School of Mathematical Sciences, University of Science and Technology of China, Hefei, Anhui 230026, China.
+- **Yifan Wang** — School of Statistics and Mathematics, Central University of Finance and Economics, Beijing 102206, China.
+- **Hehu Xie**
+  - SKLMS, NCMIS, Institute of Computational Mathematics, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, No. 55 Zhongguancun Donglu, Beijing 100190, China.
+  - School of Mathematical Sciences, University of Chinese Academy of Sciences, Beijing 100049, China.
 
 ## Reproducibility
 
