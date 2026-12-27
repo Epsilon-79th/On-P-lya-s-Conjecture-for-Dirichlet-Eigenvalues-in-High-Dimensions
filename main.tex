@@ -1,0 +1,1374 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries On P\'olya's Conjecture for Dirichlet Eigenvalues\\
+  in High Dimensions\par}
+\end{center}
+
+\begin{abstract}
+We study the best constant in P\'olya's conjectured lower bound for the eigenvalues of the Dirichlet Laplacian.
+For $n\ge2$, we define
+\begin{align*}
+  c_n:=\inf_{\Omega,\,j\ge1}
+  \frac{\lambda_j(\Omega)}{4\pi^2\left(j/(\omega_n|\Omega|)\right)^{2/n}}.
+\end{align*}
+The infimum runs over all open sets $\Omega\subset\R^n$ of finite positive measure and all indices $j\ge1$.
+Here $\lambda_j(\Omega)$ is the $j$th Dirichlet eigenvalue, counted with multiplicity, and $\omega_n$ is the volume of the unit ball.
+P\'olya's conjecture asserts that $c_n=1$.
+We prove estimates of the form
+$$
+  \limsup_{n\to\infty} n^\alpha(\log n)^\beta(1-c_n)<C.
+$$
+For $(\alpha,\beta)=(3/2,1/2)$, we may take $C=7.93846$.
+This estimate follows from a dimension-independent bound on the derivative of the normalized heat trace and Fourier inversion on an interval of length $O(\log n)$.
+A fourth-moment estimate for pairs of eigenvalues yields the stronger bound with $(\alpha,\beta)=(137/81,25/81)$ and an absolute constant $C$.
+\end{abstract}
+
+\noindent\textbf{Keywords} \enspace Dirichlet eigenvalues, P\'olya's conjecture, Berezin--Li--Yau inequality, Fourier inversion, commutator trace identities.
+
+\noindent\textbf{MSC 2020} \enspace 35P15, 35P20, 42B37.
+
+\section{Introduction}\label{sec:intro}
+
+We consider an open set $\Omega\subset\R^n$ of finite positive Lebesgue measure $V=|\Omega|$, with $n\ge2$.
+We denote the Dirichlet Laplacian on $\Omega$ by $L$ and list its eigenvalues in nondecreasing order, repeated according to multiplicity.
+For $j\ge1$, we denote the leading term in Weyl's law by
+\begin{align*}
+  W_j(\Omega):=4\pi^2\left(\frac{j}{\omega_n V}\right)^{2/n},
+  \qquad \omega_n=\frac{\pi^{n/2}}{\Gamma(n/2+1)}.
+\end{align*}
+Weyl's law~\cite{Weyl1912,SafarovVassiliev1997} gives $\lambda_j(\Omega)\sim W_j(\Omega)$ as $j\to\infty$.
+P\'olya's conjecture~\cite{Polya1954,Polya1961} asks whether $\lambda_j(\Omega)\ge W_j(\Omega)$ holds for every $\Omega$ and every $j\ge1$.
+The inequality holds for tiling domains~\cite{Polya1961}, Cartesian products with a P\'olya factor of dimension at least two~\cite{Laptev1997}, and Euclidean balls~\cite{FilonovLevitinPolterovichSher2023}.
+
+The best constant $c_n$ such that $\lambda_j(\Omega)\ge c_nW_j(\Omega)$ for every $\Omega$ and $j$ is
+\begin{align}
+\label{display:intro:cn}
+  c_n:=\inf_{\substack{\Omega\subset\R^n\ \text{open}\\0<|\Omega|<\infty}}
+       \inf_{j\ge1}\frac{\lambda_j(\Omega)}{W_j(\Omega)}.
+\end{align}
+Weyl's law implies $c_n\le1$.
+The Berezin--Li--Yau inequality~\cite{Berezin1972,LiYau1983} gives
+$$
+  j\lambda_j(\Omega)\ge\sum_{i=1}^j\lambda_i(\Omega)
+  \ge\frac{n}{n+2}\,jW_j(\Omega).
+$$
+Thus $0\le1-c_n\le2/(n+2)$.
+Geometric refinements of the Berezin--Li--Yau inequality appear in~\cite{Melas2003,GeisingerLaptevWeidl2011,FrankLarson2026}.
+For individual eigenvalues, Wang and Xie~\cite{WangXie2026a,WangXie2026b} improved the lower bound for $c_n$ by exploiting energy orthogonality and coupling scalar and vector Fourier projections.
+As we show in Section~\ref{sec:remarks}, their coefficient differs from one by a term of order $n^{-1}$.
+
+To estimate $1-c_n$, we introduce the eigenvalue counting function and its normalization for $E>0$
+\begin{align*}
+  p&:=n/2,\qquad k:=p+3,\qquad A:=(4\pi)^p/V,\\*
+  N(E)&:=\#\{i:\lambda_i(\Omega)<E\},\\*
+  \Ccal(E)&:=A\Gamma(p+1)E^{-p}N(E).
+\end{align*}
+Since $W_j(\Omega)^p=A\Gamma(p+1)j$, letting $E$ decrease to each eigenvalue gives $\sup_{E>0}\Ccal(E)=\sup_{j\ge1}(W_j(\Omega)/\lambda_j(\Omega))^p$.
+Dilation of $\Omega$ by $\sqrt{E/k}$ then gives
+\begin{align}
+\label{display:intro:count}
+\begin{aligned}
+  c_n^{-p}&=\sup_{\Omega,\,E>0}\Ccal(E)=\sup_\Omega\Ccal(k),\\
+  0\le1-c_n&\le \frac{1}{p}\log\left(\sup_\Omega\Ccal(k)\right).
+\end{aligned}
+\end{align}
+A fixed bound $\Ccal(k)\le C$ with $C>1$ gives only $1-c_n=O(n^{-1})$.
+We seek a bound tending to one uniformly in $\Omega$.
+For this purpose we retain the deficit in the heat trace.
+For $t>0$ we define
+\begin{align}
+\label{display:intro:deficit}
+  D(t):=1-At^p\tr e^{-tL},\qquad D:=D(1).
+\end{align}
+The derivative of \eqref{display:intro:deficit} controls the contribution near frequency zero in the Fourier inversion.
+\begin{theorem}\label{thm:explicit}
+The normalized heat trace deficit and the best constant $c_n$ satisfy the following estimates.
+\begin{enumerate}
+  \item[(i)] For every $n\ge1$, every open set $\Omega\subset\R^n$ of finite positive measure and every $t>0$, we have
+  \begin{align}
+  \label{display:intro:heat-deriv}
+    0\le tD'(t)\le M D(t),\qquad M:=\frac{26765}{14904}<1.79583.
+  \end{align}
+  \item[(ii)] The constant in \eqref{display:intro:cn} satisfies
+  \begin{align}
+  \label{display:intro:explicit-limsup}
+    \limsup_{n\to\infty} n^{3/2}(\log n)^{1/2}(1-c_n)
+    \le\frac{8\pi}{3}\sqrt{\frac{M}{2}}<7.93846.
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+A more precise estimate for pairs of eigenvalues near $k$ improves the power of $n$.
+\begin{theorem}\label{thm:power}
+The best constant $c_n$ in \eqref{display:intro:cn} satisfies
+\begin{align}
+\label{display:intro:power-limsup}
+  \limsup_{n\to\infty}n^{137/81}(\log n)^{25/81}(1-c_n)<\infty.
+\end{align}
+\end{theorem}
+By \eqref{display:intro:power-limsup}, we have $n^{3/2}(\log n)^b(1-c_n)\to0$ for every fixed $b\in\R$.
+We also obtain $n^{51/32}(\log n)^{13/32}(1-c_n)\to0$.
+Table~\ref{tab:prog} compares both estimates with earlier bounds.
+\begin{table}[!htbp]
+\centering
+\caption{Upper bounds for $\limsup_{n\to\infty} n^\alpha(\log n)^\beta(1-c_n)$.}
+\label{tab:prog}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Estimate & $\alpha$ & $\beta$ & Upper bound \\
+\midrule
+Berezin and Li--Yau~\cite{Berezin1972,LiYau1983} & $1$ & $0$ & $2$ \\
+Wang and Xie~\cite{WangXie2026b}, Section~\ref{sec:remarks} & $1$ & $0$ & $<1.13074$ \\
+Theorem~\ref{thm:explicit}(ii) & $3/2$ & $1/2$ & $<7.93846$ \\
+Theorem~\ref{thm:power} & $137/81$ & $25/81$ & Finite \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Section~\ref{sec:unit}, we reduce the counting problem to an increment of the normalized second Riesz mean.
+Coordinate commutator identities~\cite{HarrellStubbe1997,LevitinParnovski2002} express its derivative as a sum of nonnegative quadratic functions on intervals $[\lambda_i,\lambda_j]$ with $\lambda_i<\lambda_j$.
+Fourier inversion of a mixed Dirichlet and free heat trace controls increments on unit intervals.
+Section~\ref{sec:bw} estimates the mass of the endpoints in an interval of length $O(1/\log p)$.
+Section~\ref{sec:heat} proves \eqref{display:intro:heat-deriv} and uses it to obtain \eqref{display:intro:explicit-limsup}.
+In Section~\ref{sec:power}, we estimate the mass of pairs in smaller windows by a differential inequality for a fourth moment and sum over gap lengths to prove Theorem~\ref{thm:power}.
+Section~\ref{sec:remarks} quantifies the loss in the counting comparison.
+
+All logarithms are natural.
+The inner product $\ip{f}{g}=\int\overline f g$ is linear in the second argument.
+We use the Fourier transforms
+\begin{align*}
+  \widehat f(x)&:=\int_\R f(y)e^{-\ii xy}\dd y,\\*
+  \widehat u(\xi)&:=(2\pi)^{-p}\int_{\R^n}e^{-\ii x\cdot\xi}u(x)\dd x,
+  \qquad v:=|\xi|^2.
+\end{align*}
+Positive absolute constants $C$ and $c$ may change from line to line.
+
+\section{The Second Riesz Mean and Localization on Unit Intervals}\label{sec:unit}
+
+\subsection{Reduction to smooth open sets and a bound for the counting function}\label{subsec:unit:riesz}
+
+For every open set $\Omega$ of finite measure, the embedding $H_0^1(\Omega)\hookrightarrow L^2(\Omega)$ is compact.
+Indeed, the Fourier transform of the zero extension, restricted to $|\xi|\le R$, is a Hilbert--Schmidt operator from $L^2(\Omega)$ to $L^2(\{|\xi|\le R\})$.
+Plancherel's identity bounds the $L^2$ norm of the remaining part by $R^{-1}\|\nabla u\|_2$.
+For a smooth bounded exhaustion $\Omega_m\uparrow\Omega$, the min--max principle and the density of $C_c^\infty(\Omega)$ give $\lambda_i(\Omega_m)\downarrow\lambda_i(\Omega)$.
+Since $N(E)$ counts eigenvalues strictly below $E$, we have $N_{\Omega_m}(E)\uparrow N_\Omega(E)$.
+Together with $|\Omega_m|\uparrow V$, this allows us to restrict the supremum in~\eqref{display:intro:count} to smooth bounded open sets, possibly disconnected.
+
+Until we return to general open sets by exhaustion, we assume that $\Omega$ is smooth and bounded.
+We write $\lambda_i=\lambda_i(\Omega)$ and extend a real orthonormal eigenbasis $(u_i)$ of $L$ by zero to $\R^n$.
+Completeness and Plancherel's identity give
+\begin{align}
+\label{display:unit:plancherel}
+  \sum_i|\widehat u_i(\xi)|^2=\frac{V}{(2\pi)^n},
+  \qquad \int_{\R^n}|\widehat u_i|^2\dd\xi=1,
+  \qquad \int_{\R^n}v|\widehat u_i|^2\dd\xi=\lambda_i.
+\end{align}
+For $s>0$, we define the second Riesz mean and its normalization by
+\begin{align}
+\label{display:unit:riesz}
+  R_2(s):=\sum_i(s-\lambda_i)_+^2,
+  \qquad G(s):=\frac{A\Gamma(k)}{2s^{k-1}}R_2(s).
+\end{align}
+Applying Jensen's inequality to $(s-v)_+^2$ and $e^{-tv}$ in~\eqref{display:unit:plancherel} and integrating in polar coordinates, we obtain $0\le G(s)\le1$ and $0<D(t)<1$.
+The strict inequality $D(t)>0$ follows from the strict convexity of $e^{-tv}$.
+
+We express $G'$ as a sum of nonnegative terms and use its sign to bound $\Ccal(k)$ by a one-sided increment of $G$.
+For each pair of eigenfunctions, we define
+\begin{align*}
+  \delta_{ij}:=\lambda_j-\lambda_i,\qquad d_{ij}:=\ip{u_i}{\nabla u_j}.
+\end{align*}
+The random variable $Y_0$ has density $s^{k-1}e^{-s}/\Gamma(k)$ on $(0,\infty)$.
+
+\begin{lemma}\label{lem:gaps}
+For $i,j\ge1$ and $s,t>0$, we have
+\begin{align}
+  2d_{ij}&=\delta_{ij}\ip{u_i}{x u_j},
+  \qquad \sum_j|d_{ij}|^2=\lambda_i,
+  \qquad \sum_{j:\,\delta_{ij}\ne0}\frac{|d_{ij}|^2}{\delta_{ij}}=\frac p2,\label{display:unit:sum-rules}\\
+  G'(s)&=A\Gamma(k)s^{-k}\Phi(s),
+  \qquad \Phi(s):=\sum_{\lambda_i<\lambda_j}
+  \frac{(s-\lambda_i)_+(\lambda_j-s)_+}{\delta_{ij}}|d_{ij}|^2\ge0,\label{display:unit:gprime}\\
+  D(t)&=\E[1-G(Y_0/t)],
+  \qquad D'(1)=A\int_0^\infty e^{-s}\Phi(s)\dd s\ge0.\label{display:unit:gamma}
+\end{align}
+For $0<q\le1$, the normalized counting function satisfies
+\begin{align}
+\label{display:unit:comp}
+\begin{aligned}
+  \Ccal(k)&\le G(k+q)F_p(q)+\frac{2k^2(1+(p+2)q/k)}{(p+1)(p+2)q^2}
+  \left(G(k+q)-G(k)\right),\\
+  F_p(q)&:=2\int_0^1(1-u)\left(1+\frac{uq}{k}\right)^p\dd u
+  =1+\frac{pq}{3k}+O(q^2).
+\end{aligned}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The first relation in~\eqref{display:unit:sum-rules} follows by testing $(L-\lambda_j)(x_\ell u_j)=-2\partial_\ell u_j$ against $u_i$.
+Integration by parts gives $d_{ji}=-d_{ij}$, so Parseval's identity yields the second relation.
+For the third, we expand $\ip{x_\ell u_i}{(L-\lambda_i)(x_\ell u_i)}=1$ in the eigenbasis and sum over $\ell$.
+Differentiating~\eqref{display:unit:riesz} and using~\eqref{display:unit:sum-rules}, we obtain
+\begin{align*}
+  \frac{s^k G'(s)}{A\Gamma(k)}
+  &=\sum_{\lambda_i<s}(s-\lambda_i)\left(\lambda_i-\frac p2(s-\lambda_i)\right)\\*
+  &=\sum_{\lambda_i<s}\sum_{j:\,\delta_{ij}\ne0}
+    \frac{(s-\lambda_i)(\lambda_j-s)}{\delta_{ij}}|d_{ij}|^2.
+\end{align*}
+The terms with both eigenvalues below $s$ cancel in pairs, which proves~\eqref{display:unit:gprime}.
+The integral $\int_0^\infty e^{-ts}(s-\lambda)_+^2\dd s=2t^{-3}e^{-t\lambda}$ gives $\E[G(Y_0/t)]=At^p\tr e^{-tL}$.
+Differentiation at $t=1$ and~\eqref{display:unit:gprime} yield~\eqref{display:unit:gamma}.
+
+Since $G'(k)\ge0$, we have $kR_2'(k)\ge(p+2)R_2(k)$.
+The terms with $\lambda_i<k$ therefore give
+\begin{align*}
+  R_2(k+q)&\ge R_2(k)+qR_2'(k)+q^2N(k)\\*
+          &\ge \left(1+\frac{(p+2)q}{k}\right)R_2(k)+q^2N(k).
+\end{align*}
+After substitution of~\eqref{display:unit:riesz}, Taylor's formula with integral remainder for $(1+q/k)^{p+2}$ gives~\eqref{display:unit:comp}.
+The expansion of $F_p$ is uniform because $p<k$.
+\end{proof}
+
+\subsection{The mixed Dirichlet--free heat trace in a complex sector}\label{subsec:unit:mixed}
+
+To estimate the increment in~\eqref{display:unit:comp}, we replace part of the Dirichlet heat evolution by the free heat evolution.
+For $\re w\ge\re s>0$, we use the principal branch of $w^p$ and define
+\begin{align}
+\label{display:unit:mixed}
+\begin{aligned}
+  \Jcal(s,w)&:=Aw^p\sum_i\int_{\R^n}e^{-s\lambda_i-(w-s)v}|\widehat u_i(\xi)|^2\dd\xi,\\
+  \Dcal(z,w)&:=1-\Jcal(w-z,w),\qquad 0\le\re z<\re w.
+\end{aligned}
+\end{align}
+In particular, $\Dcal(0,w)=D(w)$.
+For $t>0$, the function $r\mapsto\Jcal(rt,t)$ is convex on $[0,1]$ with endpoint values $1$ and $1-D(t)$ by~\eqref{display:unit:plancherel}.
+Jensen's inequality in $v$ gives $\Jcal(rt,t)\ge\Jcal(t,t)$, so
+\begin{align}
+\label{display:unit:mix-real}
+  rD(t)\le1-\Jcal(rt,t)\le D(t),\qquad 0<r<1.
+\end{align}
+For complex times, we compare $\Jcal$ with the heat content.
+We measure the error in terms of the resolvent by writing
+$$
+  K(t):=V^{-1}\ip{\ind_\Omega}{tL(1+tL)^{-1}\ind_\Omega},\qquad t>0.
+$$
+
+\begin{lemma}\label{lem:sector}
+If $|\arg s|<\pi/4$, $\re w>\re s>0$ and $Q:=|s|^2/(|w|\re s)<1$, we have
+\begin{align}
+\label{display:unit:sector}
+  \left|\Jcal(s,w)-V^{-1}\ip{\ind_\Omega}{e^{-sL}\ind_\Omega}\right|
+  \le CK(|s|)\frac{Q}{1-Q}.
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We first consider real $0<s<w$.
+Conjugation gives $e^{\ii\xi\cdot x}Le^{-\ii\xi\cdot x}=L+2\ii\xi\cdot\nabla+v$.
+For $\xi$ with density $(w/\pi)^p e^{-wv}$, the spectral expansion in~\eqref{display:unit:mixed} thus takes the form
+$$
+  \Jcal(s,w)=V^{-1}\E_\xi\ip{\ind_\Omega}{e^{-s(L+2\ii\xi\cdot\nabla)}\ind_\Omega}.
+$$
+We write $S_t=e^{-tL}$.
+In the Duhamel expansion of this semigroup, the coefficient of
+$(-2\ii)^\ell\xi_{j_1}\cdots\xi_{j_\ell}$ for an ordered tuple of indices is
+$$
+  s^\ell\int_{\substack{v_r>0\\v_1+\cdots+v_\ell<1}}
+  S_{sv_0}\partial_{j_1}S_{sv_1}\cdots\partial_{j_\ell}S_{sv_\ell}
+  \dd v_1\cdots\dd v_\ell,\qquad v_0=1-\sum_{r=1}^\ell v_r.
+$$
+The estimate $\|\nabla S_t\|\le C(\re t)^{-1/2}$ gives holomorphy for $\re s>0$.
+For real $s>0$, integration over the simplex bounds the norm of the entire term of order $\ell$ by $(C|\xi|\sqrt{s})^\ell/\Gamma(1+\ell/2)$.
+The remainder has the same bound at the next order with an extra factor $e^{sv}$ by conjugation.
+Consequently, we may take expectations term by term for small $s/w$.
+
+Only even orders $\ell=2m$ contribute.
+For a pairing $\pi_0$ of $\{1,\ldots,2m\}$, we denote by $B_{\pi_0}(s)$ the sum of the displayed coefficients over tuples with equal indices in each pair, tested against $\ind_\Omega$ on both sides and divided by $V$.
+Since the Gaussian covariance is $(2w)^{-1}I$, the moment formula gives
+\begin{align}
+\label{display:unit:pairings}
+  \Jcal(s,w)=V^{-1}\ip{\ind_\Omega}{S_s\ind_\Omega}
+  +\sum_{m\ge1}\left(-\frac{2}{w}\right)^m\sum_{\pi_0}B_{\pi_0}(s).
+\end{align}
+We bound each pairing independently of the dimension.
+For $\theta=\arg s$, $\alpha>0$ and $u\in\R$, we write $z=e^{-\ii\theta}(\alpha+\ii u)$ and $R_z=(L+z)^{-1}$.
+The change of variables $t_r=tv_r$ in the Laplace transform of $B_{\pi_0}(te^{\ii\theta})$ gives
+$$
+  \int_0^\infty e^{-(\alpha+\ii u)t}B_{\pi_0}(te^{\ii\theta})\dd t
+  =\frac{e^{-\ii\theta}}{V}\sum_{\boldsymbol j\sim\pi_0}
+    \ip{\ind_\Omega}{R_z\partial_{j_1}R_z\cdots\partial_{j_{2m}}R_z\ind_\Omega}.
+$$
+Here $\boldsymbol j\sim\pi_0$ denotes the matching of indices described above.
+For $g=R_{|z|}^{1/2}f$, enlarging the variational domain from $H_0^1(\Omega)$ to $H^1(\R^n)$ gives
+\begin{align*}
+  \sum_{\ell=1}^n\ip{\partial_\ell g}{R_{|z|}\partial_\ell g}
+  &\le\int_{\R^n}\frac{v}{v+|z|}|\widehat g(\xi)|^2\dd\xi\\*
+  &\le\frac{\|\nabla g\|_2^2+|z|\|g\|_2^2}{4|z|}
+  =\frac{\|f\|_2^2}{4|z|}.
+\end{align*}
+Since $|\lambda+z|\ge(\lambda+|z|)\cos(\arg z/2)$ for $\lambda\ge0$, spectral calculus and duality bound the squared column and row norms of $(R_z^{1/2}\partial_\ell R_z^{1/2})_\ell$ by
+$$
+  \frac{1}{2(|z|+\re z)}\le\frac{1}{4\alpha\cos\theta}=:b^2.
+$$
+We split the interior resolvents into square roots and read the product from right to left.
+The first occurrence of a paired index acts as a column and the second as a row, up to isometric permutations of the unsummed indices.
+We retain the two endpoint norms and apply the bound $b$ to the other $2m-2$ factors.
+Since $|\lambda+z|\ge\alpha$, the spectral measure $\nu_\Omega$ of $\ind_\Omega$ gives
+\begin{align*}
+  \left|\int_0^\infty e^{-(\alpha+\ii u)t}B_{\pi_0}(te^{\ii\theta})\dd t\right|
+  &\le\frac{b^{2m-2}}{V}\sum_\ell\|R_z^{1/2}\partial_\ell R_z\ind_\Omega\|_2^2\\*
+  &\le\frac{b^{2m-2}}{V\alpha}\int_0^\infty\frac{\lambda}{|\lambda+z|^2}\dd\nu_\Omega(\lambda).
+\end{align*}
+The identity $|\lambda+z|^2=(\alpha+\lambda\cos\theta)^2+(u+\lambda\sin\theta)^2$ shows that the integral of the last bound against $\dd u/(2\pi)$ equals $2b^{2m}K(\cos\theta/\alpha)$.
+Fourier inversion with $\alpha=m/|s|$ therefore gives $|B_{\pi_0}(s)|\le2e^m b^{2m}K(|s|)$.
+There are $(2m)!/(2^m m!)$ pairings, so Stirling's formula bounds the $m$th term of~\eqref{display:unit:pairings} by
+$$
+  2K(|s|)\frac{e^m(2m)!}{4^m m!\,m^m}Q^m\le CK(|s|)Q^m.
+$$
+The series converges locally uniformly for $Q<1$ in the stated sector.
+For fixed real $s>0$, the identity extends to $\re w>s$.
+For fixed $w$, it then extends in $s$ to the intersection of the sector, the half-plane $\re s<\re w$ and the disk $\left|s-|w|/2\right|<|w|/2$.
+Summing the geometric bound proves~\eqref{display:unit:sector}.
+\end{proof}
+
+The sector estimate controls both the change of scale in $D$ and the derivative in the total heat time $w$.
+
+\begin{corollary}\label{cor:deriv}
+For $t,a>0$, we have
+\begin{align}
+\label{display:unit:scale}
+  cK(t)\le D(t)\le CK(t),\qquad D(t)\le C\max(1,t)D,
+  \qquad 1-G(a)\le C\max(1,k/a)D.
+\end{align}
+There exist absolute constants $c_0>c_1>0$ such that the following estimate holds for every sufficiently small $h>0$ and $|u|\le h$
+\begin{align}
+\label{display:unit:rough}
+  |\Dcal(h+\ii u,w)|+\sqrt h\,|\partial_w\Dcal(h+\ii u,w)|
+  \le Ch^{-1}D,\qquad |w-1|\le c_0\sqrt h.
+\end{align}
+For $u=0$, the derivative satisfies the stronger estimates
+\begin{align}
+\label{display:unit:sharp}
+\begin{aligned}
+  |\partial_w\Dcal(h,w)|&\le CD,\qquad |w-1|\le c_1\sqrt h,\\
+  \partial_w\Dcal(h,1)&=D'(1)+O(h^{1/4}D),\qquad 0\le D'(1)\le CD.
+\end{aligned}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+Spectral calculus gives $K(t)\le1-V^{-1}\ip{\ind_\Omega}{e^{-tL}\ind_\Omega}\le2K(t)$.
+For a fixed sufficiently small $r>0$, the error in~\eqref{display:unit:sector} at $(rt,t)$ is at most $K(rt)/2$.
+Since $rK(t)\le K(rt)\le K(t)$, the bounds in~\eqref{display:unit:mix-real} yield $cK(t)\le D(t)\le CK(t)$.
+The remaining estimates in~\eqref{display:unit:scale} follow from $K(t)\le\max(1,t)K(1)$ and $1-G(a)\le2D(2k/a)$.
+The latter uses~\eqref{display:unit:gamma}, the monotonicity of $G$ and $\Prob(Y_0\le2k)\ge1/2$.
+
+For $w=x+\ii y$ with $|w-1|\le2c_0\sqrt h$ and $|u|\le h$, we take $s=w-h-\ii u$.
+For sufficiently small $c_0$, we have $Q\le (x-h)/x+(y-u)^2/(x(x-h))\le1-ch$.
+Combining~\eqref{display:unit:sector} with $|1-e^{-s\lambda}|\le C\lambda/(1+\lambda)$ and applying Cauchy's estimate on the smaller disk proves~\eqref{display:unit:rough}.
+
+For real $x$ near $1$, the bounds in~\eqref{display:unit:mix-real} and~\eqref{display:unit:scale} give $|\Dcal(h,x)-D(x)|\le ChD$.
+Thus $\Dcal(h,w)-\Dcal(2h,w)$ is $O(hD)$ on the real diameter of $|w-1|\le c_0\sqrt h$ and $O(h^{-1}D)$ on its boundary circle.
+In each half-disk, the harmonic measure of the semicircle is at most $1/8$ on a sufficiently small concentric half-disk, by scaling.
+The two-constants theorem bounds the difference by $Ch^{3/4}D$ there.
+Cauchy's estimate then gives
+$$
+  |\partial_w\Dcal(h,w)-\partial_w\Dcal(2h,w)|\le Ch^{1/4}D,
+  \qquad |w-1|\le c_1\sqrt h.
+$$
+Summing over successive doublings of $h$ up to a fixed scale yields the uniform derivative bound.
+At $w=1$, summing over successive halvings yields the error in~\eqref{display:unit:sharp}, since the spectral series in~\eqref{display:unit:mixed} gives $\partial_w\Dcal(h,1)\to D'(1)$ by dominated convergence.
+\end{proof}
+
+\subsection{Fourier inversion near zero and localization on unit intervals}\label{subsec:unit:zero}
+
+We recover the increments of $G$ from the derivative of the mixed heat trace.
+For $f\in C_c^\infty(\R)$, $w=1+\ii y$ and $0\le\re z<1$, we define
+\begin{align*}
+  \gamma_p&:=\Gamma(k)e^k k^{-k}\sim\sqrt{2\pi/p},\\*
+  \Lcal_f(z)&:=\gamma_p\int_\R f(y)e^{\ii ky}w^{1-k}\partial_w\Dcal(z,w)\dd y.
+\end{align*}
+After the substitution $Y_0=ts$ in the expectation in~\eqref{display:unit:gamma}, the integral extends holomorphically to $\re t>0$.
+Differentiating in $t$ at $t=w$ and integrating by parts in $s$, we obtain
+$w^{1-k}D'(w)=\Gamma(k)^{-1}\int_0^\infty e^{-ws}s^k\dd G(s)$ for $\re w>0$.
+Consequently, \eqref{display:unit:gprime} gives
+\begin{align}
+\label{display:unit:inversion}
+  \Lcal_f(0)=\int_0^\infty e^{k-s}(s/k)^k\widehat f(s-k)\dd G(s)
+  =\gamma_p A\int_0^\infty e^{-s}\widehat f(s-k)\Phi(s)\dd s.
+\end{align}
+The following lemma determines the contribution of frequencies near zero uniformly in $\Omega$.
+
+\begin{lemma}\label{lem:zero}
+For $\varphi\in C_c^\infty((-1,1))$ and fixed sufficiently small $\tau>0$, we write $g_\tau(y):=\varphi(y/\tau)$.
+As $p\to\infty$, we have
+\begin{align}
+\label{display:unit:zero}
+  \frac pD\Lcal_{g_\tau}(0)=2\pi\varphi(0)\frac{D'(1)}{D}+O_\varphi(\tau)+o_{\varphi,\tau}(1).
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We first estimate the error caused by the free evolution.
+If $p^{-1/2}\le W\le1/8$, $\operatorname{supp}f\subset[-2W,2W]$ and $\|f(W\,\cdot)\|_{C^3}$ is bounded, we claim that
+\begin{align}
+\label{display:unit:cost}
+  |\Lcal_f(z)-\Lcal_f(0)|\le CW|z|D,\qquad \re z\ge0,\quad |z|\le1/4.
+\end{align}
+For $a>0$, the convexity of $(a-v)_+^2$ gives the nonnegative remainder
+$$
+  \Rcal_a(\lambda,v):=(a-v)_+^2-(a-\lambda)_+^2-2(\lambda-v)(a-\lambda)_+.
+$$
+We write $B:=D/\sqrt p$.
+Combining~\eqref{display:unit:plancherel} and~\eqref{display:unit:scale} with Stirling's formula yields
+\begin{align}
+\label{display:unit:jensen-rem}
+  Ae^{-a}\sum_i\int_{\R^n}\Rcal_a(\lambda_i,v)|\widehat u_i|^2\dd\xi
+  =\frac{2a^{k-1}e^{-a}}{\Gamma(k)}(1-G(a))\le CB.
+\end{align}
+For $\Delta_i=\lambda_i-v$ and each integer $m\ge0$, we deduce that
+$$
+  A\sum_{m\le\lambda_i<m+1}e^{-\lambda_i}
+  \int_{\R^n}|e^{z\Delta_i}-1-z\Delta_i|\,|\widehat u_i|^2\dd\xi\le C|z|B.
+$$
+Indeed, on $\Delta_i<1$, the exponential remainder is bounded by $C|z|\min(\Delta_i^2,|\Delta_i|)$, and $\Rcal_{m+2}$ dominates this minimum.
+On $j\le\Delta_i<j+1$ with $j\ge1$, we take $a=m-j+2$.
+On this set, we have $\Rcal_a\ge1$, $|e^{z\Delta_i}-1-z\Delta_i|\le C|z|e^{j/2}$ and $e^{a-\lambda_i}\le e^{2-j}$.
+The resulting bounds from~\eqref{display:unit:jensen-rem} are summable in $j$.
+
+Since $\int_{\R^n}\Delta_i|\widehat u_i|^2\dd\xi=0$, the contribution of index $i$ to $\Lcal_f(z)-\Lcal_f(0)$ is
+$$
+  \gamma_p Ae^{-\lambda_i}
+  \int_{\R^n}(e^{z\Delta_i}-1-z\Delta_i)|\widehat u_i|^2\dd\xi
+  \int_\R f(y)e^{-\ii y(\lambda_i-k)}w^{-3}(\lambda_i w-p)\dd y.
+$$
+Scaling $y=Wu$ and integrating by parts three times, we bound the last integral by
+$$
+  CW(1+W|\lambda_i-k|)^{-3}(|\lambda_i-k|+3+W\lambda_i).
+$$
+The suprema of this bound over the unit intervals sum to $O(W^{-1}+pW)=O(pW)$.
+Since $\gamma_p B=O(D/p)$, this proves~\eqref{display:unit:cost}.
+
+We now separate the frequencies on the scale $W_0=p^{-2/5}$.
+We take an even $\eta\in C_c^\infty((-2,2))$ equal to $1$ on $[-1,1]$ and use the decomposition
+\begin{align*}
+  f_0(y)&:=g_\tau(y)\eta(y/W_0),\\*
+  f_W(y)&:=g_\tau(y)\left(\eta(y/W)-\eta(2y/W)\right),
+  \qquad W=2^jW_0,\quad j\ge1.
+\end{align*}
+The sum $f_0+\sum_W f_W$ equals $g_\tau$ when we stop at the first $W\ge\tau$.
+We fix $C_0$ so that $c_1\sqrt{C_0}\ge4$ and take $\tau$ sufficiently small for all the scales to satisfy the preceding estimates.
+For $h=C_0W_0^2$, replacing $\Lcal_{f_0}(0)$ by $\Lcal_{f_0}(h)$ in~\eqref{display:unit:zero} introduces an error $O(pW_0^3)=o(1)$ by~\eqref{display:unit:cost}.
+Under the substitution $y=u/\sqrt{k}$, the factor $e^{\ii ky}w^{1-k}$ converges to $e^{-u^2/2}$ and is bounded by $e^{-cu^2}$ on the support of $f_0$.
+For each fixed $u$, Cauchy's estimate and~\eqref{display:unit:sharp} give
+$$
+  |\partial_w\Dcal(h,1+\ii u/\sqrt k)-D'(1)|
+  \le CD\left(h^{1/4}+\frac{|u|}{\sqrt{kh}}\right)=o(D).
+$$
+Since $p\gamma_p/\sqrt k\to\sqrt{2\pi}$, dominated convergence gives the leading term of~\eqref{display:unit:zero}.
+
+For each remaining scale, we write $I(z)=\Lcal_{f_W}(z)$ and $a=C_0W^2$.
+On the right edge of the rectangle $0<\re z<a$, $|\im z|<a$, the bound in~\eqref{display:unit:rough} and the support condition $W/2\le|y|\le2W$ yield
+$$
+  |I(a+\ii u)|\le CW\gamma_p a^{-3/2}e^{-cpW^2}D,\qquad |u|\le a.
+$$
+For fixed $b>0$ and $d=b/p<a/2$, the estimate in~\eqref{display:unit:cost} gives
+$$
+  \left|\frac{I(z)}{z+d}\right|\le\frac{|I(0)|}{d}+CWD
+$$
+throughout the rectangle.
+On the right edge the bound improves by a factor $e^{-c'pW^2}$, since $pW^2\ge p^{1/5}$.
+The harmonic measure of that edge at $d$ is at least $cd/a$, as follows by comparison with the harmonic function
+$$
+  \frac{\sinh(\pi\re z/(2a))}{\sinh(\pi/2)}
+  \cos\left(\frac{\pi\im z}{2a}\right).
+$$
+The two-constants theorem therefore yields $|I(d)|\le2e^{-c''b}(|I(0)|+CdWD)$.
+We fix $b$ so that $2e^{-c''b}\le1/2$.
+A second application of~\eqref{display:unit:cost} gives $|I(0)|\le CWD/p$.
+Since $\sum_W W\le4\tau$, the total contribution of these scales to~\eqref{display:unit:zero} is $O_\varphi(\tau)$.
+\end{proof}
+
+Positivity in~\eqref{display:unit:inversion} converts the low-frequency estimate into a bound on each unit interval near $k$.
+
+\begin{proposition}\label{prop:unit}
+For all sufficiently large $p$, the following estimates hold uniformly in $\Omega$
+\begin{align}
+\label{display:unit:unit}
+\begin{aligned}
+  G(s+1)-G(s)&\le CD/p,\qquad k/2\le s\le2k,\\
+  1-G(k+q)&=D+O(D/\sqrt p),\qquad 0\le q\le1.
+\end{aligned}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+We take a real even $\varphi\in C_c^\infty((-1,1))$ with $\varphi(0)=1$, $\widehat\varphi\ge0$ and $\widehat\varphi(0)>0$.
+We obtain such a function by convolving a nonzero even nonnegative function in $C_c^\infty((-1/2,1/2))$ with itself and normalizing at zero.
+For small fixed $\tau$, both $\widehat g_\tau(s-k)$ and $e^{k-s}(s/k)^k$ are bounded below by positive constants on $[k,k+2]$.
+Consequently, \eqref{display:unit:inversion}, \eqref{display:unit:zero} and~\eqref{display:unit:sharp} imply $G(k+2)-G(k)\le CD/p$.
+Rescaling the eigenvalues by $k/s$ maps $[s,s+1]$ into $[k,k+2]$ and replaces $D$ by $D(k/s)\le CD$ by~\eqref{display:unit:scale}.
+
+By~\eqref{display:unit:gamma}, the error $1-G(k+q)-D$ equals $\E[G(Y_0)-G(k+q)]$.
+On $k/2\le Y_0\le2k$, we sum the first estimate in~\eqref{display:unit:unit} to bound the contribution by $C(D/p)\E[1+|Y_0-k|]=O(D/\sqrt p)$.
+On the complement, \eqref{display:unit:scale} bounds the integrand by $CD(1+k/Y_0)$.
+The gamma tail probability is exponentially small in $k$, and $\E[(k/Y_0)^2]=k^2/((k-1)(k-2))$ is bounded.
+Cauchy--Schwarz therefore gives an exponentially small error relative to $D$.
+\end{proof}
+
+For $\lambda_i<\lambda_j$, we call $\delta_{ij}$ the gap between the two eigenvalues, which need not be consecutive.
+In both proofs we split the sum in \eqref{display:unit:gprime} according to the size of this gap.
+For $0<q,r\le1$, we claim that
+\begin{align}
+\label{display:unit:short-gaps}
+  G(k+q)-G(k)\le
+  \gamma_p Ae^{-k}\sum_{\substack{0<\delta_{ij}\le r\\ \lambda_i<k+q,\ \lambda_j>k}}
+  \min\left\{\frac{\delta_{ij}^2}{6},\frac{q\delta_{ij}}4\right\}|d_{ij}|^2
+  +C\frac{qD}{rp}.
+\end{align}
+Indeed, the parabola in \eqref{display:unit:gprime} on a gap of length $\delta_{ij}$ has integral $\delta_{ij}^2/6$ and maximum $\delta_{ij}/4$.
+The bound $\Gamma(k)s^{-k}\le\gamma_p e^{-k}$ for $s\ge k$ gives the first term in \eqref{display:unit:short-gaps}.
+For a longer gap, each point of its intersection with $[k,k+q]$ lies at distance at least $r/2$ from one endpoint.
+By concavity, the integral over the segment of length $r/2$ toward that endpoint is at least $r/4$ times the value at the point.
+The segment lies in $[k-1,k+2]$, where $s^{-k}$ is comparable to $k^{-k}$.
+Consequently, the contribution of all longer gaps is bounded by $C(q/r)(G(k+2)-G(k-1))$.
+The unit interval estimate in \eqref{display:unit:unit} proves \eqref{display:unit:short-gaps}.
+
+\section{Fourier Estimates for a Weighted Spectral Measure}\label{sec:bw}
+
+In this section we assume $D\ge p^{-2}$ and continue to write $B=D/\sqrt p$.
+We shall estimate the mass of the gap endpoints in a window of length $O(1/\log p)$ about $k$.
+The corresponding Fourier frequencies extend to order $\log p$.
+
+\subsection{A positive measure associated with pairs of eigenvalues}\label{subsec:bw:measure}
+A gap of length $u>0$ contributes a parabola of integral at least $\min(1,u^2)/6$ over the first unit from either endpoint.
+Since $\Gamma(k)s^{-k}\ge\gamma_p e^{-s}$, integration of \eqref{display:unit:gprime} from $m$ to $m+2$ and \eqref{display:unit:unit} yield
+\begin{align}
+\label{display:bw:local}
+A\sum_{\substack{m\le\lambda_i<m+1\\\lambda_j>\lambda_i}}
+e^{-\lambda_i}\min(1,\delta_{ij}^2)|d_{ij}|^2\le CB
+\qquad (|m-k|\le p/4).
+\end{align}
+Without the restriction on $\lambda_i$, the bound is $CD$ by \eqref{display:unit:gamma} and $D'(1)\le CD$.
+
+We place the same weight at both ends of each gap, using $\delta_x$ for a unit point mass. The resulting measure is
+\begin{align}
+\label{display:bw:lambda}
+\Lambda:=A\sum_{i,j}e^{-(\lambda_i+\lambda_j)/2}\delta_{ij}^2 |d_{ij}|^2\,\delta_{\lambda_i-k}.
+\end{align}
+Since $e^{-u/2}u^2\le Ce^{-u/4}\min(1,u^2)$, we obtain
+\begin{align}
+\label{display:bw:mass}
+\Lambda(\R)\le CD,\qquad \Lambda([x,x+1])\le CB\quad (|x|\le p/8).
+\end{align}
+For an upper endpoint in the prescribed interval we sum \eqref{display:bw:local} by unit distances to the lower endpoint, using the global bound for distances above $p/10$.
+
+To estimate $\Lambda$ on much shorter intervals, we use a complex time parameter $z$ for the free heat semigroup and split the remaining heat evolution between the two endpoints. For $w=1+\ii y$, $y\in\R$, $\re z\ge0$ and $0<\re b<1-\re z$, we define
+\begin{align}
+\label{display:bw:mixed}
+\begin{aligned}
+d_{ij}(z)&:=\int_{\R^n}\ii\xi e^{-zv}\overline{\widehat u_i(\xi)}\widehat u_j(\xi)\dd\xi ,\\
+T_y(z,b)&:=A\sum_{i,j}e^{-(w-z-b)\lambda_i-b\lambda_j}
+ \delta_{ij}^2\, d_{ij}\cdot d_{ij}(z).
+\end{aligned}
+\end{align}
+The dot product in \eqref{display:bw:mixed} is bilinear. Plancherel gives $d_{ij}(0)=d_{ij}$, and the substitution $\xi\mapsto-\xi$ gives $d_{ji}(z)=-d_{ij}(z)$ since the eigenfunctions are real. In particular, $e^{\ii ky}T_y(0,1/2)$ is the Fourier transform of the measure in \eqref{display:bw:lambda}. The next lemma supplies a region of exponential decay.
+
+\begin{lemma}\label{lem:top}
+For fixed $c>0$, we assume $\re z\ge0$, $\re b\ge c$ and $1-\re z-\re b\ge c$. Under these assumptions, $|T_y(z,b)|\le C_c(1+p)$. If also $z=x+\ii y$, $x\ge c$, $b$ is real and $|z|\ge1+\epsilon$ for fixed $\epsilon>0$, we have
+\begin{align}
+\label{display:bw:top}
+|T_y(x+\ii y,b)|\le C_{c,\epsilon}e^{-c'_{c,\epsilon}p}.
+\end{align}
+\end{lemma}
+\begin{proof}
+The positive real times and $|d_{ij}(z)|\le\sqrt{\lambda_j}$ give absolute convergence for each dimension, continuity up to $\re z=0$ and holomorphy in the interior.
+For a uniform bound we split the Fourier integral at $v=\min(\lambda_i,\lambda_j)-1$.
+
+Above this cutoff we order the pair by increasing energy. With lower endpoint $\lambda_i$, the multiplier $e^{z(\lambda_i-v)}$ including the cutoff has modulus at most $e$. Bessel's inequality applied to the gradient of the eigenfunction corresponding to the smaller eigenvalue bounds the sum of squares over the upper index by $e^2\lambda_i$. The remaining exponential is bounded in modulus by $e^{-\lambda_i-c|\delta_{ij}|}$. Cauchy--Schwarz and \eqref{display:unit:sum-rules} reduce the bound to $C_c A\sum_i\lambda_i e^{-\lambda_i}\le C_c(1+p)$, since this last sum with factor $A$ is $p(1-D)+D'(1)$.
+
+Below the cutoff, both eigenvalues exceed $v+1$. We extract $e^{-wv}$ and expand $\delta_{ij}^2$ as the square of $(\lambda_j-v)-(\lambda_i-v)$. At fixed $\xi$, each term separates into two sequences. For arbitrary finite sequences $(f_i)$ and $(g_j)$, the energy identity gives
+$$
+\left|\sum_{i,j} f_i g_j\,\xi\cdot d_{ij}\right|
+\le\sqrt v\left(\sum_i|f_i|^2\right)^{1/2}
+\left(\sum_j\lambda_j|g_j|^2\right)^{1/2}.
+$$
+The two positive real times absorb the powers of $\lambda_i-v$ and $\lambda_j-v$. Thus the integral is bounded by $C_c A\int(1+v)e^{-v}\sum_i|\widehat u_i|^2\dd\xi=C_c(1+p)$.
+
+For \eqref{display:bw:top} we use the Dirichlet heat kernel $p_a(X,U)$ and the free kernel $q_z(X)=(4\pi z)^{-p}e^{-|X|^2/(4z)}$. For real $b$ in a small fixed neighborhood of the given split, we consider
+$$
+S(b)=A\int_{\Omega^3} p_{1-x-b}(X,U)(U-X)p_b(U,Z)\cdot\nabla q_z(X-Z)\dd X\dd U\dd Z .
+$$
+The term containing $X$ alone is independent of $b$ by the semigroup property. Spectral expansion of the term containing $U$ and \eqref{display:unit:sum-rules} give $S'''(b)=-2T_y(z,b)$. Since $0\le p_a\le q_a$ for real $a>0$, integrating first in $Z$ and then in $U$ gives
+$$
+|S(b)|\le C_c\sqrt p\,|z|^{-p}.
+$$
+Here $\|\nabla q_z\|_\infty\le C x^{-1/2}(4\pi|z|)^{-p}$ and $\int |U|q_a(U)\dd U\le\sqrt{2na}$. The preceding bound for $T_y$ holds in a fixed complex neighborhood of the split with $c$ replaced by $c/2$. Cauchy's estimate applied to $T_y$ therefore gives $|S^{(4)}|\le C_c(1+p)$. A third forward difference with step $r=(1+\epsilon)^{-p/4}$ bounds $|S'''|$ by $C_c(\sqrt p\,r^{-3}|z|^{-p}+(1+p)r)$ for large $p$. This proves \eqref{display:bw:top}.
+\end{proof}
+
+\subsection{Removal of the free heat evolution}\label{subsec:bw:comm}
+To pass from a small positive free time to $\Lambda$, we keep the sum over intermediate eigenfunctions inside a trace.
+This avoids a factor of order $\sqrt p$ from estimating a single gradient.
+\begin{lemma}\label{lem:remove}
+We fix $0<\gamma<1$ and put $h=p^{-\gamma}$. We assume that $\psi\in C_c^\infty(\R)$ satisfies $|\widehat\psi(x)|+|\widehat\psi'(x)|/\log p\le C(1+|x|)^{-4}$. Uniformly for a common $C$, we have
+\begin{align}
+\label{display:bw:remove}
+\left|\int\psi(y)e^{\ii ky}\left(T_y(h,1/2)-T_y(0,1/2)\right)\dd y\right|
+=o(B/\log p).
+\end{align}
+\end{lemma}
+\begin{proof}
+In this proof $F,J,K$ denote smooth compactly supported functions of $L$, and $X$ denotes the compression of a bounded real radial Fourier multiplier by zero extension and restriction. With $\partial$ ranging over the coordinate derivatives, we have
+\begin{align}
+\label{display:bw:trace}
+2\sum_\partial\tr XF[\partial,J]K\partial
+=\sum_\partial\tr\left(X[\partial,F][\partial,J]K-XF[\partial,J][\partial,K]\right).
+\end{align}
+Indeed, the terms containing $F\partial J\partial K$ cancel on expansion. Those containing $F\partial^2 JK$ and $FJ\partial^2 K$ cancel after summing the coordinates since $\sum_\partial\partial^2=-L$ in the form sense and $J$ commutes with $L$. The remaining factors after $X$ are $\partial F[\partial,J]K$ and $F[\partial,J]K\partial$. Their traces against $X$ agree because $F[\partial,J]K$ has finite spectral support on both sides and
+$$
+-\langle\partial u_i,Xu_j\rangle=\langle u_i,X\partial u_j\rangle
+$$
+by Plancherel's identity for the zero extensions. These computations use the bounded extension of $K\partial$ obtained by taking adjoints. All intermediate spectral sums converge by Cauchy--Schwarz. No boundary condition on $Xu_j$ is needed.
+
+If $F$ is supported in $[m-8,m+8]$, $\|F\|_{C^1}\le1$ and $|m-k|\le p/5+110\log p$, we have
+\begin{align}
+\label{display:bw:hs}
+Ae^{-m}\sum_\partial\|[\partial,F]\|_{\HS}^2\le CB .
+\end{align}
+In fact, the entries contain $F(\lambda_j)-F(\lambda_i)$, whose square in modulus is bounded by $C\min(1,\delta_{ij}^2)$. For every nonzero entry, at least one endpoint is in the indicated interval. If the lower one lies below it, we sum \eqref{display:bw:local} with the extra weight $e^{\min(\lambda_i,\lambda_j)-m}$ over unit intervals, using the global bound at distances greater than $p/30$. Also, $\|\partial F\|+\|F\partial\|\le C\sqrt p$ by the energy identity and duality.
+
+We consider two integer centers $m\le \ell$ with $|m-k|\le p/5$ and $\ell-m\le100\log p$. We now take $X$ to be the compression of $e^{h(m-v)}-1$ and put $b_0=60\log p$. If $U$ belongs to the spectral subspace of $[m-8,\ell+8]$, we have
+\begin{align}
+\label{display:bw:compression}
+\|XU\|_2^2\le Ch\log p\,\|U\|_2^2+
+ Cp\int_{v<m-b_0}e^{2h(m-v)}|\widehat U|^2\dd\xi .
+\end{align}
+For $v\ge m-b_0$, the squared multiplier is bounded by $Ch(v-m+2b_0)$ since $hb_0=o(1)$ and $(1-e^{-t})^2\le t$ for $t\ge0$. The error in extending this linear bound to all $v$ is bounded by the second term in \eqref{display:bw:compression}, including the negative part. The energy bound $\int v|\widehat U|^2\dd\xi\le(\ell+8)\|U\|_2^2$ proves the claim.
+
+On $j\le m-v<j+1$ with $j\ge\lfloor b_0\rfloor$ we take $a=m-j+1$ in \eqref{display:unit:jensen-rem}. For $\lambda_i\ge m-8$ we have $\Rcal_a(\lambda_i,v)\ge1$. Summation of $e^{1-j+2h(j+1)}$ therefore gives
+$$
+Ae^{-m}\sum_{m-8\le\lambda_i\le \ell+8}
+\int_{v<m-b_0}e^{2h(m-v)}|\widehat u_i|^2\dd\xi\le Cp^{-50}B .
+$$
+For $J$ supported in $[m-8,m+8]$ with bounded $C^1$ norm and any $F$ of modulus at most one supported in $[m-8,\ell+8]$, we obtain
+\begin{align}
+\label{display:bw:product}
+Ae^{-m}\sum_\partial\|XF[\partial,J]\|_{\HS}^2\le Ch\log p\, B .
+\end{align}
+Indeed, we apply \eqref{display:bw:compression} to $F[\partial,J]u_i$ and sum over $i$ and the coordinates. The first term uses \eqref{display:bw:hs}. For the second, the preceding integral bound controls the squared Hilbert--Schmidt norm of the restricted low frequency multiplier. Since $\|[\partial,J]\|^2\le Cp$ for each of the $2p$ coordinates, the total factor, including $p$ in \eqref{display:bw:compression}, is $O(p^3)$.
+
+If $F,K$ have bounded $C^1$ norms and are supported within distance one of the two centers in either order, trace Cauchy--Schwarz in \eqref{display:bw:trace} gives
+\begin{align}
+\label{display:bw:block}
+Ae^{-(m+\ell)/2}\left|\sum_\partial\tr XF[\partial,J]K\partial\right|
+\le C\sqrt{h\log p}\,B .
+\end{align}
+For the first trace on the right we use \eqref{display:bw:product} on $XK^*[\partial,J^*]$ after taking adjoints and cycling. For the second we use it directly. Each remaining commutator satisfies \eqref{display:bw:hs} with center at most $\ell$.
+
+We insert at each endpoint a smooth partition of unity by integer translates of a function supported in $(-1,1)$. Integration in $y$ gives $\widehat\psi(\lambda_i-k)$. For the two blocks just considered, the gradient difference in \eqref{display:bw:remove} is
+$$
+e^{h\lambda_i}d_{ij}(h)-d_{ij}
+=e^{h(\lambda_i-m)}\langle u_i,X\nabla u_j\rangle+
+(e^{h(\lambda_i-m)}-1)d_{ij}.
+$$
+The second term contributes $O(h\log p\,B)$ by \eqref{display:bw:mass} and the decay of $\widehat\psi$. For the first term we use \eqref{display:bw:block}. When $\ell-m\le4$, we choose $J(s)=s-m$ on both blocks with a smooth cutoff in $[m-8,m+8]$. When $\ell-m>4$, we take $J=1$ on the lower block with support in $[m-2,m+2]$. Both choices have bounded $C^1$ norm.
+
+The factor $J(\lambda_j)-J(\lambda_i)$ in $[\partial,J]$ is now either $\delta_{ij}$ or $\pm1$ on the ordered blocks. Removing it from $\delta_{ij}^2$ leaves $\delta_{ij}$ or $\pm\delta_{ij}^2$. Expansion in $\lambda_j-m$ and $\lambda_i-m$ gives finitely many separated products. The matrix elements of $X\partial$ are skew symmetric, so each product is, up to sign, the trace in \eqref{display:bw:block} with the corresponding two scalar factors as $F,K$. After extracting $e^{-(m+\ell)/2}$, the product of their $C^1$ norms is bounded by
+$C(1+\log p)^3(1+|m_i-k|)^{-4}$. Here $m_i$ is the center for $\lambda_i$. Two powers account for the polynomial and one for $\widehat\psi'$. Summing over $m_i$, the distance between the centers and both orderings gives a bound of $CB\sqrt{h\log p}(1+\log p)^4=o(B/\log p)$.
+
+For the excluded blocks we use the global estimate
+$$
+A\sum_{i,j}e^{-\lambda_i}\left(|d_{ij}|^2+|e^{h\lambda_i}d_{ij}(h)|^2\right)\le Cp .
+$$
+Bessel's inequality and $e^{-(1-2h)\lambda_i-2hv}\le(1-2h)e^{-\lambda_i}+2he^{-v}$ reduce it to the energy identity, the bound on $D'(1)$ and the free Gaussian integral. Ordering the endpoints by increasing energy introduces a factor of at most $e^{h|\delta_{ij}|}$. If $\ell-m>100\log p$, the factor $\delta_{ij}^2 e^{-|\delta_{ij}|/2+h|\delta_{ij}|}$ is at most $Ce^{-|\delta_{ij}|/4}$. Otherwise $|m-k|>p/5$ gives $|\widehat\psi(\lambda_i-k)|\le Cp^{-4}$. Thus the total excluded contribution is $O(p^{-3})=o(B/\log p)$ since $B\ge p^{-5/2}$. This proves \eqref{display:bw:remove}.
+\end{proof}
+
+\subsection{Holomorphic splitting of the heat time and spectral localization}\label{subsec:bw:strip}
+
+To bound the transform away from zero, we allow the time $b$ in \eqref{display:bw:mixed} to vary holomorphically with $z$.
+This keeps the strip width close to one while preserving the value $b=1/2$ at $z=h$.
+\begin{proposition}\label{prop:strip}
+We fix $0<\sigma<1/\pi$ and $0<\gamma<1-\pi\sigma$ and set $Y=\sigma\log p$ and $h=p^{-\gamma}$.
+For every fixed $\epsilon>0$ and all sufficiently large $p$, we have
+\begin{align}
+\label{display:bw:away}
+  \sup_{\epsilon\le |y|\le Y}|T_y(h,1/2)|\le p^{-10}D.
+\end{align}
+\end{proposition}
+\begin{proof}
+We take $\theta>0$ so small that $\theta<\min(1/100,\epsilon^2/16)$ and $L_0=1-2\theta$ satisfies $1-\gamma-\pi\sigma/L_0>0$. For $\epsilon\le y\le Y$, we put $c=\pi/y$ and $\tau=\theta(1-e^{-c})/100$. Our choice is
+\begin{align}
+\label{display:bw:split}
+b_y(z)=\theta+(1/2-\theta)\frac{1+\tau-e^{-ch}}{1+\tau-e^{-cz}} .
+\end{align}
+This function has no pole for $\re z\ge0$ and satisfies $b_y(h)=1/2$. It is real on $\im z=y$ since $e^{-c(x+\ii y)}=-e^{-cx}$.
+
+For $0\le x=\re z\le L_0$ the reciprocal in \eqref{display:bw:split} has positive real part. Also $ch/\tau=o(1)$ uniformly since $0<c\le\pi/\epsilon$. Thus $\theta\le\re b_y\le1/2+o(1)$. For $x\ge1/4$ the stronger inequality $1-e^{-cx}\ge(1-e^{-c})/4$ implies $|b_y|\le1.03\theta$ for large $p$. On both parts of the strip the real parts of $b_y$ and $1-z-b_y$ are bounded below by a positive constant depending only on $\theta$. Lemma~\ref{lem:top} therefore bounds $T_y(z,b_y(z))$ by $C_\theta p$.
+
+We work in the rectangle $0<x<L_0$, $-1<\im z<y$. On the segment $1-4\theta\le x\le1-3\theta$ of its upper side, $|x+\ii y|^2\ge(1-4\theta)^2+\epsilon^2>1$. Thus \eqref{display:bw:top} gives a bound $C_{\theta,\epsilon}e^{-c_{\theta,\epsilon}p}$ there. The harmonic measure of this segment at $h$ is at least $c_{\theta,\epsilon}h e^{-\pi y/L_0}$. Indeed, for a nonzero smooth boundary function between zero and one supported inside the segment, with zero data on the other sides, the harmonic extension at $h$ is
+$$
+\sum_{j\ge1}a_j\sin(j\pi h/L_0)
+ \frac{\sinh(j\pi/L_0)}{\sinh(j\pi(y+1)/L_0)}.
+$$
+Here $a_j$ are the Fourier sine coefficients of the boundary function. The first coefficient is positive. For large $y$ the first term dominates the tail by $|\sin(jv)|\le j|\sin v|$. On a compact interval of heights starting at $\epsilon$ the inward derivative at zero is positive and continuous by the boundary point lemma and the series. This gives the stated lower bound for small $h$.
+
+The two-constants theorem now bounds $|T_y(h,1/2)|$ by
+$$
+C_{\theta,\epsilon}p\exp\!\left(-c_{\theta,\epsilon}ph e^{-\pi Y/L_0}\right).
+$$
+The exponent contains $p^{1-\gamma-\pi\sigma/L_0}$, which dominates $\log p$. Complex conjugation gives the same estimate for negative frequencies. Since $D\ge p^{-2}$, this proves \eqref{display:bw:away}.
+\end{proof}
+
+We take a smooth even probability density $\rho_0$ supported in $(-1/2,1/2)$ and use the test functions
+\begin{align*}
+  f&:=\rho_0*\rho_0,\qquad f_Y(y):=Y^{-1}f(y/Y),\\*
+  \widehat f_Y(x)&=|\widehat{\rho}_0(Yx)|^2.
+\end{align*}
+The next estimate relates the mass detected by $\widehat f_Y$ to the derivative of the heat trace deficit.
+\begin{proposition}\label{prop:window}
+For $Y=\sigma\log p$ with fixed $0<\sigma<1/\pi$, we have, uniformly in $\Omega$,
+\begin{align}
+\label{display:bw:sharp-window}
+  Y\int_\R\widehat f_Y\dd\Lambda
+  \le 12\sqrt{2\pi}\, f(0) B\,\frac{D'(1)}{D}+o(B).
+\end{align}
+\end{proposition}
+\begin{proof}
+We compare $f_Y$ with $g_\tau(y)=\varphi(y/\tau)$ from Lemma~\ref{lem:zero}. As in the proof of \eqref{display:unit:unit}, we take $\varphi$ real and even with $\varphi(0)=1$ and $\widehat\varphi\ge0$. For each fixed small $\tau>0$ we have
+\begin{align}
+\label{display:bw:windows}
+Y\int \widehat f_Y\dd \Lambda
+=f(0)\int\widehat g_\tau\dd \Lambda+o_\tau(B).
+\end{align}
+
+To prove this, we write $R(y)=f(y/Y)-f(0)g_\tau(y)$ and take a smooth cutoff $\eta_\epsilon(y)=\eta(y/\epsilon)$ with $\eta=1$ on $[-1,1]$ and support in $[-2,2]$. For fixed $\epsilon,\tau$ the function $(1-\eta_\epsilon)R/Y$ satisfies the hypothesis of Lemma~\ref{lem:remove}. Indeed, $\widehat f_Y(x)=\widehat f(Yx)$ has uniformly rapid decay and differentiation introduces a factor $Y=O(\log p)$. Multiplication by the cutoff preserves these estimates by convolution. The $L^1$ norm of $(1-\eta_\epsilon)R/Y$ in the frequency variable $y$ is bounded as well. Hence \eqref{display:bw:remove} and \eqref{display:bw:away}, followed by multiplication by $Y$, bound the pairing of $(1-\eta_\epsilon)R$ with $\widehat\Lambda$ by $o_{\epsilon,\tau}(B)$.
+
+Near zero, evenness gives $R(0)=R'(0)=0$. The $C^4$ norm of $\eta(u)R(\epsilon u)$ is $O_\tau(\epsilon^2)$ uniformly for $Y\ge1$. Four integrations by parts after scaling give
+$$
+|\widehat{\eta_\epsilon R}(x)|\le C_\tau\epsilon^3(1+\epsilon|x|)^{-4}.
+$$
+Summing \eqref{display:bw:mass} over the central unit intervals and using its global estimate elsewhere bounds this pairing by $C_\tau\epsilon^2B+o_{\epsilon,\tau}(B)$. First letting $p\to\infty$ and then $\epsilon\downarrow0$ proves \eqref{display:bw:windows}.
+
+It remains to compare a test at the two endpoints of a gap with the integral along the gap. For $u>0$ Jensen's inequality with the probability density $6t(1-t)$ on $[0,1]$ gives
+\begin{align}
+\label{display:bw:jensen}
+2e^{-u/2}u^2\le12u^2\int_0^1 t(1-t)e^{-tu}\dd t .
+\end{align}
+We write $P(x)=\widehat g_\tau(x)=\tau\widehat\varphi(\tau x)\ge0$. On a gap $u=\lambda_j-\lambda_i>0$, we put $x=\lambda_i-k$. We replace the average of $P(x)$ and $P(x+u)$ by the average of $P(x+tu)$ with density proportional to $t(1-t)e^{-tu}$. The derivative bound for $P$ gives an error at most
+$$
+C_\varphi\tau^2 u(1+\tau u)^4(1+\tau|x|)^{-4}.
+$$
+We multiply this error by the original factor $2e^{-u/2}u^2$ before using \eqref{display:bw:jensen} on the main term. With the remaining factor $Ae^{-\lambda_i}|d_{ij}|^2$, the errors sum to $O_\varphi(\tau B)$ on the central intervals by \eqref{display:bw:local}, since $\sum_{m\in\Z}(1+\tau|m|)^{-4}=O(1/\tau)$. The global version of the same estimate bounds the rest by $o_\tau(B)$ for fixed $\tau$.
+
+The main term after \eqref{display:bw:jensen} integrates exactly the parabola in \eqref{display:unit:gprime} against $e^{-s}P(s-k)$. It follows from \eqref{display:unit:inversion} that
+$$
+\frac1B\int P\dd \Lambda
+\le\frac{12}{\sqrt p\,\gamma_p}\frac pD\Lcal_{g_\tau}(0)
++C_\varphi\tau+o_\tau(1).
+$$
+Since $\sqrt p\,\gamma_p\to\sqrt{2\pi}$ and $D'(1)/D$ is bounded, \eqref{display:unit:zero} and \eqref{display:bw:windows} give \eqref{display:bw:sharp-window} upon letting $p\to\infty$ and then $\tau\downarrow0$.
+\end{proof}
+
+For the proof of Theorem~\ref{thm:power}, we need only an upper bound on the mass near the single threshold $k$.
+\begin{corollary}\label{cor:window}
+For a sufficiently small fixed $\epsilon_0>0$ and $\rho=\epsilon_0/Y$, the gap weights satisfy
+\begin{align}
+\label{display:bw:window}
+  Ae^{-k}\sum_{\substack{|\lambda_i-k|\le2\rho\\ j\ge1}}
+  \min(\delta_{ij}^2,\rho^2)|d_{ij}|^2\le CB\rho.
+\end{align}
+\end{corollary}
+\begin{proof}
+Since $\widehat{\rho}_0(0)=1$, we can choose $\epsilon_0$ so that $\widehat f_Y\ge1/2$ on $[-2\rho,2\rho]$.
+For $|\delta_{ij}|\le1$, the weight $e^{-(\lambda_i+\lambda_j)/2}$ is comparable to $e^{-k}$ in this window.
+Therefore \eqref{display:bw:lambda} and \eqref{display:bw:sharp-window} bound the corresponding sum in \eqref{display:bw:window} by $CB/Y$.
+For $|\delta_{ij}|>1$, the integral of the gap parabola over the first unit from $\lambda_i$ toward $\lambda_j$ is at least $1/6$.
+This unit interval lies in $[k-2,k+2]$ for large $p$.
+Integrating \eqref{display:unit:gprime} there and applying \eqref{display:unit:unit} bounds the remaining contribution by $CB\rho^2$.
+\end{proof}
+
+\section{Heat-Trace Derivative Bound and Proof of Theorem~\ref{thm:explicit}}\label{sec:heat}
+
+\subsection{Proof of Theorem~\ref{thm:explicit}(i)}\label{subsec:heat:deriv}
+
+Scaling $\Omega$ by $t^{-1/2}$ reduces \eqref{display:intro:heat-deriv} to the case $t=1$.
+We may also assume that $\Omega$ is smooth and bounded.
+Indeed, along the inner exhaustion in Section~\ref{subsec:unit:riesz}, the bound $\lambda e^{-\lambda}\le (2/e)e^{-\lambda/2}$ and heat kernel domination justify passage to the limit in $\tr e^{-L}$ and $\tr(Le^{-L})$.
+
+For $0<a<1$, we write $b=1-a$ and $r=ab$.
+We extend $p_a$ by zero and define
+\begin{align*}
+  g_a(x,y)&:=\frac{p_a(x,y)}{q_a(y-x)},\qquad
+  \langle W\rangle_a:=\frac1V\int_\Omega\int_{\R^n}q_r(y-x)W(x,y)\dd y\dd x,\\*
+  I(a)&:=\langle|\nabla_y g_a|^2\rangle_a,\qquad
+  X(s):=\int_0^s I(a)\dd a,\qquad S(s):=1-\langle g_s\rangle_s.
+\end{align*}
+Since $q_r=q_aq_b/q_1(0)$, the averages at $a$ and $b$ coincide.
+The mixed trace representation $S(s)=1-\Jcal(s,1)$ shows that $S$ is concave on $[0,1]$, with $S(0)=0$ and $S(1)=D$.
+The heat equations give
+$$
+  (\partial_a-\Delta_y)(q_a g_a^2)=-2q_a|\nabla_y g_a|^2,\qquad
+  \partial_a q_b=-\Delta_y q_b.
+$$
+Integration by parts yields $\frac{\mathrm d}{\mathrm d a}\langle g_a^2\rangle_a=-2I(a)$.
+The boundary terms vanish because both $g_a^2$ and its normal derivative vanish on $\partial\Omega$.
+Since $(1-S(a))^2\le\langle g_a^2\rangle_a\le1$, we obtain $2X(s)=1-\langle g_s^2\rangle_s$.
+The semigroup property gives $\langle g_sg_{1-s}\rangle_s=1-D$ and hence
+\begin{align}
+  \label{display:heat:mid}
+  X(s)+X(1-s)=D-\frac12\langle(g_s-g_{1-s})^2\rangle_s\le D.
+\end{align}
+To bound the energy on $[s,1-s]$ from below, we use the symmetric sum
+\begin{align*}
+  \Theta(a)&:=A\sum_{i,j}e^{-a\lambda_i-b\lambda_j}|d_{ij}|^2,\\*
+  \Psi(r)&:=\Theta(0)-\Theta(a),\qquad r=a(1-a).
+\end{align*}
+The symmetry $\Theta(a)=\Theta(1-a)$ makes $\Psi$ well defined.
+The sum rules in \eqref{display:unit:sum-rules} give $\Theta(0)=p(1-D)+D'(1)$ and $\int_0^1\Theta(a)\dd a=p(1-D)$.
+For each gap $u=\lambda_j-\lambda_i>0$, the two ordered pairs contribute to $\Psi$ the term
+$$
+  Ae^{-\lambda_i}|d_{ij}|^2\left(1+e^{-u}-2e^{-u/2}\cosh\left(\frac{u}{2}\sqrt{1-4r}\right)\right).
+$$
+The power series for $\cosh$ shows that $\Psi$ is increasing and concave on $[0,1/4]$.
+In particular, $\Psi(0)=0$ and $D'(1)=\int_0^1\Psi(a(1-a))\dd a\ge0$.
+
+We claim that the mixed energy satisfies
+\begin{align}
+  \label{display:heat:mixed}
+  r\langle\nabla_y g_a\cdot\nabla_y g_b\rangle_a=\int_0^r\Psi(u)\dd u.
+\end{align}
+To prove \eqref{display:heat:mixed}, we expand the second moment as
+\begin{align*}
+  m(a)&:=A\iint_{\Omega^2}|y-x|^2p_a(x,y)p_b(x,y)\dd x\dd y\\*
+      &=2A\sum_{i,j}\left(e^{-\lambda_i}-e^{-a\lambda_i-b\lambda_j}\right)|\ip{u_i}{x u_j}|^2.
+\end{align*}
+By \eqref{display:unit:sum-rules}, we have $m(0)=0$, $m'(0)=2n(1-D)$ and $m''(a)=-8\Theta(a)$.
+The heat equations and integration by parts give
+$$
+  m'(a)=2A\iint_{\Omega^2}(y-x)\cdot(p_a\nabla_y p_b-p_b\nabla_y p_a)\dd x\dd y.
+$$
+Using $q_a\nabla_y g_a=\nabla_y p_a+(y-x)p_a/(2a)$ and integrating the term with $\nabla_y(p_ap_b)$ by parts, we obtain
+$$
+  r\langle\nabla_y g_a\cdot\nabla_y g_b\rangle_a
+  =r\Theta(0)-\frac{n(1-D)}4+\frac{1-2a}{8}m'(a)+\frac14m(a).
+$$
+The right-hand side vanishes at $a=0$ and has derivative $(1-2a)\Psi(r)$, which proves \eqref{display:heat:mixed}.
+
+Concavity implies that $\Psi(u)/u$ is nonincreasing.
+Consequently, $r^{-2}\int_0^r\Psi(u)\dd u=\int_0^1 t\,\Psi(rt)/(rt)\dd t$ is nonincreasing as well.
+Chebyshev's integral inequality for the oppositely ordered functions $\Psi(u)/u$ and $(1-4u)^{-1/2}$ with respect to $u\dd u$ yields
+\begin{align*}
+  D'(1)&=2\int_0^{1/4}\frac{\Psi(u)}{\sqrt{1-4u}}\dd u\\*
+       &\le\frac{2\int_0^{1/4}u(1-4u)^{-1/2}\dd u}{\int_0^{1/4}u\dd u}\int_0^{1/4}\Psi(u)\dd u
+       =\frac{16}{3}\int_0^{1/4}\Psi(u)\dd u
+       \le\frac1{3r^2}\int_0^r\Psi(u)\dd u.
+\end{align*}
+Thus \eqref{display:heat:mixed} and the Cauchy--Schwarz inequality imply $I(a)+I(b)\ge 6rD'(1)$.
+Integrating over $s\le a\le 1/2$ and applying \eqref{display:heat:mid}, we obtain
+\begin{align}
+  \label{display:heat:mid-final}
+  \left(\frac12-3s^2+2s^3\right)D'(1)\le X(1-s)-X(s)\le D-2X(s).
+\end{align}
+We next estimate $X(s)$ near zero.
+For the standard Gaussian measure $\gamma$ on $\R^n$, every nonnegative $W\in H^1(\gamma)$ satisfies
+\begin{align}
+  \label{display:heat:gauss}
+  Q_\gamma(W):=\int_{\R^n}|\nabla W|^2\dd\gamma-2\int_{\R^n}W^2\dd\gamma
+  +4\left(\int_{\R^n}W\dd\gamma\right)^2\ge0.
+\end{align}
+Indeed, if $W_j$ is the Hermite component of degree $j$, we have
+$$
+  Q_\gamma(W)=2\|W_0\|_2^2-\|W_1\|_2^2+\sum_{j\ge3}(j-2)\|W_j\|_2^2.
+$$
+Only the linear component can contribute a negative term.
+When $W_1\ne0$, we rotate the coordinates so that $W_1$ is a positive multiple of $z_1$.
+The function $Z(z)=(z_1)_+^2$ satisfies $(-\partial_{z_1}^2+z_1\partial_{z_1}-2)Z=-2\ind_{\{z_1>0\}}$ and $\int Z\dd\gamma=1/2$.
+Hence the associated bilinear form satisfies $Q_\gamma(Z,W)=2\int_{\{z_1\le0\}} W\dd\gamma\ge0$ and $Q_\gamma(Z)=0$.
+Since $Z$ has a positive linear coefficient in $z_1$, some $c>0$ gives $(W-cZ)_1=0$.
+It follows that $Q_\gamma(W)=Q_\gamma(W-cZ)+2cQ_\gamma(Z,W)\ge0$.
+
+For $0<s\le1/6$, we now use $r=s(1-s)$ and $\rho=s/(1-s)$.
+We apply \eqref{display:heat:gauss} to $W_x(z):=1-g_s(x,x+\sqrt{2r}\,z)\ge0$.
+We denote by $h_j$ the average over $x\in\Omega$ of the squared $L^2(\gamma)$ norm of its Hermite component of degree $j$.
+The Hermite expansion gives
+\begin{align*}
+  X(s)&=S(s)-\frac12\sum_{j\ge0}h_j,\\*
+  2rI(s)&=\sum_{j\ge0}j h_j.
+\end{align*}
+We take jointly Gaussian vectors $Z_1,Z_2$ with standard Gaussian marginals and cross covariance $\rho I_n$.
+Since $Z_2$ conditional on $Z_1$ has mean $\rho Z_1$ and covariance $(1-\rho^2)I_n$, the Hermite generating function shows that conditional expectation multiplies each component of degree $j$ by $\rho^j$.
+The joint density of $y=x+\sqrt{2r}\,Z_1$ and $z=x+\sqrt{2r}\,Z_2$ is $q_s(y-x)q_{1-2s}(z-y)q_s(x-z)/q_1(0)$.
+In the product term of $W_x(Z_1)W_x(Z_2)$, integration over $x$ combines the two Dirichlet kernels into $p_{2s}(y,z)$.
+We therefore have
+$$
+  \sum_{j\ge0}\rho^j h_j=\frac1V\int_\Omega\E[W_x(Z_1)W_x(Z_2)]\dd x=2S(s)-S(2s).
+$$
+The concavity inequality $(1-s)S(2s)\ge(1-2s)S(s)+sD$ now yields $S(s)-sD\ge(1-s)\sum_{j\ge0}\rho^j h_j$.
+Combining these estimates gives
+\begin{align*}
+  X(s)+\left(\frac r2-s^3\right)I(s)-sD
+  &\ge \sum_{j\ge0}\left((1-s)\rho^j-\frac12+\left(\frac14-\frac{s\rho}{2}\right)j\right)h_j\\*
+  &\ge \frac{1-2s}{4}\left(2h_0-h_1+\sum_{j\ge3}(j-2)h_j\right)\ge0.
+\end{align*}
+In the second inequality, the coefficients agree for $j=0,2$.
+Their difference is $s(1-\rho)/2$ for $j=1$ and $(1-s)\rho^j+s(j-2-j\rho)/2\ge0$ for $j\ge3$ since $\rho\le1/5$.
+The last inequality follows from \eqref{display:heat:gauss}.
+Since $X'=I$, this proves the differential inequality
+\begin{align}
+  \label{display:heat:ode}
+  X(s)+\left(\frac{s(1-s)}2-s^3\right)X'(s)\ge sD,\qquad 0<s\le1/6.
+\end{align}
+For comparison with \eqref{display:heat:ode}, we use the polynomial
+$$
+  \phi(s):=\frac{2s}{3}+\frac{s^2}{6}+\frac{s^3}{3}+\frac{5s^4}{18}+\frac{4s^5}{9}.
+$$
+Direct expansion gives $s-\phi(s)-(s(1-s)/2-s^3)\phi'(s)=20s^6(1+s)/9\ge0$.
+Thus $X-\phi D$ vanishes at zero and has positive derivative wherever it is negative.
+It follows that $X(s)\ge\phi(s)D$.
+Substituting $\phi(1/6)=8227/69984$ into \eqref{display:heat:mid-final} gives $(23/54)D'(1)\le(26765/34992)D$, which proves \eqref{display:intro:heat-deriv}.
+\qed
+
+\subsection{Proof of Theorem~\ref{thm:explicit}(ii)}\label{subsec:heat:explicit}
+
+We fix $0<\sigma<1/\pi$ and $a>\sqrt{4\pi M}$ and choose
+$$
+  Y=\sigma\log p,\qquad q=\frac{a}{\sqrt{pY}},\qquad r=Y^{-2}.
+$$
+We first assume $D\ge p^{-2}$ and estimate $\Delta G=G(k+q)-G(k)$ by separating the gaps in \eqref{display:unit:gprime} at $r$.
+By \eqref{display:unit:short-gaps}, gaps longer than $r$ contribute at most $CqD/(rp)=o(D/(pY))$.
+For a gap of length $\delta_{ij}\le r$ meeting $[k,k+q]$, both endpoints are within $r+q$ of $k$.
+Since $Y(r+q)\to0$, the values of $\widehat f_Y$ at the two shifted endpoints are $1+o(1)$ uniformly.
+The full integral of the parabola is $\delta_{ij}^2/6$, while the two ordered pairs in \eqref{display:bw:lambda} have total weight $(2+o(1))Ae^{-k}\delta_{ij}^2|d_{ij}|^2$.
+Using $\Gamma(k)k^{-k}=\gamma_p e^{-k}$ and $\widehat f_Y\ge0$, we obtain
+$$
+  \Delta G\le(1+o(1))\frac{\gamma_p}{12}\int_\R\widehat f_Y\dd\Lambda
+  +o\left(\frac{D}{pY}\right).
+$$
+Combining \eqref{display:bw:sharp-window} with \eqref{display:intro:heat-deriv} and $\sqrt p\,\gamma_p\to\sqrt{2\pi}$ gives $pY\Delta G/D\le 2\pi f(0)M+o(1)$.
+We can approximate $\ind_{(-1/2,1/2)}$ in $L^2$ by smooth even probability densities $\rho_0$ supported in $(-1/2,1/2)$, so $f(0)=\int_\R\rho_0^2$ can be arbitrarily close to $1$.
+It follows that the term involving $\Delta G$ in \eqref{display:unit:comp} is at most $(4\pi M/a^2+o(1))D$.
+By \eqref{display:unit:unit}, this is at most $1-G(k+q)$ for large $p$.
+Since $F_p(q)\ge1$, we conclude that $\Ccal(k)\le F_p(q)$.
+
+If $D<p^{-2}$, the same choice of $q$ and \eqref{display:unit:unit} yield $\Delta G/q^2\le CD/(pq^2)=O(Yp^{-2})=o(q)$.
+Consequently, $\Ccal(k)\le F_p(q)+o(q)$ uniformly in $\Omega$.
+The expansion $F_p(q)=1+pq/(3k)+O(q^2)$ and \eqref{display:intro:count} give
+$$
+  \limsup_{n\to\infty} n^{3/2}(\log n)^{1/2}(1-c_n)\le\frac{2^{3/2}a}{3\sqrt{\sigma}}.
+$$
+Taking $a\downarrow\sqrt{4\pi M}$ and $\sigma\uparrow1/\pi$ gives the bound $(8\pi/3)\sqrt{M/2}$.
+The inequality $\pi<355/113$ yields $(32/9)\pi^2 M<7.93846^2$, which proves \eqref{display:intro:explicit-limsup}.
+\qed
+
+\section{A Fourth-Moment Estimate and Proof of Theorem~\ref{thm:power}}\label{sec:power}
+
+\subsection{A virial identity for pairs of eigenvalues}\label{subsec:power:virial}
+
+The estimate in \eqref{display:bw:window} restricts one endpoint of each gap.
+We now restrict both endpoints to a smaller window about $k$.
+For $p\ge10^5$ and $0<\rho\le1$, we define
+\begin{align*}
+  e_i &:= \frac{\lambda_i-k}{\rho}, \qquad
+  \Pi := \ind_{\{|L-k|\le 2\rho\}},\\*
+  P_\ell &:= -\frac{\ii}{\sqrt p}\partial_\ell, \qquad
+  (P_\ell)_{ij} := \ip{u_i}{P_\ell u_j}.
+\end{align*}
+For $0<r\le 1$, we compare the sums
+\begin{align}
+\label{display:power:pairs}
+\begin{aligned}
+  E(r) &:= \sum_{\ell=1}^n\sum_{\max(|e_i|,|e_j|)\le r}
+       (e_i-e_j)^2 |(P_\ell)_{ij}|^2,\\
+  T &:= \sum_{\ell=1}^n\sum_{|e_i|\le 2,\,j\ge 1}
+       \min\left\{1,(e_i-e_j)^2\right\}|(P_\ell)_{ij}|^2.
+\end{aligned}
+\end{align}
+The energy estimates needed for this comparison are
+\begin{align}
+\label{display:power:energy}
+\begin{aligned}
+  \sum_\ell\|P_\ell\Pi f\|_2^2 &\le c_0^2\|\Pi f\|_2^2,\\
+  \sum_\ell\|\Pi P_\ell f\|_2^2 &\le c_0^2\|f\|_2^2,
+  \qquad c_0^2:=1+8/p.
+\end{aligned}
+\end{align}
+The first bound follows from $k+2\rho\le pc_0^2$. For $f\in C_c^\infty(\Omega)$, the variational formula for $L^{-1}$ and zero extension from $H_0^1(\Omega)$ to $H^1(\R^n)$ give
+$$
+  \sum_\ell\|\Pi P_\ell f\|_2^2
+  \le c_0^2\sum_\ell\ip{\partial_\ell f}{L^{-1}\partial_\ell f}
+  \le c_0^2\int_{\R^n}\frac{\sum_\ell\xi_\ell^2}{|\xi|^2}|\widehat f(\xi)|^2\dd\xi
+  = c_0^2\|f\|_2^2.
+$$
+Density gives the second bound in \eqref{display:power:energy}.
+
+For an operator family $R=(R_\ell)$, we use the norms
+\begin{align*}
+  \|R\|_{\HS}^2 &:= \sum_\ell\tr(R_\ell^*R_\ell),\\*
+  \|R\|_{\col}^2 &:= \sup_{\|f\|_2=1}\sum_\ell\|R_\ell f\|_2^2.
+\end{align*}
+Products of families carry both indices, so $(RS)_{\ell\nu}=R_\ell S_\nu$. By summing first over $\ell$ or $\nu$, we obtain
+$$
+  \|RS\|_{\HS}\le \min\left\{\|R\|_{\col}\|S\|_{\HS},
+  \|R\|_{\HS}\|(S_\nu^*)_\nu\|_{\col}\right\}.
+$$
+For families we use the inner product $\ip{R}{S}=\sum_\ell\tr(R_\ell^*S_\ell)$, with the same convention for two indices.
+
+To estimate $E(r)$, we define
+\begin{align*}
+  Z &:= \frac{L-k}{\rho r}, \qquad J:=(1+Z^2)^{-1/2}\Pi, \qquad H:=ZJ,\\*
+  U_\ell &:= H P_\ell J,\qquad V_\ell:=U_\ell-U_\ell^*,\qquad M_\ell:=U_\ell+U_\ell^*.
+\end{align*}
+Here $P,U,V,M$ denote the corresponding operator families in the local pair estimate. The operator $Z$ acts on $\Dom L$. Since $(V_\ell)_{ij}=J_{ii} J_{jj}(e_i-e_j)(P_\ell)_{ij}/r$, the quantity $r^2\|V\|_{\HS}^2$ controls $E(r)$. Moreover, $H^2+J^2=\Pi$ and \eqref{display:power:energy} imply
+\begin{align}
+\label{display:power:norms}
+\begin{aligned}
+  \max\left\{\|V\|_{\col},\|M\|_{\col}\right\}&\le c_0,\\
+  r\|V\|_{\HS}\le r\|J^{-1}V\|_{\HS}&\le 4\sqrt T.
+\end{aligned}
+\end{align}
+Indeed, $\|Hf\pm Jg\|_2^2\le\|f\|_2^2+\|g\|_2^2$, and $|e_i-e_j|\le 4$ on $\Ran\Pi$. The inverse of $J$ is taken on this space.
+
+We use a trace identity to relate the second moment of $V$ to two fourth-order terms. The relevant quantities are
+\begin{align*}
+  F &:= \|V\|_{\HS}^2,\qquad a^2:=\|HV\|_{\HS}^2,\\*
+  \Xi &:= \sum_{\ell,\nu}\|[M_\ell,V_\nu]\|_{\HS}^2.
+\end{align*}
+\begin{lemma}\label{lem:virial}
+For $0<r\le 1$, the weighted commutators satisfy
+\begin{align}
+\label{display:power:virial}
+  (1-2/p)(F-a^2)\le \|PJV\|_{\HS}^2
+  =\frac32\|MV\|_{\HS}^2-\frac14\Xi+O(T/r).
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The inequality follows from $k-2\rho\ge p-2$ and $\|JV\|_{\HS}^2=F-a^2$. To prove the equality, we use the coordinate multiplier $X_\ell:=\rho r x_\ell/\sqrt p$ and the form
+$$
+  K_\nu(u,v):=\ip{Zu}{P_\nu v}-\ip{P_\nu u}{Zv},
+  \qquad u,v\in\Dom L.
+$$
+The relations $[X_\ell,Z]=2\ii P_\ell$, $[X_\ell,P_\nu]=\ii(\rho r/p)\ind_{\{\ell=\nu\}}I$ and $\ip{P_\ell u}{P_\nu v}=\ip{P_\nu u}{P_\ell v}$ give $K_\nu(X_\ell u,v)=K_\nu(u,X_\ell v)$. The last inner product identity follows by integration by parts.
+
+We write $S_\ell=\Pi P_\ell\Pi$ and denote the compression of the form by $K_\nu^\Pi$, so $JK_\nu^\Pi J=V_\nu$. We choose $0\le\psi\le1$ in $C_c^\infty((-3/2,3/2))$ equal to $1$ on $[-1,1]$ and use $\psi$ also for the diagonal matrix with entries $\psi(e_i)$. For $Q=\psi J^2$ and $\delta_\ell R=[\Pi X_\ell\Pi,R]/(2\ii)$, the trace of a commutator on $\Ran\Pi$ gives
+\begin{align}
+\label{display:power:trace}
+  0=\re\sum_{\ell,\nu}\tr\delta_\ell\left((ZQ)S_\ell QK_\nu^\Pi Q(K_\nu^\Pi)^*\right).
+\end{align}
+We first bound the terms in \eqref{display:power:trace} in which $\delta_\ell$ acts on $K_\nu^\Pi$, its adjoint, or $S_\ell$. We denote by $I_0$ the projection onto $|e_i|\le 3/2$ and write $\Pi^\perp=I-\Pi$. Since $(e_j-e_i)(X_\ell)_{ij}=2\ii r(P_\ell)_{ij}$ and $|e_i-e_j|\ge 1/2$ between these two subspaces, we have
+$$
+  \|\Pi^\perp P I_0\|_{\HS}\le 2\sqrt T,\qquad
+  \|\Pi^\perp X I_0\|_{\HS}\le 8r\sqrt T.
+$$
+The identity for $K_\nu$ before compression expresses $(\delta_\ell K_\nu^\Pi)_{ij}$ for $|e_i|,|e_j|\le 3/2$ as the negative of the exterior sum
+$$
+  \sum_{|e_s|>2}\left(
+  \frac{e_s-e_j}{e_s-e_i}(P_\ell)_{is}(P_\nu)_{sj}
+  -\frac{e_s-e_i}{e_s-e_j}(P_\nu)_{is}(P_\ell)_{sj}\right).
+$$
+The first ratio has the expansion
+$$
+  \frac{e_s-e_j}{e_s-e_i}
+  =\left(1-\frac{e_j}{e_s}\right)
+  \sum_{h\ge0}\left(\frac{e_i}{2}\right)^h\left(\frac{2}{e_s}\right)^h.
+$$
+Each term is a sum of two products with diagonal factors of combined norm at most $2(3/4)^h$. The second ratio has the same expansion with $i$ and $j$ interchanged. The Hilbert--Schmidt bound on $I_0P\Pi^\perp$ and the second bound in \eqref{display:power:energy} therefore give
+$\|(I_0(\delta_\ell K_\nu^\Pi)I_0)_{\ell,\nu}\|_{\HS}\le C\sqrt T$.
+The factors $Q$ restrict both sides of each differentiated form to $I_0$. The other form contributes $V_\nu$ or $V_\nu^*$, so these terms are $O(\sqrt T\|V\|_{\HS})=O(T/r)$ by \eqref{display:power:norms}.
+
+For $S_\ell$, we have
+$$
+  \delta_\ell S_\ell=\frac{\rho r}{2p}\Pi
+  -\frac{1}{2\ii}\left(\Pi X_\ell\Pi^\perp P_\ell\Pi
+  -\Pi P_\ell\Pi^\perp X_\ell\Pi\right).
+$$
+The first term contributes $O(rF)$ after summation over $\ell$. The other two contribute $O(rT)$ by the preceding exterior bounds and $\|V\|_{\col}\le c_0$.
+
+It remains to differentiate $ZQ$ and the two factors $Q$. We write $J_\ell=JP_\ell J$ and $H_\ell=HP_\ell H$. The divided differences of $z/(1+z^2)$ and $1/(1+z^2)$ give
+\begin{align*}
+  J^{-1}\delta_\ell(ZQ)J^{-1}&=(J_\ell-H_\ell)\psi+H(\delta_\ell\psi)J^{-1},\\*
+  J^{-1}(\delta_\ell Q)J^{-1}&=-M_\ell\psi+J(\delta_\ell\psi)J^{-1}.
+\end{align*}
+The entries of $\delta_\ell\psi$ are $r(P_\ell)_{ij}\int_0^1\psi'((1-t)e_i+te_j)\dd t$. Fourier inversion of $\psi'$ expresses this family as an integral of $rS_\ell$ multiplied on each side by diagonal unitaries. Thus $\|(\delta_\ell\psi)_\ell\|_{\col}\le Cr$ by \eqref{display:power:energy}. In the trace, $J^{-1}$ in these error terms acts on $J_\ell$, $V_\nu$ or $V_\nu^*$. Since $J^{-1}J_\ell=\Pi P_\ell J$, \eqref{display:power:norms} bounds their total contribution by $C(rF+\sqrt T\|V\|_{\HS})$. The remaining factors $\psi$ may be replaced by $\Pi$ with the same error bound, since
+$$
+  \|(\Pi-\psi)J\|\le r,\qquad
+  \|(\Pi-\psi)V\|_{\HS}=\|V(\Pi-\psi)\|_{\HS}\le 4\sqrt T.
+$$
+Here $\|\cdot\|$ denotes the operator norm. Consequently, \eqref{display:power:trace} reduces to
+\begin{align*}
+  0&=\re\sum_{\ell,\nu}\tr\left(V_\nu^*
+    \left((J_\ell-H_\ell)J_\ell-U_\ell M_\ell\right)V_\nu\right)\\*
+   &\quad-\re\sum_{\ell,\nu}\tr(V_\nu^*U_\ell V_\nu M_\ell)+O(T/r).
+\end{align*}
+Since $H_\ell J_\ell=U_\ell^2$ and $J_\ell^2+U_\ell^*U_\ell=JP_\ell\Pi P_\ell J$, the Hermitian part of $(J_\ell-H_\ell)J_\ell-U_\ell M_\ell$ is $JP_\ell\Pi P_\ell J-M_\ell^2$. In the second trace only the Hermitian part $M_\ell/2$ of $U_\ell$ contributes. Expanding the squares in $\Xi$ now gives
+\begin{align*}
+  \|\Pi PJV\|_{\HS}^2
+  &=\|MV\|_{\HS}^2+\frac12\re\sum_{\ell,\nu}
+    \ip{V_\nu M_\ell}{M_\ell V_\nu}+O(T/r)\\*
+  &=\frac32\|MV\|_{\HS}^2-\frac14\Xi+O(T/r).
+\end{align*}
+Finally, $\|\Pi^\perp P I_0\|_{\HS}\le 2\sqrt T$ and $\|(\Pi-I_0)J\|\le r$ imply $\|\Pi^\perp PJV\|_{\HS}\le C(\sqrt T+r\|V\|_{\HS})$. This proves \eqref{display:power:virial}.
+\end{proof}
+
+\subsection{A local estimate for pairs of eigenvalues}\label{subsec:power:decay}
+
+We combine the virial identity with the derivatives of the second and fourth moments of $V$. The fourth moment allows us to retain the negative commutator term in \eqref{display:power:virial}.
+
+\begin{proposition}\label{prop:pair}
+For $p\ge 10^5$ and $0<\rho\le 1$, the sums in \eqref{display:power:pairs} satisfy
+\begin{align}
+\label{display:power:decay}
+  E(r)\le C r^{31/56}T,\qquad 0<r\le 1.
+\end{align}
+\end{proposition}
+
+\begin{proof}
+We define the positive semidefinite matrix $B_0$ and the fourth moment $b^2$ by
+\begin{align*}
+  B_0&:=\sum_\nu V_\nu V_\nu^*=\sum_\nu V_\nu^*V_\nu,\\*
+  b^2&:=\tr(B_0^2)=\|VV\|_{\HS}^2\le c_0^2F.
+\end{align*}
+The equality of the two sums follows from $V_\nu^*=-V_\nu$, and the bound follows from \eqref{display:power:norms}. To estimate $\|MV\|_{\HS}^2$ and $\Xi$ in terms of the same mixed product, we define
+\begin{align*}
+  d_0^2&:=\sum_{\ell,\nu}\|U_\ell^*V_\nu\|_{\HS}^2,\qquad
+  z_0:=\re\sum_{\ell,\nu}\ip{V_\ell V_\nu}{U_\ell V_\nu},\\*
+  Y_{\ell\nu}&:=[V_\ell,V_\nu],\qquad y_0^2:=\|Y\|_{\HS}^2.
+\end{align*}
+Since $U_\ell=V_\ell+U_\ell^*$ and $M_\ell=V_\ell+2U_\ell^*$, we have
+$$
+  \|MV\|_{\HS}^2=4d_0^2+4z_0-3b^2.
+$$
+We use $H_\ell=HP_\ell H$ and $J_\ell=JP_\ell J$ as in the proof of Lemma~\ref{lem:virial}. The relations $H^2+J^2=\Pi$ and $H_\ell J_\ell=U_\ell^2$, together with \eqref{display:power:energy}, yield
+\begin{align*}
+  \sum_{\ell,\nu}\|H_\ell V_\nu\|_{\HS}^2&\le c_0^2a^2-d_0^2,\\*
+  \sum_{\ell,\nu}\|J_\ell V_\nu\|_{\HS}^2&\le c_0^2(F-a^2)-d_0^2-2z_0+b^2,\\*
+  \re\sum_{\ell,\nu}\ip{H_\ell V_\nu}{J_\ell V_\nu}&=d_0^2+z_0-b^2.
+\end{align*}
+For real $\mu$, the nonnegativity of $\sum_{\ell,\nu}\|\left((1-\mu)H_\ell-\mu J_\ell\right)V_\nu\|_{\HS}^2$ therefore gives
+\begin{align}
+\label{display:power:mixed}
+  d_0^2\le c_0^2a^2-2\mu(c_0^2a^2+z_0-b^2)+\mu^2(c_0^2F-b^2).
+\end{align}
+To bound $\Xi$ from below, we use the symmetric part $S_{\ell\nu}=(V_\ell V_\nu+V_\nu V_\ell)/2$, which satisfies $\|S\|_{\HS}^2=b^2-y_0^2/4$. Cyclicity of the trace and $M_\ell=V_\ell+2U_\ell^*$ give
+$$
+  \re\sum_{\ell,\nu}\ip{[M_\ell,V_\nu]}{S_{\ell\nu}}
+  =\re\sum_\ell\tr(M_\ell V_\ell B_0)=2z_0-b^2.
+$$
+For real $\lambda_0$, the nonnegativity of $\sum_{\ell,\nu}\|[M_\ell,V_\nu]-\lambda_0S_{\ell\nu}\|_{\HS}^2$ yields
+\begin{align}
+\label{display:power:commutator}
+  \Xi\ge 2\lambda_0(2z_0-b^2)-\lambda_0^2\left(b^2-y_0^2/4\right).
+\end{align}
+We use $\mu=1/6$ in \eqref{display:power:mixed} and $\lambda_0=8/5$ in \eqref{display:power:commutator}. Substitution into \eqref{display:power:virial} yields, for $\delta:=1-2/p-c_0^2/6$,
+\begin{align}
+\label{display:power:second}
+  \delta F\le (1+4c_0^2)a^2+\frac{12}{5}z_0-\frac{92}{75}b^2-\frac4{25}y_0^2+CT/r.
+\end{align}
+
+We next relate the last three terms involving $z_0$, $b^2$ and $y_0^2$ to the derivative of $b^2$. The two contributions from differentiating the weights are
+\begin{align*}
+  u_0&:=\|HB_0\|_{\HS}^2,\\*
+  v_0&:=\|HVV\|_{\HS}^2.
+\end{align*}
+Using \eqref{display:power:energy} and the Cauchy--Schwarz inequality, we obtain
+$$
+  z_0=\re\sum_\ell\ip{HV_\ell}{P_\ell JB_0}
+  \le c_0a\sqrt{b^2-u_0}.
+$$
+To estimate $v_0$, we use the identity
+$$
+  V_\ell^2 V_\nu^2-V_\ell V_\nu^2 V_\ell
+  =V_\ell Y_{\ell\nu}V_\nu+V_\ell V_\nu Y_{\ell\nu}.
+$$
+We multiply by $H^2$, take traces and sum over $\ell,\nu$. Since $Y_{\nu\ell}=-Y_{\ell\nu}$, the second term on the right contributes $-\|HY\|_{\HS}^2/2$. Thus the family $R_{\ell\nu}=V_\ell H^2V_\nu$ satisfies
+\begin{align*}
+  u_0-v_0&=\re\ip{R}{Y}-\frac12\|HY\|_{\HS}^2,\\*
+  \|R\|_{\HS}^2&=\|HB_0H\|_{\HS}^2\le u_0,\qquad
+  \re\ip{R}{VV}=u_0.
+\end{align*}
+For $\tau_0=3/5$ and $\kappa_0=13/4$, we apply Young's inequality to $\ip{R}{Y-\tau_0 VV}$. Since $\re\ip{Y}{VV}=y_0^2/2$, we obtain
+\begin{align}
+\label{display:power:fourth}
+\begin{aligned}
+  u_0+v_0
+  &\le (2-\tau_0+\kappa_0)u_0+\frac12 y_0^2
+     +\frac{\|Y-\tau_0 VV\|_{\HS}^2}{4\kappa_0}\\
+  &=\frac{93}{20}u_0+\frac{69}{130}y_0^2+\frac9{325}b^2.
+\end{aligned}
+\end{align}
+To eliminate $y_0^2$ between \eqref{display:power:second} and \eqref{display:power:fourth}, we choose the parameters
+\begin{align*}
+  \theta_1&:=\frac{319}{500}, \qquad \gamma_0:=\frac{4}{25}\frac{130}{69}=\frac{104}{345},\\*
+  q_0&:=\frac{92}{75}+\gamma_0\left(\theta_1-\frac9{325}\right)=\frac{20278}{14375}.
+\end{align*}
+Since $q_0-93\gamma_0/20=128/14375>0$, the bound in \eqref{display:power:fourth} implies
+$$
+  \frac{92}{75}b^2+\frac4{25}y_0^2
+  \ge q_0(b^2-u_0)+\gamma_0(u_0+v_0-\theta_1 b^2).
+$$
+The estimate for $z_0$ gives $12z_0/5-q_0(b^2-u_0)\le 36c_0^2a^2/(25q_0)$. For $p\ge 10^5$, we have $c_0^2\le 1.00008$ and $\delta\ge 0.8333$, so
+$$
+  \frac{1+(4+36/(25q_0))c_0^2}{\delta}
+  \le\frac{3052453624}{422441435}<\frac{224}{31}.
+$$
+Consequently, with $x:=224/31$, \eqref{display:power:second} becomes
+\begin{align}
+\label{display:power:moments}
+  \delta F\le x\delta a^2-\gamma_0(u_0+v_0-\theta_1 b^2)+CT/r.
+\end{align}
+
+We differentiate with respect to $r$ at fixed $\rho$. Since $rJ'=H^2J$ and $rV_\nu'=H^2V_\nu+V_\nu H^2-V_\nu$, cyclicity of the trace gives
+\begin{align*}
+  r(r^2F)'&=4r^2a^2,\\*
+  r(r^2b^2)'&=4r^2(u_0+v_0)-2r^2b^2.
+\end{align*}
+These identities suggest the combination
+$$
+  \Hcal(r):=r^2\left(\delta F-\frac{\gamma_0}{x}b^2\right).
+$$
+We have $\delta r^2F/2\le\Hcal(r)\le\delta r^2F$ since $\gamma_0c_0^2/x<\delta/2$. Combining \eqref{display:power:moments} with $\theta_1\le 1/2+1/x$ gives
+$$
+  xr\Hcal'(r)\ge 4\delta r^2 F+(2-4\theta_1)\gamma_0 r^2 b^2-CrT
+  \ge 4\Hcal(r)-CrT.
+$$
+Since $\vartheta:=4/x=31/56<1$, integration of $(r^{-\vartheta}\Hcal(r))'\ge -Cr^{-\vartheta}T$ from $r$ to $1$ yields $\Hcal(r)\le Cr^\vartheta T$ by \eqref{display:power:norms}. For $|e_i|\le r$, we have $J_{ii}^2\ge 1/2$. Hence $E(r)\le 4r^2F$, which proves \eqref{display:power:decay}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:power}}\label{subsec:power:comparison}
+
+We use Proposition~\ref{prop:pair} to estimate $G(k+q)-G(k)$ directly in the one-sided comparison \eqref{display:unit:comp}. We fix $0<\sigma<1/\pi$ and take $\rho=\epsilon_0/(\sigma\log p)$ as in Corollary~\ref{cor:window}. For $\vartheta=31/56$ and a fixed $b_2>0$ to be chosen below, the window length is
+\begin{align}
+\label{display:power:length}
+  q:=b_2\left(\frac{\rho^{1-\vartheta}}p\right)^{1/(2-\vartheta)}
+  =b_2 p^{-56/81}\rho^{25/81}.
+\end{align}
+In particular, $4q<\rho<1$ for sufficiently large $p$.
+
+We first assume $D\ge p^{-2}$.
+Since $\sum_\ell|(P_\ell)_{ij}|^2=|d_{ij}|^2/p$, the bound in \eqref{display:bw:window} reads $Ae^{-k}p\rho^2T\le CB\rho$.
+If a gap of length at most $v$ meets $[k,k+q]$ and $q\le v$, both endpoints lie within $2v$ of $k$.
+Thus \eqref{display:power:decay} at $r=2v/\rho$ gives, for $q\le v\le\rho/2$,
+\begin{align}
+\label{display:power:mass}
+  Ae^{-k}\sum_{\substack{0<\delta_{ij}\le v\\ \lambda_i<k+q,\ \lambda_j>k}}
+    \delta_{ij}^2|d_{ij}|^2
+  \le Ae^{-k}p\rho^2 E(2v/\rho)
+  \le CB\rho^{1-\vartheta}v^\vartheta.
+\end{align}
+We apply \eqref{display:unit:short-gaps} with $r=\rho/4$.
+For $0<\delta_{ij}\le q$, we use \eqref{display:power:mass} with $v=q$.
+For $v<\delta_{ij}\le 2v$ with $v=2^j q<\rho/4$, we use $q\delta_{ij}\le(q/v)\delta_{ij}^2$ and apply \eqref{display:power:mass} at $2v$.
+Since $\gamma_p B=O(D/p)$, summation gives
+\begin{align*}
+  G(k+q)-G(k)
+  &\le C\frac Dp\left(\rho^{1-\vartheta}q^\vartheta
+        \left(1+\sum_{j\ge0}2^{j(\vartheta-1)}\right)+\frac q\rho\right)\\*
+  &\le C\frac Dp\,\rho^{1-\vartheta}q^\vartheta.
+\end{align*}
+The series converges because $\vartheta<1$, and \eqref{display:power:length} gives $q/\rho=o(\rho^{1-\vartheta}q^\vartheta)$.
+Dividing by $q^2$ and using \eqref{display:power:length} again, we obtain
+\begin{align}
+\label{display:power:increment}
+  \frac{G(k+q)-G(k)}{q^2}\le C\frac Dp\rho^{1-\vartheta}q^{\vartheta-2}
+  =Cb_2^{\vartheta-2}D.
+\end{align}
+For each fixed $b_2$, \eqref{display:power:increment} holds for sufficiently large $p$ with $C$ independent of $b_2$.
+By \eqref{display:unit:unit}, $G(k+q)\le 1-D/2$.
+Choosing $b_2$ large enough to bound the second term of \eqref{display:unit:comp} by $D/2$, we obtain $\Ccal(k)\le1+Cq$.
+
+If $D<p^{-2}$, \eqref{display:unit:unit} gives $(G(k+q)-G(k))/q^2\le Cp^{-3}q^{-2}=o(q)$. The comparison \eqref{display:unit:comp} again gives $\Ccal(k)\le 1+Cq$. Combining both cases with \eqref{display:intro:count}, we conclude that
+$$
+  0\le 1-c_n\le Cq/p=O\left(n^{-137/81}(\log n)^{-25/81}\right).
+$$
+This proves \eqref{display:intro:power-limsup}.\qed
+
+\section{Comparison with Earlier Bounds and the Counting Estimate}\label{sec:remarks}
+
+\subsection{The high-dimensional limit of the Wang--Xie coefficient}\label{subsec:remarks:coupled}
+
+We evaluate the coupled coefficient $C_n^{\mathrm{new}}$ in Table~\ref{tab:prog}.
+The substitutions $a=1+s/p$ and $t=a(1-v/p)$ in the variational formula of Wang and Xie~\cite[Theorem~4.1]{WangXie2026b} give
+\begin{align}
+\label{display:remarks:quotient}
+\begin{aligned}
+  (C_n^{\mathrm{new}})^{-p}
+    &=\inf_{s>0}\frac{a^p}{s}\int_0^p\left(1-\frac vp\right)^{p-1}
+       \max_{\substack{0\le u\le1\\tu\le1}}\{avu-\Psi(t,u)\}\dd v,\\
+  \Psi(t,u)&:=u\left(\sqrt t\,u-\sqrt{(1-u)(1-tu)}\right)_+^2.
+\end{aligned}
+\end{align}
+The choice $u=1/(1+t)$ has zero penalty.
+Since $t\le a$, the expression minimized in \eqref{display:remarks:quotient} is at least $pa^{p+1}/((p+1)s(1+a))$.
+This bound and $(1+s/p)^p\ge1+s+s^2/4$ for $p\ge2$ confine near minimizers to a fixed compact subinterval of $(0,\infty)$, since the value at $s=1$ is bounded.
+
+On each such interval the integrand is bounded by $Cve^{-v/2}$.
+For bounded $v$, the maximum converges uniformly by continuity after rescaling its domain to $[0,1]$.
+The expression under the infimum therefore converges locally uniformly to $e^s I/s$, with
+\begin{align*}
+  I&:=\int_0^\infty e^{-v}\max_{0\le u\le1}\{vu-u(2u-1)_+^2\}\dd v\\*
+   &=\frac12+\int_{1/2}^1 e^{-(12u^2-8u+1)}\dd u.
+\end{align*}
+Indeed, the convex function $\psi(u)=u(2u-1)_+^2$ satisfies $\psi(0)=0$, so the maximum is $\int_0^1(v-\psi'(u))_+\dd u$.
+Integration in $v$ gives the second equality.
+Since $e^s/s$ has minimum $e$, we obtain $(C_n^{\mathrm{new}})^{-p}\to eI$ and hence
+$$
+  \lim_{n\to\infty}n(1-C_n^{\mathrm{new}})=2(1+\log I)<1.13074.
+$$
+The decimal bound follows by integrating the Taylor upper bound of degree $42$ for $e^{-x}$ and using the first $17$ odd powers in the series for $\log I=-2\operatorname{arctanh}((1-I)/(1+I))$.
+
+\subsection{The Fourier window and the one-sided comparison}\label{subsec:remarks:boxes}
+
+The scale $1/Y$ in \eqref{display:bw:sharp-window} has a simple interpretation.
+For a nonnegative Schwartz function $K$ with $K(0)\ge1$ and $\operatorname{supp}\widehat K\subset[-Y,Y]$, Poisson summation gives
+$$
+  \int_\R K(x)\dd x=h\sum_{j\in\Z}K(jh)\ge h,\qquad 0<h<2\pi/Y.
+$$
+Thus $\int_\R K\ge2\pi/Y$.
+The functions $K=\widehat f_Y$ used in Section~\ref{sec:bw} have integral $2\pi f(0)/Y$, with $f(0)$ arbitrarily close to one.
+This shows that the integral bound is sharp within this class of nonnegative test functions. For related extremal problems, we refer to~\cite{CarneiroLittmannVaaler2013}.
+
+The comparison \eqref{display:unit:comp} also incurs a loss because it uses only the sign of $G'(k)$.
+We denote its right-hand side by $\Bcal_\Omega(q)$ and consider the boxes $\Omega_n=(0,3\sqrt{\pi}\,p)\times(0,R_n)^{n-1}$.
+The normalized counting function of each box is at most one by P\'olya's tiling result~\cite{Polya1961}.
+For suitable finite $R_n$, we claim that
+\begin{align}
+\label{display:remarks:boxes}
+  \inf_{0<q\le1}\Bcal_{\Omega_n}(q)=1+\frac{1/3+o(1)}p.
+\end{align}
+For fixed $n$, the transverse Riemann sums for $G$ and $G'$ converge uniformly on $[k,k+1]$ as $R_n\to\infty$.
+Indeed, the summands involve $(s-v)_+^2$ and $2(s-v)_+$, which are continuous with a common compact frequency support.
+Writing $h=\sqrt\pi/(3p)$, radial integration in the transverse variables gives the limit
+\begin{align*}
+  G_\infty(s)&=h\sum_{j\ge1} f_s(jh),\\*
+  f_s(x)&:=\frac{2\Gamma(p+3)}{\sqrt{\pi s}\,\Gamma(p+5/2)}
+              \left(1-\frac{x^2}s\right)_+^{p+3/2}.
+\end{align*}
+The beta integral gives $\int_0^\infty f_s(x)\dd x=1$.
+For large $p$, the second spatial derivatives of $f_s$ and $p\,\partial_s f_s$ are bounded by $C(1+x^6)e^{-x^2/2}$, uniformly for $k\le s\le k+1$.
+This follows by factoring out $(1-x^2/s)_+^{p-3/2}$ and using $s=p+O(1)$ and Stirling's formula.
+The trapezoidal rule thus gives
+\begin{align*}
+  G_\infty(s)&=1-\frac h2 f_s(0)+O(h^2),\\*
+  G_\infty'(s)&=\frac h{4s}f_s(0)+O(h^2/p).
+\end{align*}
+We choose $R_n$ large enough that both transverse approximation errors are at most $p^{-3}$.
+Since $f_s(0)\to2/\sqrt\pi$ uniformly, it follows that $1-G(s)=(1+o(1))/(3p)$ and $G'(s)=(1+o(1))/(6p^2)$.
+Bernoulli's inequality gives $F_p(q)\ge1+pq/(3k)$.
+Substituting in \eqref{display:unit:comp}, we obtain
+$$
+  \Bcal_{\Omega_n}(q)-1\ge
+  -\frac{1+o(1)}{3p}+\frac{1-o(1)}3\left(q+\frac1{p^2q}\right)
+  \ge\frac{1/3-o(1)}{p}.
+$$
+The choice $q=1/p$ gives the matching upper bound and proves \eqref{display:remarks:boxes}.
+Thus a uniform estimate based solely on this optimized right-hand side cannot give $1-c_n=o(n^{-2})$ through \eqref{display:intro:count}.
+
+{\small
+\bibliographystyle{amsplain}
+\bibliography{references}
+}
+
+\end{document}

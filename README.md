@@ -1,0 +1,39 @@
+# On Pólya’s Conjecture for Dirichlet Eigenvalues in High Dimensions
+
+[Read the anonymous preprint (PDF)](main.pdf)
+
+For an open set $\Omega\subset\mathbb{R}^n$ of finite positive measure, let $\lambda_j(\Omega)$ denote the Dirichlet eigenvalues, counted with multiplicity. We study the best constant in Pólya’s conjectured lower bound for Dirichlet eigenvalues in dimension $n$
+
+$$
+c_n=\inf_{\Omega,\,j\ge1}\frac{\lambda_j(\Omega)}{4\pi^2\left(j/(\omega_n|\Omega|)\right)^{2/n}},
+$$
+
+where $\omega_n$ is the volume of the unit ball. The infimum is taken over all open sets of finite positive measure and all positive indices. Pólya’s conjecture asserts that $c_n=1$. We prove that, as $n$ tends to infinity,
+
+$$
+0\le 1-c_n=O\left(n^{-137/81}(\log n)^{-25/81}\right).
+$$
+
+A separate heat trace argument gives the explicit bound
+
+$$
+\limsup_{n\to\infty}n^{3/2}(\log n)^{1/2}(1-c_n)<7.93846.
+$$
+
+The stronger estimate uses a fourth-moment bound for pairs of eigenvalues. In particular, $n^{3/2}(\log n)^{1/2}(1-c_n)$ tends to zero.
+
+## Reproducibility
+
+The manuscript uses `main.tex`, `preamble.tex` and `references.bib`. With a TeX distribution that includes pdfLaTeX, BibTeX and latexmk, the following command builds the PDF.
+
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
+
+The following Python 3.8+ command checks the numerical bounds on the heat trace constant, the fourth-moment coefficients, the exponents and the Wang–Xie comparison using exact rational arithmetic. It requires only the standard library.
+
+```sh
+python -B verify_constants.py
+```
+
+These checks cover the scalar calculations. The analytic arguments are given in the paper.
