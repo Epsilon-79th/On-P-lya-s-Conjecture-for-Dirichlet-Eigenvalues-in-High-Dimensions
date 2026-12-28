@@ -1,0 +1,51 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{Berezin1972}
+Felix~A. Berezin, \emph{Covariant and contravariant symbols of operators}, Izv.
+  Akad. Nauk SSSR Ser. Mat. \textbf{36} (1972), 1134--1167.
+
+\bibitem{CHM1996}
+J.-M. Combes, P.~D. Hislop, and E.~Mourre, \emph{Spectral averaging,
+  perturbation of singular spectra, and localization}, Trans. Amer. Math. Soc.
+  \textbf{348} (1996), no.~12, 4883--4894.
+
+\bibitem{FilonovLevitinPolterovichSher2023}
+Nikolay Filonov, Michael Levitin, Iosif Polterovich, and David~A. Sher,
+  \emph{P{\'o}lya's conjecture for {E}uclidean balls}, Invent. Math.
+  \textbf{234} (2023), no.~1, 129--169.
+
+\bibitem{HarrellStubbe1997}
+Evans~M. Harrell, II and Joachim Stubbe, \emph{On trace identities and
+  universal eigenvalue estimates for some partial differential operators},
+  Trans. Amer. Math. Soc. \textbf{349} (1997), no.~5, 1797--1809.
+
+\bibitem{Laptev1997}
+Ari Laptev, \emph{Dirichlet and {N}eumann eigenvalue problems on domains in
+  {E}uclidean spaces}, J. Funct. Anal. \textbf{151} (1997), no.~2, 531--545.
+
+\bibitem{LevitinParnovski2002}
+Michael Levitin and Leonid Parnovski, \emph{Commutators, spectral trace
+  identities, and universal estimates for eigenvalues}, J. Funct. Anal.
+  \textbf{192} (2002), no.~2, 425--445.
+
+\bibitem{LiYau1983}
+Peter Li and Shing-Tung Yau, \emph{On the {S}chr{\"o}dinger equation and the
+  eigenvalue problem}, Comm. Math. Phys. \textbf{88} (1983), no.~3, 309--318.
+
+\bibitem{Polya1961}
+George P{\'o}lya, \emph{On the eigenvalues of vibrating membranes}, Proc.
+  London Math. Soc. (3) \textbf{11} (1961), 419--433.
+
+\bibitem{Weyl1912}
+Hermann Weyl, \emph{Das asymptotische {V}erteilungsgesetz der {E}igenwerte
+  linearer partieller {D}ifferentialgleichungen}, Math. Ann. \textbf{71}
+  (1912), no.~4, 441--479.
+
+\end{thebibliography}
