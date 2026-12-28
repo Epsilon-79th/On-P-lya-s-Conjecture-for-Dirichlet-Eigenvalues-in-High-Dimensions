@@ -38,8 +38,9 @@ $$
 for the Dirichlet eigenvalues of open sets $\Omega\subset\R^n$ of finite positive measure.
 Here $\omega_n$ denotes the volume of the unit ball. We prove that
 $$
- \lim_{n\to\infty}n^\alpha(1-c_n)=0\qquad\text{for every fixed }\alpha>0.
+ 0\le 1-c_n\le 2n^{-1-\log n}
 $$
+for all sufficiently large $n$.
 We retain the loss in a trace bound for a compressed Fourier multiplier.
 A commutator identity reduces the error in recovering the eigenvalue count to pairs
 of eigenvalues across a spectral threshold. Averaging the slope of the multiplier
@@ -70,14 +71,15 @@ $$
 $$
 Weyl's law on a cube~\cite{Weyl1912} gives $c_n\le1$.
 The Berezin--Li--Yau inequality~\cite{Berezin1972,LiYau1983} gives $c_n\ge n/(n+2)$.
-We prove that the deficit $1-c_n$ tends to zero faster than every inverse power of $n$.
+We prove the following bound for the deficit $1-c_n$, where $\log$ denotes the natural logarithm.
 
 \begin{theorem}\label{thm:limit}
-For every fixed $\alpha>0$, we have
-$$
- \lim_{n\to\infty}n^\alpha(1-c_n)=0.
-$$
+For all sufficiently large $n$, we have
+\begin{align}\label{display:limit:deficit}
+ 0\le 1-c_n\le 1-(1+n^{-\log n})^{-2/n}\le 2n^{-1-\log n}.
+\end{align}
 \end{theorem}
+In particular, \eqref{display:limit:deficit} implies that $\lim_{n\to\infty}n^\alpha(1-c_n)=0$ for every fixed $\alpha>0$.
 
 It suffices to take bounded sets in the infimum. Indeed, as $R\to\infty$,
 $\lambda_k(\Omega\cap B(0,R))$ decreases to $\lambda_k(\Omega)$ by the min--max principle
@@ -89,7 +91,7 @@ $\lambda_k$ to $n/2$. We therefore have
  \qquad w=\frac{\omega_n(n/2)^{n/2}}{(2\pi)^n}.
 \end{align}
 A fixed upper bound greater than one for this supremum gives only $1-c_n=O(1/n)$.
-We take $h=n^{-\log n}$, so that $n^\alpha h\to0$ for every fixed $\alpha>0$.
+We take $h=n^{-\log n}$.
 We will prove that
 \begin{align}\label{display:limit:count}
  k\le(1+h)w|\Omega|\qquad\text{if }\lambda_k(\Omega)=n/2
@@ -534,11 +536,12 @@ Since $\E\sigma\ge1$, the remaining error is at most $(\E\sigma)hw|\Omega|/3$
 for all sufficiently large $n$. This proves \eqref{display:limit:count}.
 
 It follows from \eqref{display:intro:count} and \eqref{display:limit:count} that
-$c_n\ge(1+h)^{-2/n}\ge(1+h)^{-1}$. Thus for every fixed $\alpha>0$ we have
+$c_n\ge(1+h)^{-2/n}$. Since $1-e^{-x}\le x$ for $x\ge0$, we have
 $$
- 0\le n^\alpha(1-c_n)\le n^\alpha h=n^{\alpha-\log n}\longrightarrow0.
+ 0\le 1-c_n\le 1-(1+h)^{-2/n}\le \frac{2}{n}\log(1+h)
+ \le \frac{2h}{n}=2n^{-1-\log n}.
 $$
-This completes the proof.
+This proves \eqref{display:limit:deficit}.
 \end{proof}
 
 \medskip

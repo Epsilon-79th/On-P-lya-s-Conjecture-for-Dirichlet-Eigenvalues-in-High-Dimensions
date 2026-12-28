@@ -16,11 +16,13 @@ where $\omega_n$ is the volume of the unit ball. The infimum runs over all such 
 
 ## Main result
 
-For every fixed $\alpha>0$, we have
+For all sufficiently large $n$, we have
 
 $$
-\lim_{n\to\infty}n^\alpha(1-c_n)=0.
+0\le 1-c_n\le 1-(1+n^{-\log n})^{-2/n}\le 2n^{-1-\log n}.
 $$
+
+Here $\log$ denotes the natural logarithm. In particular, $\lim_{n\to\infty}n^\alpha(1-c_n)=0$ for every fixed $\alpha>0$.
 
 After normalizing $\lambda_k(\Omega)=n/2$, we compare the index $k$ with the volume predicted by Weyl’s law. We retain the loss in a trace bound for a compressed Fourier multiplier. A commutator identity and spectral averaging control the contribution of eigenvalue pairs across the threshold.
 
