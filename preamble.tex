@@ -1,52 +1,30 @@
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage[
-  a4paper,
-  left=1.55cm,
-  right=1.55cm,
-  top=1.45cm,
-  bottom=1.60cm,
-  footskip=0.80cm
-]{geometry}
-\usepackage{xcolor}
-\usepackage{cite}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!55!black]{hyperref}
-\hypersetup{pdftitle={Superpolynomial Convergence to Pólya’s Dirichlet Bound via Spectral Averaging}}
-
-\allowdisplaybreaks
-\AtBeginDocument{%
-  \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}%
-  \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}%
-  \setlength{\abovedisplayshortskip}{3pt plus 2pt minus 1pt}%
-  \setlength{\belowdisplayshortskip}{3pt plus 2pt minus 1pt}%
-}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\floatsep}{7pt plus 2pt minus 2pt}
-\setlength{\intextsep}{7pt plus 2pt minus 2pt}
-\renewcommand{\topfraction}{0.90}
-\renewcommand{\bottomfraction}{0.80}
-\renewcommand{\textfraction}{0.07}
-\renewcommand{\floatpagefraction}{0.80}
-
-\numberwithin{equation}{section}
+\usepackage[top=17mm,bottom=18mm,left=21mm,right=17mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,microtype,xcolor}
+\usepackage[mathlines]{lineno}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdfauthor={Chenhao Jin, Yifan Wang, Hehu Xie},pdfsubject={Working draft}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\arccot}{arccot}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
-
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\E}{\mathbb{E}}
-\newcommand{\F}{\mathcal{F}}
-\newcommand{\ind}{\mathbf{1}}
-\newcommand{\ii}{\mathrm{i}}
-\newcommand{\dd}{\,\mathrm{d}}
-\newcommand{\dxi}{\dd\bar\xi}
-\newcommand{\dz}{\dd\bar z}
-\newcommand{\re}{\operatorname{Re}}
-\newcommand{\im}{\operatorname{Im}}
-\newcommand{\tr}{\operatorname{Tr}}
-\newcommand{\ran}{\operatorname{Ran}}
-\newcommand{\sgn}{\operatorname{sgn}}
-\newcommand{\ip}[2]{\langle #1, #2 \rangle}
-\newcommand{\vp}{\varphi}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\renewcommand\linenumberfont{\normalfont\sffamily\scriptsize\color{black!55}}
+\setlength\linenumbersep{10pt}
+\AtBeginDocument{%
+  \setlength{\jot}{2pt}%
+  \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}%
+}
+\allowdisplaybreaks[2]
+\raggedbottom

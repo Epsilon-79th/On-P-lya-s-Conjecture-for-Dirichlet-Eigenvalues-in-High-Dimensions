@@ -1,554 +1,2463 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \input{preamble}
-\hypersetup{pdfauthor={Chenhao Jin, Yifan Wang, Hehu Xie}}
-
+\hypersetup{pdftitle={Stretched exponential bounds for the deficit in Polya's Dirichlet conjecture}}
+\let\fundingtext\empty
+\newcommand{\paperfunding}[1]{\def\fundingtext{#1}}
+\paperfunding{}
+\newcommand{\fundingmark}{\ifx\fundingtext\empty\else\textsuperscript{$\star$}\fi}
+\title{\vspace{-1.5em}\Large\bfseries Stretched exponential bounds for the deficit\\
+ in P\'olya's Dirichlet conjecture\fundingmark}
+\author{\normalsize Chenhao Jin\textsuperscript{1},\quad
+ Yifan Wang\textsuperscript{2},\quad Hehu Xie\textsuperscript{3,4}}
+\date{}
 \begin{document}
-
-\begin{center}
-  {\Large\bfseries Superpolynomial Convergence to P\'olya's Dirichlet Bound\\
-  via Spectral Averaging\par}
-  \medskip
-  {\large Chenhao Jin\textsuperscript{1}, Yifan Wang\textsuperscript{2},
-   and Hehu Xie\textsuperscript{3,4}\par}
-  \medskip
-  {\small
-    \textsuperscript{1}School of Mathematical Sciences, University of Science and Technology of China,\\
-    Hefei, Anhui 230026, China\par
-    \smallskip
-    \textsuperscript{2}School of Statistics and Mathematics, Central University of Finance and Economics,\\
-    Beijing 102206, China\par
-    \smallskip
-    \textsuperscript{3}SKLMS, NCMIS, Institute of Computational Mathematics,\\
-    Academy of Mathematics and Systems Science, Chinese Academy of Sciences,\\
-    No.~55 Zhongguancun Donglu, Beijing 100190, China\par
-    \smallskip
-    \textsuperscript{4}School of Mathematical Sciences, University of Chinese Academy of Sciences,\\
-    Beijing 100049, China\par}
-\end{center}
+\pdfbookmark[0]{Main text}{main}
+\maketitle
+\vspace{-2em}
 \begin{NoHyper}
-  \renewcommand{\thefootnote}{}
-  \footnotetext{The authors are listed in alphabetical order by surname.}
+\renewcommand{\thefootnote}{}
+\footnotetext{%
+\ifx\fundingtext\empty\else\textsuperscript{$\star$}\fundingtext\par\fi
+\textsuperscript{1}School of Mathematical Sciences, University of Science and Technology of China,
+Hefei, Anhui 230026, China.\par
+\textsuperscript{2}School of Statistics and Mathematics, Central University of Finance and Economics, Beijing 102206, China.\par
+\textsuperscript{3}SKLMS, NCMIS, Institute of Computational Mathematics,
+Academy of Mathematics and Systems Science, Chinese Academy of Sciences,
+No.~55 Zhongguancun Donglu, Beijing 100190, China.\par
+\textsuperscript{4}School of Mathematical Sciences, University of Chinese Academy of Sciences, Beijing 100049, China.}
 \end{NoHyper}
+\linenumbers
 
 \begin{abstract}
-We study the best constant $c_n$ in the lower bound
-$$
- \lambda_k(\Omega)\ge c_n\,4\pi^2\left(\frac{k}{\omega_n|\Omega|}\right)^{2/n}
-$$
-for the Dirichlet eigenvalues of open sets $\Omega\subset\R^n$ of finite positive measure.
-Here $\omega_n$ denotes the volume of the unit ball. We prove that
-$$
- 0\le 1-c_n\le 2n^{-1-\log n}
-$$
-for all sufficiently large $n$.
-We retain the loss in a trace bound for a compressed Fourier multiplier.
-A commutator identity reduces the error in recovering the eigenvalue count to pairs
-of eigenvalues across a spectral threshold. Averaging the slope of the multiplier
-allows us to absorb this error into the trace loss.
+We obtain lower bounds for individual Dirichlet eigenvalues on open
+sets of finite measure by estimating the part of a Fourier multiplier's
+output that lies outside the set. On transverse sections we use a common
+exterior function for several configurations of sample points.
+This permits cancellation of the mixed terms before we bound the loss.
+For a Gaussian multiplier we express the trace of the loss in terms
+of heat content and use it to control pairs of eigenvalues on opposite
+sides of a counting threshold.
+
+Let $c_n$ be the largest constant multiplying the Weyl value in
+P\'olya's conjectured lower bound. For an explicit finite set
+$\mathcal P$ of parameter triples we prove
+\begin{align*}
+ 0\le 1-c_n&<\min_{(a,b,\gamma)\in\mathcal P}
+ n^{-a}e^{-bn^\gamma}\le0.05634477 &&(n\ge2),\\
+ 1-c_n&<\min\{0.01,\,n^{-4/3}e^{-n^{1/5}/12}\} &&(n\ge27).
+\end{align*}
+The first minimum recovers the individual estimates for dimensions
+two through eleven. Thus $c_n>0.94365523$ for $n\ge2$ and $c_n>0.99$ for $n\ge27$.
 \end{abstract}
 
-\noindent\textbf{Keywords} \enspace Dirichlet eigenvalues, P\'olya's conjecture, spectral averaging, commutator trace identities.
+\noindent\textbf{Keywords}\quad Dirichlet eigenvalues, P\'olya's
+conjecture, Fourier multipliers, spectral averaging.
 
-\noindent\textbf{MSC 2020} \enspace 35P15, 35P20, 42B37.
+\section{Main result and common framework}
 
-\section{Introduction}\label{sec:intro}
+Let $\Omega\subset\R^n$ be open with $0<|\Omega|<\infty$.
+Write $\lambda_k(\Omega)$ for the Dirichlet eigenvalues in
+nondecreasing order, counted with multiplicity. With $\omega_n$
+the volume of the unit ball, set
+\begin{align*}
+ W_k&=4\pi^2\left(\frac{k}{\omega_n|\Omega|}\right)^{2/n},
+ & c_n&=\inf_{\Omega,\,k\ge1}\frac{\lambda_k(\Omega)}{W_k}.
+\end{align*}
+Weyl's law on a cube gives $c_n\le1$~\cite{Weyl}. P\'olya's
+conjecture asserts equality. P\'olya proved the bound for tiling
+planar domains~\cite{Polya}. The Li--Yau estimate for sums gives
+$c_n\ge n/(n+2)$~\cite{LiYau}. For individual eigenvalues,
+Wang and Xie~\cite{WX} use Fourier coupling and concentration,
+and Blanchi~\cite{Blanchi} uses transverse Fourier multipliers.
+Spectral averaging yields superpolynomial decay of $1-c_n$ for
+sufficiently large $n$~\cite{JWX}.
 
-We consider an open set $\Omega\subset\R^n$ of finite positive Lebesgue measure, with $n\ge2$.
-We list the Dirichlet eigenvalues $\lambda_k(\Omega)$ in nondecreasing order, repeated according to multiplicity.
-The embedding of $H^1_0(\Omega)$ into $L^2(\Omega)$ is compact because the Fourier transform
-of zero extensions restricted to a ball is Hilbert--Schmidt and the Dirichlet integral controls the tail.
-P\'olya's conjecture~\cite{Polya1961} asks whether
-$$
- \lambda_k(\Omega)\ge 4\pi^2\left(\frac{k}{\omega_n|\Omega|}\right)^{2/n}
-$$
-holds for every $\Omega$ and every $k\ge1$, where $\omega_n$ is the volume of the unit ball.
-The inequality holds for tiling domains~\cite{Polya1961}, Cartesian products with a P\'olya factor of dimension at least two~\cite{Laptev1997}, and Euclidean balls~\cite{FilonovLevitinPolterovichSher2023}.
+We give a single formula that preserves the individual estimates in
+low dimensions and decays faster than every inverse power of $n$.
 
-We study the best constant
-$$
- c_n=\inf_{\Omega,\,k\ge1}\frac{\lambda_k(\Omega)}{4\pi^2}
- \left(\frac{\omega_n|\Omega|}{k}\right)^{2/n}.
-$$
-Weyl's law on a cube~\cite{Weyl1912} gives $c_n\le1$.
-The Berezin--Li--Yau inequality~\cite{Berezin1972,LiYau1983} gives $c_n\ge n/(n+2)$.
-We prove the following bound for the deficit $1-c_n$, where $\log$ denotes the natural logarithm.
-
-\begin{theorem}\label{thm:limit}
-For all sufficiently large $n$, we have
-\begin{align}\label{display:limit:deficit}
- 0\le 1-c_n\le 1-(1+n^{-\log n})^{-2/n}\le 2n^{-1-\log n}.
-\end{align}
+\begin{theorem}\label{thm:main}
+For the finite set $\mathcal P\subset\R\times(0,\infty)^2$ defined
+in Section~\ref{sec:assembly} and every integer $n\ge2$,
+\begin{equation}\label{eq:main}
+ 0\le1-c_n<f(n):=\min_{(a,b,\gamma)\in\mathcal P}
+       n^{-a}e^{-bn^\gamma}\le f(4)=0.05634477 .
+\end{equation}
+Table~\ref{tab:low} gives $1-f(n)$ for $2\le n\le10$.
+For $n\ge27$ we also have
+\[
+ 1-c_n<\min\left\{0.01,\ n^{-4/3}e^{-n^{1/5}/12},\ \frac{12}{(n-9)^2}\right\}.
+\]
 \end{theorem}
-In particular, \eqref{display:limit:deficit} implies that $\lim_{n\to\infty}n^\alpha(1-c_n)=0$ for every fixed $\alpha>0$.
 
-It suffices to take bounded sets in the infimum. Indeed, as $R\to\infty$,
-$\lambda_k(\Omega\cap B(0,R))$ decreases to $\lambda_k(\Omega)$ by the min--max principle
-and the density of $C_c^\infty(\Omega)$ in $H^1_0(\Omega)$.
-Dilation by $\sqrt{2\lambda_k(\Omega)/n}$ preserves the ratio defining $c_n$ and normalizes
-$\lambda_k$ to $n/2$. We therefore have
-\begin{align}\label{display:intro:count}
- c_n^{-n/2}=\sup_{\lambda_k(\Omega)=n/2}\frac{k}{w|\Omega|},
- \qquad w=\frac{\omega_n(n/2)^{n/2}}{(2\pi)^n}.
-\end{align}
-A fixed upper bound greater than one for this supremum gives only $1-c_n=O(1/n)$.
-We take $h=n^{-\log n}$.
-We will prove that
-\begin{align}\label{display:limit:count}
- k\le(1+h)w|\Omega|\qquad\text{if }\lambda_k(\Omega)=n/2
-\end{align}
-for all sufficiently large $n$, uniformly in bounded $\Omega$ and $k$.
+\begin{table}[htbp]
+\centering
+\caption{Strict lower bounds $s_n=1-f(n)$ for $c_n$.}
+\label{tab:low}
+\begin{tabular}{@{}rc@{\qquad\qquad}rc@{\qquad\qquad}rc@{}}
+\toprule
+$n$ & Lower bound & $n$ & Lower bound & $n$ & Lower bound\\
+\midrule
+2 & 0.95688170 & 5 & 0.94552898 & 8  & 0.95479939\\
+3 & 0.94488608 & 6 & 0.94849548 & 9  & 0.95766580\\
+4 & 0.94365523 & 7 & 0.95165324 & 10 & 0.96027821\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-We compare two expressions for the trace of a smoothed positive part.
-The upper bound retains a loss measured by the heat flow of $\ind_\Omega$.
-In the commutator identity for the same trace, pairs of eigenvalues on the same
-side of the transition interval cancel. The main estimate controls the remaining
-pairs on each scale down to $h$ by averaging over a family of Fourier multipliers.
+\subsection{Spectral counting}
 
-\section{A trace bound with heat loss}\label{sec:heat}
+For $E>0$ set
+\begin{align*}
+ N_\Omega(E)&=\#\{j:\lambda_j(\Omega)\le E\},
+ & W_\Omega(E)&=\frac{\omega_n|\Omega|}{(2\pi)^n}E^{n/2}.
+\end{align*}
+A bound $N_\Omega(E)\le rW_\Omega(E)$ at a single positive energy
+for all $\Omega$ extends to all $E>0$ by dilation.
+Taking $E=\lambda_k(\Omega)$ and using $W_\Omega(W_k)=k$ then gives
+$\lambda_k(\Omega)\ge r^{-2/n}W_k$.
 
-Throughout the proof, $\Omega$ is bounded and $\lambda_k(\Omega)=n/2$.
-We use the Fourier transform $\F u(\xi)=\widehat u(\xi)=\int e^{-\ii x\cdot\xi}u(x)\dd x$
-and the measure $\dxi=(2\pi)^{-n}\dd\xi$. For $\chi=\ind_\Omega$ we define the heat loss by
-\begin{align}\label{display:limit:heat}
- H=w\big(|\Omega|-\ip{\chi}{e^{\Delta/4}\chi}\big)
-  =w\int(1-e^{-|z|^2/4})|\widehat\chi(z)|^2\dz .
-\end{align}
-Here $\Delta$ is the Laplacian on $\R^n$. The second equality follows from Plancherel's identity.
-We take $\kappa_0=n^{-1/4}$ and write $\E$ for the normalized integral over $0\le\kappa\le\kappa_0$.
-We fix an even smooth probability density $\rho$ supported in $(-1/4,1/4)$.
-The constants implicit in $\lesssim$ and $O(\cdot)$ depend only on $\rho$.
-All estimates hold for sufficiently large $n$. We smooth the positive part at two scales,
-$$
- g(s)=\int(8+s-u)_+\rho(u)\dd u,\qquad
- \ell(s)=\int(s+h/4-hu)_+\rho(u)\dd u .
-$$
-For $s=n/2-|\xi|^2$ we use the multiplier and test function
-$$
- f(\xi)=G(s)=g(s)+\kappa\ell(s),\qquad \sigma=1+\kappa,\qquad \vp(y)=\ell(y-8).
-$$
-The shift by $8$ places the transition of $\ell'$ in the interval where $g$ is affine.
-In fact, $g\ge(8+s)_+$, $g=0$ for $s\le-9$, $g=8+s$ for $s\ge-7$ and
-$s_+\le\ell(s)\le(s+h/2)_+$. We have $0\le G'\le\sigma$, with equality on the right
-for $s\ge0$. Taylor's bound for the nonnegative function $g$ gives $(g')^2\le2\|g''\|_\infty g$.
-Since $\ell'$ vanishes for $s\le-h/2$, we have $(G')^2\lesssim G$.
+We may work with bounded open sets. Indeed, zero extension and the Sobolev
+embedding into $L^q$ for some $q>2$ bound the squared $L^2$ norm
+outside $B_T$ on the unit ball of $H^1_0(\Omega)$ by
+$C|\Omega\setminus B_T|^{1-2/q}$. Local compactness then gives
+compactness on $\Omega$. Approximation of finite-dimensional trial
+spaces by compactly supported smooth functions and the min--max
+principle give $\lambda_k(\Omega\cap B_T)\downarrow\lambda_k(\Omega)$.
+The volumes converge as well.
 
-On $L^2(\R^n,\dxi)$ we use the projection $P=\F\chi\F^{-1}$ with kernel
-$\widehat\chi(\xi-\zeta)$. We write
-$$
- T(q)=PqP|_{\ran P},\qquad T=T(f),\qquad S=\sqrt f P\sqrt f .
-$$
-Radial integration gives the measure and a uniform bound on its density,
-\begin{align}\label{display:heat:radial}
- \int b(s)\dxi=w\int_{-\infty}^{n/2} b(s)(1-2s/n)^{n/2-1}\dd s,\qquad
- (1-2s/n)^{n/2-1}\lesssim e^{-s/2}\quad(-10\le s\le n/2).
-\end{align}
-The operator $\sqrt f P$ has squared Hilbert--Schmidt norm $|\Omega|\int f\dxi\lesssim w|\Omega|$.
-Thus $T,S$ are trace class with the same positive eigenvalues. We choose an orthonormal eigenbasis
-$(u_i)$ of $\ran P$ with $Tu_i=\mu_i u_i$, including a basis of $\ker T$.
-With $\langle b\rangle_i=\int b|u_i|^2\dxi$, the eigenvalue relation and Parseval's identity on $\Omega$ give
-$$
- \langle f\rangle_i=\mu_i,\qquad
- \sum_i|u_i(\xi)|^2=|\Omega| .
-$$
-Since $f\ge8+n/2-|\xi|^2$, Plancherel's identity gives $\ip{u}{Tu}\ge8\|u\|^2$
-on the Fourier transforms of the first $k$ Dirichlet eigenfunctions and their linear combinations,
-extended by zero. The min--max principle yields
-\begin{align}\label{display:heat:minmax}
- k\le\#\{i:\mu_i\ge8\}.
-\end{align}
+\subsection{The part of a multiplier outside a set}
 
-We measure the loss in passing from the multiplier to its compression by
-$\Delta_\kappa=|\Omega|\int\vp(f)\dxi-\tr\vp(T)$. We claim that
-\begin{align}\label{display:heat:loss}
- \Delta_\kappa\gtrsim H,\qquad
- \Delta_\kappa\ge\sum_{\mu_i\ge8}\langle(8-h/2-f)_+\rangle_i .
-\end{align}
-Indeed, $\vp$ is the average of $(\,\cdot-t)_+$ against
-$\vp''(t)=h^{-1}\rho((t-8)/h+1/4)$ on $[8-h/2,8]$. The loss for this positive part is
-$$
- \Delta(t)=\sum_{\mu_i\ge t}\langle(t-f)_+\rangle_i+
- \sum_{\mu_i<t}\langle(f-t)_+\rangle_i .
-$$
-This proves the second bound after averaging. We use $\|\cdot\|,\|\cdot\|_2,\|\cdot\|_1$
-for the operator, Hilbert--Schmidt and trace norms. Splitting
-$P=\sum_i u_i u_i^*$ at $\mu_i=t$ gives
-$$
- \Delta(t)\gtrsim
- \big\|\ind_{\{1/64\le s\le1/32\}}P\ind_{\{s\le-1/64\}}\big\|_2^2
- \gtrsim w\int_{|z|\ge1/4}|\widehat\chi(z)|^2\dz .
-$$
-Indeed, for $\mu_i\ge t$ we drop the left cutoff and use $t-f\ge1/64-h/2$
-on the right. For $\mu_i<t$ we drop the right cutoff and use $f-t\ge1/64$
-on the left. Orthogonality bounds the two squared norms by the corresponding
-sums in $\Delta(t)$ up to an absolute factor. For the last inequality,
-$|z|\ge1/4$ implies $s(\xi+z)\le-1/64$ on the half of $1/64\le s(\xi)\le1/32$
-with $\xi\cdot z\ge0$. This half has measure comparable to $w$ by \eqref{display:heat:radial}.
+In dimension $d$ we use the convention
+\begin{align*}
+ \widehat u(\xi)&=\int_{\R^d} e^{-ix\cdot\xi}u(x)\,dx,
+ & d\bar\xi&=(2\pi)^{-d}d\xi.
+\end{align*}
+Let $P$ be multiplication by the indicator of a set of finite measure
+and let $B$ be a bounded self-adjoint Fourier multiplier.
+The two arguments start from the identity
+\begin{equation}\label{eq:loss}
+ PB^2P-(PBP)^2=((I-P)BP)^*((I-P)BP).
+\end{equation}
+Indeed, insert $I=P+(I-P)$ between the two factors of $B$.
+For $Pv=v$, the corresponding quadratic form is
+$\|(I-P)Bv\|^2$. If the symbol is square integrable, then $BP$
+is Hilbert--Schmidt by Plancherel's theorem, and we may also take
+the trace in~\eqref{eq:loss}.
 
-For an indicator the squared $L^2$ distance between translates equals their $L^1$ distance.
-Thus $\|\chi(\cdot+4y)-\chi\|_{L^2}^2\le4\|\chi(\cdot+y)-\chi\|_{L^2}^2$.
-Averaging over $y$ with law $\mathcal N(0,I/2)$ and using \eqref{display:limit:heat} gives
-$$
- \int(1-e^{-4|z|^2})|\widehat\chi(z)|^2\dz\le4H/w .
-$$
-For $|z|\le1/4$ we have $1-e^{-4|z|^2}\ge2|z|^2\ge8(1-e^{-|z|^2/4})$.
-Hence the part of the integral in \eqref{display:limit:heat} over $|z|\ge1/4$ accounts for
-at least half of $H$. This proves \eqref{display:heat:loss}.
+Section~\ref{sec:sections} estimates this form on transverse sections
+and counts eigenvalues by a unitary path. Section~\ref{sec:common}
+uses its trace for a Gaussian multiplier. Section~\ref{sec:assembly}
+combines the bounds. The appendices give the integral estimates and
+the numerical proofs.
 
-Both $\vp(f)$ and $\ell(s)$ vanish for $s\le-h/2$. Otherwise $g=8+s$ and
-the Lipschitz bound for $\ell$ gives $\vp(f)\le\sigma\ell(s)$.
-We have $\int s_+\dxi=nw/(n+2)$ and $0\le\ell(s)-s_+\le(h/2)\ind_{\{s\ge-h/2\}}$.
-The latter set has measure $w(1+h/n)^{n/2}\le we^{h/2}$, so
-\begin{align}\label{display:heat:upper}
- \tr\vp(S)\le\sigma w|\Omega|\left(\frac{n}{n+2}+\frac23h\right)-\Delta_\kappa .
-\end{align}
+\section{Low dimensions via transverse Fourier multipliers}\label{sec:sections}
 
-\section{Estimates near the threshold}\label{sec:window}
-For $h\le a\le1$ we use the weights $D=\min(1,\max(a,|s|))$, $B=D^{-1/2}$
-and the cutoff $J=\ind_{\{s\ge-10\}}$. The spherical mean of $|\xi\cdot e|^2$
-for a unit vector $e$ is $1/2-s/n$. Hence \eqref{display:heat:radial} gives
-\begin{align}\label{display:window:moment}
- \int JB^2(1+f)^2(1+|\xi\cdot e|^2)\dxi\lesssim w\log^2 n .
-\end{align}
-The logarithmic factor comes from $\int_a^1\dd s/s\le\log(1/h)=\log^2 n$. We first estimate
-$A=B[f,P]B$, $A_0=JAJ$ and $A_1=A-A_0$. We claim that
-\begin{align}\label{display:window:comm}
- \sum_i\langle(f-\mu_i)^2\rangle_i\lesssim H,\qquad
- \|A_0\|_1+\|A_1\|_2^2\lesssim H\log^2 n .
-\end{align}
-Indeed, $\int(f^2+|\partial_e f|^2)\dxi\lesssim w$ by the same spherical mean.
-The first sum equals $\|(I-P)fP\|_2^2$ and is at most
-$$
- \|[f,P]\|_2^2=\int|\widehat\chi(z)|^2\int|f(\xi+z)-f(\xi)|^2\dxi\dz
- \lesssim w\int\min(1,|z|^2)|\widehat\chi(z)|^2\dz\lesssim H .
-$$
-Also, $\|A_1\|_2^2=2\|(I-J)PfB\|_2^2$. If $f(\xi)>0$ and $J(\xi+z)=0$, then
-$|2\xi\cdot z+|z|^2|\ge1$. Thus \eqref{display:window:moment} bounds
-$\int(1-J(\xi+z))f^2B^2\dxi$ by $O(w\log^2 n\min(1,|z|^2))$, as required.
+We use the transverse criterion and line samples of
+Blanchi~\cite[Proposition~5 and Section~4]{Blanchi}.
+Combining the samples before estimating the mixed term in
+the quadratic form gives the following bounds.
 
-For the trace norm we split $\chi=v+r$. We obtain $v$ by applying a smooth step
-from $0$ to $1$ on $[1/4,3/4]$ to $u=e^{\Delta/4}\chi$. We have
-\begin{align}\label{display:window:split}
- \|r\|_{L^1}+\|r\|_{L^2}^2+\|\nabla v\|_{L^1}\lesssim H/w .
-\end{align}
-Indeed, $\|\chi-u\|_{L^1}=2H/w$, $|r|\le4|\chi-u|$ and $|\chi-u|\ge1/4$
-on the transition set. The one-dimensional Gaussian derivative bound in every
-direction gives $\|\nabla u\|_\infty\lesssim1$.
+\begin{proposition}\label{prop:low}
+Let $s_n$ be the entry of Table~\ref{tab:low} for $2\le n\le10$
+and put $s_{11}=0.96262976$. Then $c_n>s_n$ for $2\le n\le11$.
+\end{proposition}
 
-The kernel $b(\xi)\widehat r(\xi-\zeta)c(\zeta)$ is an integral of rank-one kernels
-with trace norm bounded in total by $\|r\|_{L^1}\|b\|_{L^2}\|c\|_{L^2}$.
-Thus \eqref{display:window:moment} and \eqref{display:window:split} handle both terms of $A_0$
-for $r$. For $v$ we use
-$$
- f(\xi)-f(\zeta)=-(\xi+\zeta)\cdot(\xi-\zeta)
- \int_0^1 G'\big(t s(\xi)+(1-t)s(\zeta)\big)\dd t .
-$$
-We extend $g'-1$ and $\ell'-1$ from $[-10,\infty)$ with a fixed smooth cutoff on the left.
-The former has integrable Fourier transform. For the latter, denoted by $q_h$,
-we have $\|q_h\|_{L^1}+\|q_h'\|_{L^1}+h\|q_h''\|_{L^1}\lesssim1$.
-Integration by parts gives
-$|\widehat q_h(t)|\lesssim\min(1,|t|^{-1},h^{-1}|t|^{-2})$.
-Thus $\kappa\|\widehat q_h\|_{L^1}\lesssim\kappa(1+\log(1/h))\lesssim1$.
-Fourier inversion separates the two frequencies by phases of modulus one.
-The factor $(\xi-\zeta)\widehat v(\xi-\zeta)$ equals $-\ii\widehat{\nabla v}(\xi-\zeta)$.
-At each point with $\nabla v\ne0$ the rank-one bound and \eqref{display:window:moment}
-with $e=\nabla v/|\nabla v|$ give a bound $O(w\log^2 n\|\nabla v\|_{L^1})$.
-This proves \eqref{display:window:comm}.
+\subsection{An index bound on an interval}
 
-\subsection{One spectral window}\label{subsec:window:one}
-We define $M$ by $(Mu)_i=\ip{u_i}{u}$ for $|\mu_i-8|\le a$ and let $\Lambda$ be the
-diagonal matrix of these eigenvalues. The inner product is linear in its second entry.
-We put $Y=M\sqrt D$. All averaged expressions are independent of the choice of bases
-within eigenspaces and are measurable by the Borel functional calculus.
-We will use the two bounds
-\begin{align}\label{display:window:control}
- YY^*\le6aI+YKY^*,\qquad \E Y^*Y\lesssim(a/\kappa_0)I ,
-\end{align}
-with $K\ge0$ independent of $\kappa$ and $\tr K\lesssim H\log^2 n$.
-Indeed, $MP=M$, $MfP=\Lambda M$ and hence
-$$
- YA=(\Lambda M-Mf)B=(\Lambda-8I)MB+Y(8-f)D^{-1}.
-$$
-We have $D\le a+|8-g|$ and $(g-8)_+=s_+\le\ell$.
-For $s\le0$ we also have $\kappa\ell(s)\le a/2$.
-It follows that $(8-f)R\ge D-2a$ for $R=\sgn(8-g)$.
-Right multiplication by $RY^*$ and $\|MRM^*\|\le1$ give
-$YY^*\le3aI+Y\re(AR)Y^*$. We use $2\re(A_1R)\le A_1A_1^*+I$.
-Since $A$ is affine in $\kappa$, convexity of the squared norm bounds the quadratic
-form of $A_1A_1^*$ by interpolation at the two endpoints. The first bound follows with
-$$
- K=\sum_{\kappa\in\{0,\kappa_0\}}\big(2|\re(A_0R)|+A_1A_1^*\big).
-$$
-Its trace is controlled by \eqref{display:window:comm}.
+The negative index of a form is the supremum of the dimensions of its
+strictly negative subspaces. The following trace estimate does not
+require the coefficient matrices at different points to commute.
 
-For the second bound we use spectral averaging~\cite{CHM1996}.
-The slope $T(\ell)$ need not dominate $T(D)$, so we first change the parameter.
-We take $A'=T(g)-8I$, $B'=T(2\ell-(g-8)+a)\ge T(D)\ge aI$ and $t=\kappa/(2+\kappa)$.
-Since $A'+tB'=(1-t)(T-8I)+atI$,
-$$
- M^*M\le\ind_{[-a,a]}(A'+tB')\le2a\,\im(A'+tB'-\ii aI)^{-1}.
-$$
-Conjugation of the resolvent by $B'^{1/2}$ gives $(tI+D')^{-1}$ with
-$D'=B'^{-1/2}(A'-\ii aI)B'^{-1/2}$.
-The inequality $\im D'\le-(a/\|B'\|)I$ gives a positive lower bound for both
-$tI+D'$ and its adjoint in norm when $\im t\le0$. The inverse is therefore analytic
-in the lower half-plane. Integration over a lower semicircle using
-$(tI+D')^{-1}=t^{-1}I+O(|t|^{-2})$ gives $\int_\R\im(tI+D')^{-1}\dd t=\pi I$.
-Now $\|B'^{-1/2}P\sqrt D\|\le1$ and $\dd\kappa/\dd t\lesssim1$ on the parameter interval.
-Multiplying the projection bound on the left by $\sqrt D P$ and on the right by $P\sqrt D$
-and integrating in $\kappa$ proves \eqref{display:window:control}.
+\begin{lemma}\label{low:index}
+Let $G$ be a measurable real symmetric matrix of order $\ell$ on a
+bounded interval $I$, with $\epsilon I_\ell\le G\le C I_\ell$ almost
+everywhere for some $0<\epsilon\le C$. The form on $H^1_0(I,\R^\ell)$ defined by
+\[
+ q(W)=\int_I(W'{}^TG^{-1}W'-W^TGW)\,dx
+\]
+satisfies $\pi\operatorname{ind}_-q\le\int_I\operatorname{tr}G\,dx$.
+\end{lemma}
 
-For $\Pi=\ind_{(12a,\infty)}(YY^*)$ the two bounds imply
-\begin{align}\label{display:window:exception}
- \|(I-\Pi)Y\|^2\le12a,\qquad
- \operatorname{rank}\Pi\lesssim H\log^2 n,\qquad
- \E\|\Pi Y\|_2^2\lesssim aH\log^2 n/\kappa_0 .
-\end{align}
-Indeed $\Pi YY^*\Pi\le2\Pi YKY^*\Pi$. Conjugation by the inverse square root
-on $\ran\Pi$ gives $\operatorname{rank}\Pi\le2\tr K$ since the normalized rows
-are orthonormal. Taking traces directly gives the last bound from
-$2\tr(K\,\E Y^*Y)$.
+\begin{proof}
+Write $I=(a,b)$. By the min--max principle the index counts the
+eigenvalues $t^2<1$, with $t>0$, of
+\[
+ -(G^{-1}W')'=t^2GW,\qquad W(a)=W(b)=0.
+\]
+Indeed, the kinetic form is coercive and its form domain embeds
+compactly in $L^2(I,G\,dx)$. The flux $G^{-1}W'$ belongs to $H^1$.
+Thus $G^{-1}W'/t+iW$ solves the first-order system with fundamental
+matrix $U_t$ given by
+\[
+ \partial_x U_t=itG U_t,\qquad U_t(a)=I_\ell .
+\]
+This matrix is unitary since $G$ is real symmetric. Conversely, the
+imaginary part of $U_t(x)z$ gives the solution with initial flux
+$tz$ for $z\in\R^\ell$. The right boundary condition requires
+$U_t(b)z$ to be real. Writing $U=U_t(b)$, this is equivalent to
+$U^TU z=z$. Indeed $U^TU-I_\ell=2iU^T\operatorname{Im}U$.
+Since $\operatorname{Im}U$ is real, its complex kernel is the
+complexification of its real kernel. Hence the multiplicity of $t^2$
+equals that of $1$ in $V(t)=U^TU$.
 
-To control the change of slope below the threshold, we need a bound for each $\kappa$. We claim that
-\begin{align}\label{display:window:mass}
- \sum_{\mu_i\ge8-h}\langle\ind_{\{s\le0\}}\rangle_i
- \lesssim hw|\Omega|+H\log^4 n .
-\end{align}
-On $|f-8|\le a$ we have $D\le2a$. The operator
-$U=(\Lambda M-Mf)\ind_{\{|f-8|\le a\}}=YA\sqrt D\,\ind_{\{|f-8|\le a\}}$
-satisfies $\|U\|\le2a$.
-By \eqref{display:window:exception}, $\|\Pi U\|_2^2\lesssim a^2H\log^2 n$.
-In $(I-\Pi)U$ the $A_0$ term has trace norm $O(aH\log^2 n)$ and the $A_1$ term has
-Hilbert--Schmidt norm $O(a\sqrt{H\log^2 n})$ by \eqref{display:window:comm}.
-Pairing both terms with $(I-\Pi)U$ gives
-$\|U\|_2^2\lesssim a^2H\log^2 n+a\sqrt{H\log^2 n}\|U\|_2$, hence $\|U\|_2^2\lesssim a^2H\log^2 n$.
-The strip $-2h\le s\le0$ contributes $O(hw|\Omega|)$ by \eqref{display:heat:radial}.
-For $s<-2h$ and $\mu_i\ge8-h$, we have $|\mu_i-f|\ge d/2$ with
-$d=\max(|\mu_i-8|,|f-8|)\ge h$.
-The variance in \eqref{display:window:comm} covers $d>1$.
-Each band $a/2<d\le a$ contributes at most $16a^{-2}\|U\|_2^2$.
-Summation over $a=1,1/2,\ldots\ge h$ proves \eqref{display:window:mass}.
+Every eigenvalue of $V$ that meets $1$ crosses it counterclockwise.
+Differentiate the integral equation for $U_t$ in $t$. Its iterated
+series converges locally uniformly together with its derivative.
+Differentiating $U_t^*\partial_t U_t$ in $x$ and integrating gives
+\begin{align*}
+ K&=-iU^*\partial_t U=\int_I U_t^*G U_t\,dx>0,\\
+ -iV'&=K^TV+VK .
+\end{align*}
+If $V(t)z=z$ with $\|z\|=1$, then
+$-iz^*V'(t)z=z^*(K^T+K)z>0$.
+This also determines the direction at a multiple crossing.
+For eigenvalues $\lambda_h\to1$ of $V(t+h)$ take unit eigenvectors
+$z_h$ converging along a subsequence to $z$. Then
+\[
+ \frac{\lambda_h-1}{h}z^*z_h
+ =z^*\frac{V(t+h)-V(t)}{h}z_h\longrightarrow z^*V'(t)z .
+\]
+Compactness gives the asserted direction for every branch.
 
-\subsection{Pairs in the same window}\label{subsec:window:pair}
-We use the orthonormal eigenvectors $v_i=\sqrt f u_i/\sqrt{\mu_i}$ of $S$ for $\mu_i>0$
-and complete them by a basis of $\ker S$, with eigenvalue zero.
-We take $X_j=\xi_j\ind_{\{|\xi|^2\le n/2+9\}}$ and $x_{il}^j=\ip{v_i}{X_jv_l}$
-for $1\le j\le n$. The next bound supplies the factor $a^2$ needed to sum over small spectral gaps.
+By the determinant formula for the system,
+$\det V(t)=\exp(2it\int_I\operatorname{tr}G\,dx)$.
+The sum of the eigenvalue arguments in $[0,2\pi)$ therefore
+starts at zero, grows at rate $2\int_I\operatorname{tr}G\,dx$
+between crossings and drops by $2\pi$ per positive crossing, counting
+multiplicities. The crossings are isolated by the preceding limit.
+Nonnegativity of the sum as $t\uparrow1$ proves the bound.
+\end{proof}
 
-\begin{lemma}\label{lem:pair}
-For $h\le a\le1$ we have
-\begin{align}\label{display:window:pair}
- \E\sum_{\substack{|\mu_i-8|,\,|\mu_l-8|\le a\\1\le j\le n}}
- |\mu_i-\mu_l|^2|x_{il}^j|^2\lesssim a^2 n^{3/4}H\log^3 n.
-\end{align}
+\subsection{The transverse criterion}
+
+Set $d=n-1$. Let $\mathcal B$ be the Fourier multiplier
+with symbol $m(|\xi|)$ on $\R^d$, where $m$ is bounded,
+nonnegative, measurable and compactly
+supported. We use zero extensions on sections. The next lemma explains
+why we seek a small radial integral $\mathcal A(m)$.
+
+\begin{lemma}\label{low:transfer}
+Suppose that for each bounded open $S\subset\R^d$ and real
+$v\in H^1_0(S)$,
+\begin{equation}\label{low:criterion}
+ \|v\|_2^2-\|\nabla v\|_2^2\le\|\ind_S\mathcal Bv\|_2^2 .
+\end{equation}
+Then
+\[
+ c_n\ge\left(\frac{\omega_n}{2\omega_d\mathcal A(m)}\right)^{2/n},
+ \qquad \mathcal A(m)=d\int_0^\infty r^{d-1}m(r)\,dr .
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to consider bounded $\Omega\subset I\times Y$, where
+$I$ is a bounded interval and $Y$ a bounded box.
+Let $\mathcal V\subset C_c^\infty(\Omega,\R)$ be finite dimensional
+with Rayleigh quotients below one. Each $u\in\mathcal V$ restricts
+to a test function on every nonempty section $S_x$ at $x\in I$.
+Integrating~\eqref{low:criterion} and using compactness of the unit
+sphere in $\mathcal V$ gives, for some $\delta>0$,
+\[
+ \|\ind_\Omega\mathcal Bu\|_2^2-\|\partial_xu\|_2^2
+ \ge\|u\|_2^2-\|\nabla u\|_2^2\ge\delta\|u\|_2^2 .
+\]
+Partition the support of $m(|\xi|)\,d\bar\xi$ into small cells of
+masses $p_j$ with representatives $\xi_j$. Form the column $F(y)$
+from the pairs $\sqrt{p_j}(\cos(\xi_j\cdot y),\sin(\xi_j\cdot y))$.
+By evenness, the kernel is the integral of
+$\cos(\xi\cdot(y-y'))$ against this measure. The kernel $F(y)^TF(y')$
+approximates it uniformly on $Y\times Y$ as cell diameters shrink,
+and $|F(y)|^2=\sum_j p_j=\omega_d\mathcal A(m)/(2\pi)^d$.
+The uniform error times $|Y|$ bounds every section operator error.
+Fix a partition preserving the preceding inequality with $\delta/2$.
+
+For $\epsilon>0$ set
+\begin{align*}
+ W(x)&=\int_Y F(y)u(x,y)\,dy,\\
+ G_0(x)&=\int_{S_x}F(y)F(y)^T\,dy,\qquad G=G_0+\epsilon I_\ell ,
+\end{align*}
+where $\ell$ is the length of $F$.
+The approximate output is $F(y)^TW(x)$ on $\Omega$ and has squared
+norm $\int_I W^TG_0W\,dx$.
+We have $W\in H^1_0(I,\R^\ell)$ and $G_0$ is bounded. Since
+$\partial_xu$ vanishes off $\Omega$, completing the square gives
+\[
+ W'{}^TG^{-1}W'=\sup_z(2z^TW'-z^TGz)
+ \le\int_{S_x}|\partial_xu|^2\,dy .
+\]
+It follows that $q(W)\le-(\delta/2)\|u\|_2^2$. Thus $u\mapsto W$ is
+injective and $q$ is negative definite on its image.
+Lemma~\ref{low:index} and $\epsilon\downarrow0$ give
+$\pi\dim\mathcal V\le\int_I\operatorname{tr}G_0\,dx
+=\omega_d\mathcal A(m)|\Omega|/(2\pi)^d$.
+By density and the min--max principle this bounds the number
+of eigenvalues strictly below one. Apply the bound to
+$\sqrt{E'}\,\Omega$ for $E'>E$ and let $E'\downarrow E$. This
+gives $\pi N_\Omega(E)\le\omega_d\mathcal A(m)|\Omega|E^{n/2}/(2\pi)^d$,
+as required.
+\end{proof}
+
+\subsection{A common test for several sets of points}
+
+For $P=\ind_S$ and $Pv=v$, the part of $\mathcal Bv$ lost
+in~\eqref{eq:loss} is $(I-P)\mathcal Bv$. It is the minimizer in
+\[
+ \|P\mathcal Bv\|_2^2=\min_{Pw=0}\|\mathcal Bv-w\|_2^2.
+\]
+This gives a test independent of the shape of $S$.
+Take real $v\in H^1(\R^d)$ and $w\in L^2(\R^d)$ such that almost
+everywhere either $w=0$ or $(v,\nabla v)=0$. It suffices to prove
+\begin{equation}\label{low:pair}
+ \|\mathcal Bv-w\|_2^2+\|\nabla v\|_2^2-\|v\|_2^2\ge0 .
+\end{equation}
+Indeed, for a zero extension from $H^1_0(S)$ we can take
+$w=\ind_{S^c}\mathcal Bv$ since $v$ and its weak derivatives
+vanish off $S$ by approximation.
+
+For a unit vector $e$ and a list $s=(s_0,\ldots,s_{L-1})$
+of increasing sample positions, stack the $L$ triples
+$Z_j(y)=(v,\partial_e v,-w)^T(y+s_je)$ into $Z(y)$.
+Choose a real symmetric matrix $K_s$ of order $3L$. At each point
+retain either the first two coordinates or just the last. Require
+all $2^L$ resulting principal submatrices to be positive semidefinite.
+The nonzero coordinates of $Z(y)$ lie in one of these sets almost
+everywhere. Hence $L^{-1}\int Z^TK_sZ\,dy\ge0$.
+
+Sum over the lists and average over $e$ uniformly distributed
+on the unit sphere in $\R^d$. For $r=|\xi|>0$
+set $u=e\cdot\xi/r$. Define the block rows of $D_s$ for $0\le j<L$
+and the three radial coefficients by
+\[
+ (D_s)_j=e^{is_jru}\begin{pmatrix}1&0\\iru&0\\0&-1\end{pmatrix},
+ \qquad
+ \begin{pmatrix}a&-b/2\\-b/2&c\end{pmatrix}
+ =\frac1L\sum_s\mathbb E_e[D_s^*K_sD_s].
+\]
+The expectation is real by reflection and depends only on $r$.
+At zero use the continuous limit. Since $\widehat Z=D_s(\widehat v,
+\widehat w)^T$, Plancherel gives
+\[
+ \int_{\R^d}\left(a|\widehat v|^2
+ -b\operatorname{Re}(\overline{\widehat v}\widehat w)
+ +c|\widehat w|^2\right)\,d\bar\xi\ge0 .
+\]
+All lists use the same $w$, permitting cancellation in $b$
+before any bound on the mixed term.
+Subtracting this integral from the left-hand side of~\eqref{low:pair},
+we see that it suffices to verify
+\begin{equation}\label{low:matrix}
+ \mathcal M(r)=
+ \begin{pmatrix}
+ r^2-1-a+m^2&b/2-m\\b/2-m&1-c
+ \end{pmatrix}\succeq0\qquad(r\ge0).
+\end{equation}
+
+To minimize $\mathcal A(m)$, we seek the smallest nonnegative
+$m$ allowed by~\eqref{low:matrix} at each radius. For $0<c<1$
+the determinant condition is equivalent to
+\[
+ -cm^2+bm+(1-c)(r^2-1-a)-b^2/4\ge0 .
+\]
+Indeed, the other diagonal entry $1-c$ is positive.
+The admissible values thus form an interval. We apply the same
+quadratic test to the coefficients of a polynomial approximation.
+
+\begin{proof}[Proof of Proposition~\ref{prop:low}]
+Appendix~\ref{supp:transverse} specifies the sample points and the matrices
+$K_s$ and verifies the required principal submatrices.
+On each interval of length $1/1024$ in $[0,3/2]$, take $m$ affine in $r^2$.
+Either limiting value is admissible at a shared endpoint.
+We approximate the entries of~\eqref{low:matrix} in the Bernstein basis and subtract
+the error bound from the diagonal of each matrix coefficient.
+Since the basis functions are nonnegative and sum to one, it suffices
+to check the resulting matrices. The determinant test~\eqref{low:bern}
+gives lower bounds for the two endpoint values. We increase both by
+the same amount and verify all coefficients again.
+For $r>3/2$, Appendix~\ref{supp:transverse} verifies~\eqref{low:matrix} with $m=0$.
+
+Exact integration gives
+$\mathcal A(m)\le U_n$ with $U_n$ in Table~\ref{tab:mass}. The bounds satisfy
+$s_n^n U_n^2<(\omega_n/(2\omega_d))^2$.
+Thus~\eqref{low:pair} gives~\eqref{low:criterion}, and
+Lemma~\ref{low:transfer} yields $c_n>s_n$.
+\end{proof}
+
+\section{Heat content and spectral counting}\label{sec:common}
+
+For $n\ge12$ we use a Gaussian in all frequency variables.
+The error in counting depends on pairs of eigenvalues on opposite
+sides of a threshold. We first derive two identities for these
+pairs. We then control their contribution by completing a square,
+by estimating a projection, and finally by averaging the threshold.
+
+\subsection{Gaussian compression and heat loss}
+
+Work at energy $n/2$ and write $W=W_\Omega(n/2)$.
+In Fourier variables the projection in~\eqref{eq:loss} becomes
+$P=\mathcal F\chi\mathcal F^{-1}$ with $\chi=\ind_\Omega$.
+Its kernel is $\widehat\chi(\xi-\eta)$. For $M>0$ let
+\[
+ a(\xi)=|\xi|^2-n/2,\qquad g(\xi)=e^{-a(\xi)/M},
+ \qquad S=\sqrt g\,P\sqrt g .
+\]
+Here, $g$ also denotes multiplication by $g$. The operator $S$
+is positive trace class since $\|P\sqrt g\|_{\mathrm{HS}}^2
+=|\Omega|\int g\,d\bar\xi$. The positive spectra of $PgP$ and $S$
+agree with multiplicity. In fact, for an orthonormal eigenbasis
+$\{\phi_i\}$ of $PgP$ on $\operatorname{Ran}P$,
+\begin{equation}\label{eq:projection}
+ PgP\phi_i=X_i\phi_i,\qquad
+ v_i=X_i^{-1/2}\sqrt g\,\phi_i,\qquad Sv_i=X_i v_i .
+\end{equation}
+Each $X_i$ here is positive because $g>0$. These $v_i$ form an
+orthonormal basis of $(\ker S)^\perp$ by factorization. Complete
+it by a basis of $\ker S$ with $X_i=0$.
+
+For the two fixed-threshold estimates set
+\begin{align*}
+ \Pi&=\ind_{[1,\infty)}(S), & k&=\Tr\Pi .
+\end{align*}
+On the Fourier image of the Dirichlet spectral subspace up to
+$n/2$, the quadratic form of $a$ is nonpositive. Thus $g\ge1-a/M$
+and the min--max principle give $N_\Omega(n/2)\le k$.
+We may assume $k>0$.
+
+For the kernel integrals, separate the displacement and the midpoint.
+Write
+\begin{align*}
+ \zeta&=\eta-\xi, & x&=|\zeta|^2/4,\\
+ v&=|\xi+\eta|^2/4, & y&=v+x-n/2=\tfrac12(a(\xi)+a(\eta)).
+\end{align*}
+Plancherel's theorem gives a probability measure and a representation
+of the normalized heat loss,
+\begin{align*}
+ d\mu(\zeta)&=|\widehat\chi(\zeta)|^2\,d\bar\zeta/|\Omega|,\\
+ \mathcal H(t)&=1-\langle\chi,e^{t\Delta}\chi\rangle/|\Omega|
+              =\int (1-e^{-4tx})\,d\mu(\zeta).
+\end{align*}
+The trace of~\eqref{eq:loss} with $B=g$ is exactly
+\[
+ \Tr(Pg^2P)-\Tr(S^2)=\Tr(Pg^2P)\,\mathcal H(1/(2M)).
+\]
+Indeed, integrate $g(\xi)g(\xi+\zeta)$ in $\xi$ by completing
+the square. The result is $e^{-2x/M}\int g^2\,d\bar\xi$.
+This identity explains why a bound on the variation of heat content
+enters the counting problem.
+
+The following estimate lets us absorb a positive error proportional
+to the derivative of the heat loss.
+\begin{lemma}\label{lem:heat}
+For every measurable set of finite positive measure and every $t>0$,
+we have $t\mathcal H'(t)\le Q\mathcal H(t)$ with $Q=0.50342$.
+Equivalently, $\int(1+hx/Q)e^{-hx}\,d\mu(\zeta)\le1$ for $h>0$.
+\end{lemma}
+
+\begin{proof}
+Let $u=e^{t\Delta/2}\chi$. By mass preservation and Plancherel's
+theorem, $\mathcal H$, $\mathcal H'$ and $-\mathcal H''$ are the
+integrals of $u(1-u)$, $|\nabla u|^2$ and $|\Delta u|^2$,
+respectively, divided by $|\Omega|$.
+Write $q=t\mathcal H'/\mathcal H$ and $m=-t^2\mathcal H''/\mathcal H$.
+We first show that
+\begin{equation}\label{heat:target}
+ q\le Q+\lambda(m-1/4),\qquad \lambda=0.1852584.
+\end{equation}
+The term in $m$ lets us use Young's inequality after integration by parts.
+
+Let $\varphi$ and $\Phi$ be the standard normal density and distribution
+function. Differentiating the convolution kernel gives
+$\sqrt t\,|\nabla u|\le\varphi(\Phi^{-1}(u))$.
+In fact, the derivative in any unit direction, multiplied by $\sqrt t$,
+is the first moment of a standard Gaussian coordinate on an event
+of probability $u$. Replacing the event by an upper half-space
+of equal probability increases this moment, as is seen by subtracting
+the threshold from the coordinate before integration.
+
+Set $b=2\sqrt{u(1-u)}$, $s=(\Phi^{-1}(u))^2$ and
+$\zeta_0=t|\nabla u|^2/[u(1-u)]$. Integrating the joint density of
+two independent standard normals outside the square
+$[-\sqrt s,\sqrt s]^2$ in polar coordinates gives
+\[
+ F(s)=\frac4\pi\int_0^{\pi/4}e^{-s\sec^2\theta/2}\,d\theta
+     =1-(2\Phi(\sqrt s)-1)^2=b^2,\qquad
+ \zeta_0\le\frac{2e^{-s}}{\pi b^2}.
+\]
+As a positive mixture of exponentials, $F$ is log-convex.
+Tangents to $\log F$ therefore bound $\zeta_0/b$ from above
+as a function of $b$.
+
+We use a test function that vanishes when $u$ is zero or one.
+Let $w=4(u-1/2)^2=1-b^2$ and $\psi(u)=(u-1/2)b\,p(w)$,
+where $p$ is the polynomial of degree eight in
+Appendix~\ref{supp:heat}.
+We denote expectation with density $u(1-u)/(|\Omega|\mathcal H(t))$
+by $\mathbb E_u$. By integration by parts and Young's inequality,
+\[
+ \mathbb E_u[\zeta_0 \psi'(u)]
+ =\frac{t}{|\Omega|\mathcal H(t)}\int(-\Delta u) \psi(u)
+ \le\lambda m+\mathbb E_u\frac{w p(w)^2}{4\lambda}.
+\]
+For justification, replace $b$ in $\psi$ by
+$\sqrt{b^2+\varepsilon}-\sqrt\varepsilon$.
+The resulting Lipschitz function vanishes at zero and has modulus at
+most $Cb$ and derivative bounded by $C/b$, uniformly in $\varepsilon$.
+The first bound gives convergence in $L^2$ and the second, together
+with the bound on $\zeta_0/b$, bounds the differentiated integrand by
+a constant times $u(1-u)$. This proves the formula by passage to the limit.
+
+Since $q=\mathbb E_u\zeta_0$, the remaining term is
+$\mathbb E_u[(\zeta_0/b)L(b)]$, where
+\[
+ L(b)=b(1-\psi'(u))=b-(1-2w)p(w)-2w(1-w)p'(w).
+\]
+Thus~\eqref{heat:target} follows once
+\[
+ J(b)=Q-\lambda/4-wp(w)^2/(4\lambda)\ge0,\qquad
+ J(b)\ge D(b)L(b)
+\]
+on each subinterval of $[0,1]$, where $D$ is any nonnegative
+upper bound for $\zeta_0/b$. The first inequality covers $L<0$.
+
+Appendix~\ref{supp:heat} constructs piecewise affine bounds $D$
+and verifies both inequalities by Bernstein coefficients.
+This proves~\eqref{heat:target}.
+
+The second derivative can be eliminated at a maximizing sequence.
+Indeed, $0\le q\le1$ by concavity and
+$-t^2\mathcal H''/\mathcal H=q-q^2-tq'$.
+Maximize $q(e^s)-j^{-1}\sqrt{1+s^2}$ on the real line.
+Comparison with each fixed $s$ shows that the corresponding values
+of $q$ tend to its supremum, while $|tq'|\le1/j$.
+Since $q-q^2\le1/4$, the assertion follows. Take $t=h/4$
+for the integral form.
+\end{proof}
+
+\subsection{Two moments of the spectral gap}
+
+Write $X=X_i$ and $Y=X_l$ in sums over ordered pairs $(i,l)$.
+For $X>0$ define the coordinate moments and the double commutator by
+\begin{align*}
+ q_{il}&=\sum_{j=1}^n|\langle \xi_j v_i,v_l\rangle|^2,
+ & D&=\sum_{j=1}^n[\xi_j,[\xi_j,S]] .
+\end{align*}
+All polynomial moments of $v_i$ are finite by~\eqref{eq:projection}.
+Only the second index may belong to the null space. For $X,Y>0$ we have
+$q_{il}=q_{li}$. The kernel of $D$ is $|\xi-\eta|^2S(\xi,\eta)$,
+which is square integrable. This gives a bounded extension of the
+commutator initially defined on rapidly decreasing functions.
+
+Frequency translation preserves the spectrum. We use this fact to
+compute a weighted sum over each row of $q_{il}$. The same argument
+applies to the spatial weights in Section~\ref{sec:tail}.
+\begin{lemma}\label{lem:coord}
+Replace $\chi$ in $S$ by any nonnegative $m\in L^1\cap L^\infty$,
+and use the corresponding $v_i,X_i,\Pi,k,D$. For $X=X_i>0$ we have
+$q_{il}=0$ if $X_l=X$ and
+\[
+ \frac{nM}{2}=\sum_{l:X_l\ne X}\frac{X+X_l}{X-X_l}q_{il}.
+\]
+In particular,
+\begin{equation}\label{eq:cross}
+ \sum_{X\ge1>Y}\frac{X+Y}{X-Y}q_{il}=\frac{nM}{2}k,\qquad
+ \sum_{X\ge1>Y}(X-Y)q_{il}=\tfrac12\Tr(\Pi D).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Translate both arguments of the kernel by $t e_j$. The resulting
+operator $S_t$ has eigenvectors $v_{l,t}(\xi)=v_l(\xi+t e_j)$
+with eigenvalues $X_l$, and
+\[
+ S_t(\xi,\eta)=e^{-[t(\xi_j+\eta_j)+t^2]/M}S(\xi,\eta).
+\]
+The bound $|S(\xi,\eta)|\le\|m\|_1\sqrt{g(\xi)g(\eta)}$ gives all
+polynomial moments of $v_i$ for $X_i>0$ and permits two derivatives
+in Hilbert--Schmidt norm.
+
+Fix $X=X_i>0$. Since
+$\langle v_{l,t},(S_t-S)v_i\rangle=(X_l-X)\langle v_{l,t},v_i\rangle$,
+we have $\langle v_l,\dot S v_i\rangle=0$ for $X_l=X$, where dots
+denote derivatives at zero. Expanding in the translated basis gives
+\[
+ \langle v_i,(S_t-S)v_i\rangle
+ =\sum_{l:X_l\ne X}
+ \frac{|\langle v_{l,t},(S_t-S)v_i\rangle|^2}{X_l-X}.
+\]
+Divide by $t^2$ and let $t\to0$. The denominators are bounded away
+from zero since $X$ is isolated. The coefficients of $(S_t-S)v_i/t$
+in the translated basis converge in $\ell^2$ to those of $\dot S v_i$
+in the original basis by strong continuity of translations. Thus
+\[
+ \tfrac12\langle v_i,\ddot S v_i\rangle=
+ \sum_{l:X_l\ne X}\frac{|\langle v_l,\dot S v_i\rangle|^2}{X_l-X}.
+\]
+Differentiating the kernel and using Parseval's identity yields
+\begin{align*}
+ M\langle v_l,\dot S v_i\rangle
+    &=-(X+X_l)\langle v_l,\xi_j v_i\rangle,\\
+ \tfrac{M^2}2\langle v_i,\ddot S v_i\rangle
+    &=-MX+\sum_l(X+X_l)|\langle v_l,\xi_j v_i\rangle|^2.
+\end{align*}
+The first formula gives $q_{il}=0$ when $X_l=X$ after summation in $j$.
+Substitution and summation in $j$ give the row identity because
+$(X+Y)+(X+Y)^2/(X-Y)=2X(X+Y)/(X-Y)$.
+All sums converge absolutely by isolation of $X$ and Parseval's
+identity. Summing the row identity and
+$\langle v_i,Dv_i\rangle=2\sum_l(X-X_l)q_{il}$ over $X_i\ge1$
+cancels the internal pairs and proves~\eqref{eq:cross}.
+\end{proof}
+
+We return to $m=\chi$. For the estimate in Section~\ref{sec:projection}
+we separate the contribution of pairs across the threshold from
+a trace over the exterior of the frequency ball.
+We write $a_+=\max(a,0)$ and interpret traces with this weight by
+increasing bounded truncations of $a_+$.
+
+\begin{lemma}\label{lem:power}
+For $2\le M\le3$ we have
+\[
+ \frac n2 k\le\Tr(a_+ S^M)
+ +\sum_{X\ge1>Y}
+ \left(\frac{(X+Y)(1-Y^M)}{M(X-Y)}-Y^M\right)q_{il}.
+\]
+Also, $S^M\le Sg^{M-2}S$ in the order of self-adjoint operators.
+\end{lemma}
+
+\begin{proof}
+Set $f(X)=\min\{X^M,1\}$. Multiply the row identity in
+Lemma~\ref{lem:coord} by $(f(X)-\varepsilon)_+/M$ and sum over $i$.
+Only finitely many rows contribute. Pair the two orders and let
+$\varepsilon\downarrow0$. The paired differences increase to
+$f(X)-f(Y)$ for $X>Y$, so monotone convergence gives
+\[
+ \frac n2\left(k+\sum_{0<X<1}X^M\right)
+ =\sum_{X>Y\ge0}\frac{X+Y}{M}\frac{f(X)-f(Y)}{X-Y}\,q_{il}.
+\]
+The left side is finite since $f(X)\le X$. For $1>X>Y\ge0$,
+convexity of $t^{M-1}$ and the trapezoidal bound give
+\[
+ \frac{X+Y}{M}\frac{X^M-Y^M}{X-Y}
+ \le\frac{X+Y}{2}(X^{M-1}+Y^{M-1})\le X^M+Y^M .
+\]
+Summing the last bound over pairs below one gives at most
+$\sum_{0<X<1}X^M\sum_l q_{il}-\sum_{X\ge1>Y}Y^M q_{il}$.
+The first assertion follows since
+\[
+ \sum_{0<X<1}X^M\left(\sum_l q_{il}-n/2\right)
+ =\sum_{0<X<1}X^M\langle v_i,a v_i\rangle\le\Tr(a_+S^M).
+\]
+This trace is finite by $S^M\le\|S\|^{M-1}S$ and Gaussian integrability.
+
+Finally $0\le S\le g$ implies $S^\alpha\le g^\alpha$ for
+$0\le\alpha\le1$. For $0<\alpha<1$ this follows by integrating
+$S(S+t)^{-1}\le g(g+t)^{-1}$ against $t^{\alpha-1}\,dt$ and using
+the scalar integral for the power. The endpoints follow directly,
+with zeroth powers interpreted as the identity. Take $\alpha=M-2$
+and multiply on both sides by $S$.
+\end{proof}
+
+\subsection{A weighted estimate for the upper spectral subspace}\label{sec:middle}
+
+For \(12\le n\le88\), take \(M=2\) and set \(S_+=\Pi S\).
+Writing the rank of \(\Pi\) as a weighted integral of \(|S_+|^2\)
+gives a positive denominator when we complete the square.
+Let \(r_n,d_n\) be the last two entries in the row for dimension \(n\)
+of \texttt{MIDDLE\_CSV} in \texttt{verify\_constants.py}.
+\begin{proposition}\label{prop:middle}
+For \(12\le n\le88\) we have
+\[
+ k\le r_n W,\qquad 1-c_n\le 1-r_n^{-2/n}<d_n.
+\]
+\end{proposition}
+
+\begin{proof}
+For \(0<z<1\), multiply the identity in Lemma~\ref{lem:coord} by \((1-z-X^2)/2\) and sum over \(X\ge1\).
+Add the second moments \(X_i^2\sum_l q_{il}\) for \(X_i\ge1\).
+Equal eigenvalues give zero by the lemma. Pairing the terms
+with \(X,Y\ge1\) and \(X\ne Y\) gives
+\begin{align*}
+ \frac n2(1-z)k+\Tr(aS_+^2)
+  &=\frac12\sum_{X>Y\ge1}(X-Y)^2q_{il}\\
+  &\quad+\sum_{X\ge1>Y}\left[X^2+(1-z-X^2)\frac{X+Y}{2(X-Y)}\right]q_{il},
+\end{align*}
+since \(X^2+Y^2-(X+Y)^2/2=(X-Y)^2/2\).
+For \(X\ge1>Y\), put \(\tau=(X-Y)/X\).
+Choose \(c\ge1/2\) and \(\delta\ge0\) such that
+\begin{equation}\label{mid:disc}
+ (1-\delta+z/2)^2\le4cz.
+\end{equation}
+The assumption \(X\ge1\) gives \((1-z)/X^2\le1-z\).
+Thus the bracket divided by \(X^2\) is at most
+\(1+z/2-z/\tau\le\delta+c\tau\), since
+\(c\tau+z/\tau\ge2\sqrt{cz}\).
+It follows that
+\begin{equation}\label{mid:highbound}
+ \frac n2(1-z)k\le -\Tr(aS_+^2)+\frac c2\Tr(S_+D)
+       +\frac{\delta}{2}\sum_{j=1}^n\|[\xi_j,S_+]\|_{\mathrm{HS}}^2.
+\end{equation}
+Indeed, in the eigenbasis the last two terms have combined coefficients \((c+\delta)(X-Y)^2\) for \(X>Y\ge1\) and \(cX(X-Y)+\delta X^2\) for \(X\ge1>Y\).
+
+By~\eqref{eq:projection}, the kernel \(S_+(\xi,\eta)/\sqrt{g(\xi)g(\eta)}\) equals
+\(\sum_{X_i\ge1}\phi_i(\xi)\overline{\phi_i(\eta)}\).
+This finite sum is the kernel of an orthogonal projection of rank \(k\).
+Since \(g(\xi)g(\eta)=e^{-y}\), the squared Hilbert--Schmidt norm of this projection gives
+\[
+ k=\iint e^y |S_+(\xi,\eta)|^2\,d\bar\xi\,d\bar\eta.
+\]
+The identity \(S_+S=S_+^2\) lets us choose the weight in a
+completion of the square. Choose \(\lambda,\kappa>0\) such that
+\[
+ A=\tfrac n2(1-z)-\kappa>0,\qquad \ell=\lambda+\kappa-n\delta>0.
+\]
+Let \(w\) be a real Borel function of at most linear growth with
+\(w(t)\ge\lambda+(2\delta-\kappa)t\).
+For \(b=(w(a(\xi))+w(a(\eta)))/2\), the relation \(x=n/2+y-v\) gives
+\[
+ b-2\delta x+\kappa e^y
+ \ge\ell+2\delta v+\kappa(e^y-1-y)\ge\ell .
+\]
+Replace \(-\Tr(aS_+^2)\) in~\eqref{mid:highbound} by
+\(-\Tr(aS_+S)+\Tr(w(a)(S_+S-S_+^2))\).
+These traces are finite because all polynomial frequency moments of the upper spectral vectors are finite.
+Subtract \(\kappa k\) using the rank identity, average over the two orders of the frequencies and complete the square to obtain
+\begin{align*}
+ A k
+ &\le \iint\Big((b+2cx-y)\operatorname{Re}(S_+\overline S)
+        -(b-2\delta x+\kappa e^y)|S_+|^2\Big)\,d\bar\xi\,d\bar\eta\\
+ &\le \iint F(x,v,b)|S|^2\,d\bar\xi\,d\bar\eta,\qquad
+ F(x,v,b)=\frac{(b+2cx-y)^2}{4(b-2\delta x+\kappa e^y)}.
+\end{align*}
+
+At fixed displacement \(\zeta\), the Gaussian factor in \(|S|^2\) is \(e^{n/2-x-v}\).
+Thus the squared midpoint radius \(v\) has the gamma law of shape \(n/2\) and rate one after normalization.
+Write \(V\) for a variable with this law and \(U\) for the absolute first coordinate of an independent uniform point on the unit sphere.
+In these coordinates the unordered pair \(a(\xi),a(\eta)\) is
+\(y\pm2\sqrt{vx}\,U\), since \(\eta-\xi=\zeta\).
+Consequently,
+\[
+ A k\le W\int e^{-x}\mathcal A_n\,\mathbb E F(x,V,b)\,d\mu(\zeta),
+ \qquad
+ \mathcal A_n=\frac{e^{n/2}\Gamma(1+n/2)}{(n/2)^{n/2}},
+\]
+where \(b\) is the average of \(w(y\pm2\sqrt{Vx}\,U)\) and \(y=V+x-n/2\).
+For \(Q=0.50342\), Appendix~\ref{supp:middle} proves
+\begin{equation}\label{mid:scalar}
+ \mathcal A_n\,\mathbb E F(x,V,b)
+ \le r_n A(1+hx/Q)e^{(1-h)x}\qquad (x\ge0)
+\end{equation}
+with \(h>0\) from the same row.
+A tangent bound for the exponential in the denominator and the convexity
+of \(s^2/t\) for \(t>0\) reduce the comparison to grid vertices.
+By Lemma~\ref{lem:heat}, the integral of \((1+hx/Q)e^{-hx}\) against \(\mu\) is at most one.
+This gives \(k\le r_nW\), and \(r_n^2(1-d_n)^n<1\) gives the claimed deficit.
+\end{proof}
+
+\subsection{Comparison with a kernel on the frequency ball}\label{sec:projection}
+
+For larger dimensions we retain the first moment of the spectral gap in~\eqref{eq:cross}.
+The point is to bound \(\Tr(\Pi D)\) by the loss in the estimate of \(\Tr(a_+ S^M)\) relative to \(nW/2\).
+Using the same displacement for the two traces will allow us to apply the heat estimate once to their sum.
+
+The comparison gives the following quadratic bound.
+\begin{proposition}\label{prop:projection}
+For every \(n\ge80\), we have \(1-c_n<12/(n-9)^2\).
+\end{proposition}
+
+\begin{proof}
+Take \(M=13/6\) and set
+\[
+ r=\frac{4(M-1)}{M^2}=\frac{168}{169},\qquad
+ b_n=1-1.3/\sqrt n.
+\]
+We first prove the trace comparison
+\begin{equation}\label{proj:trace}
+ \Tr(a_+S^M)+\frac{n b_n}{42}\Tr(\Pi D)\le\frac n2 W.
+\end{equation}
+
+\paragraph{The energy outside the ball.}
+Write \(g_\xi=g(\xi)\) and \(s_\xi=-a(\xi)\).
+By Lemma~\ref{lem:power}, we may replace \(S^M\) by \(Sg^{M-2}S\) for an upper bound, first truncating \(a_+\) and then taking the limit.
+For \(\theta=(M-1)/M\) we have
+\[
+ g_\xi g_{\xi+\zeta}^{M-1}
+   =e^{-rx}e^{n/2-|\xi+\theta\zeta|^2},
+ \qquad |\theta\zeta|^2=(M-1)rx.
+\]
+Let \(Z\) have density \(\pi^{-n/2}e^{-|z|^2}\) on \(\R^n\).
+Set \(J(u)=\mathbb E(|Z+b|^2-n/2)_+\) for \(|b|^2=u\).
+Integration in \(\xi\) gives
+\[
+ \Tr(a_+S^M)\le W\mathcal A_n\int e^{-rx}J((M-1)rx)\,d\mu(\zeta),
+\]
+with \(\mathcal A_n\) from Section~\ref{sec:middle}.
+The squared length \(|Z+b|^2\) is a Poisson mixture of gamma variables.
+The first two differences in the shape parameter yield a quadratic upper bound on \(J\), with \(\mathcal A_nJ(0)=n/2\).
+Thus the factor \(e^{-rx}\) reduces the energy bound for large \(x\). We next relate the cost of the spectral gap to this reduction.
+
+\paragraph{Approximation of the spectral projection.}
+To estimate the second trace in~\eqref{proj:trace}, compare \(\Pi\) with
+\[
+ R(\xi,\eta)=\ind_{\{g_\xi\ge1\}}g_\xi^{-1}S(\xi,\eta),\qquad
+ B(\xi,\eta)=
+ \begin{cases}
+  \log g_\xi,&g_\xi\ge1,\\
+  (1-g_\xi)/(g_\xi g_\eta),&g_\xi<1 .
+ \end{cases}
+\]
+Here, \(B(\xi,\eta)\) weights the squared error in the row at \(\xi\).
+For an orthonormal eigenbasis \(\phi_X\) of \(PgP\) on \(\operatorname{Ran}P\), with multiplicities, formula~\eqref{eq:projection} gives
+\[
+ \Pi(\xi,\eta)-R(\xi,\eta)
+ =\sqrt{g_\xi g_\eta}\sum_X
+ \left(\frac{\ind_{\{X\ge1\}}}{X}-\frac{\ind_{\{g_\xi\ge1\}}}{g_\xi}\right)
+       \phi_X(\xi)\overline{\phi_X(\eta)}.
+\]
+The expansion of \(P(\xi,\cdot)\) converges in \(L^2\) because \(P(\cdot,\xi)\) represents evaluation on \(\operatorname{Ran}P\).
+For \(g_\xi\ge1\) we integrate in \(\eta\) using orthogonality of \(\sqrt g\,\phi_X\) with squared norms \(X\).
+For \(g_\xi<1\) the factor \(g_\eta\) cancels against the weight.
+Writing \(g=g_\xi\), the coefficient of \(|\phi_X(\xi)|^2\) in \(\int B(\xi,\eta)|\Pi-R|^2\,d\bar\eta\) is
+\[
+ \begin{cases}
+ (g-X)^2\log g/(gX),&g\ge1,\ X\ge1,\\
+ X\log g/g,&X<1\le g,\\
+ (1-g)/X^2,&g<1\le X,\\
+ 0,&g<1,\ X<1.
+ \end{cases}
+\]
+
+The nondecreasing function \(\Psi(t)=\ind_{\{t\ge1\}}[1+(1-1/t)\log t]\) gives the common upper bound
+\((\Psi(g)-\Psi(X))(g-X)\).
+In the first case the difference is \((1-1/X)\log(g/X)(g-X)\ge0\).
+In the mixed cases use \(|\Psi(g)-\Psi(X)|\ge1\) and \(\log g\le g-1\).
+The finitely many terms involving \(\Psi(X)\) integrate to zero since
+\(\int(g_\xi-X)|\phi_X(\xi)|^2\,d\bar\xi=0\).
+Parseval's identity for \(P(\cdot,\xi)\) and its quadratic form under \(PgP\) give
+\[
+ \sum_X|\phi_X(\xi)|^2=|\Omega|,\qquad
+ \sum_X X|\phi_X(\xi)|^2
+  =\int g_\eta |P(\eta,\xi)|^2\,d\bar\eta
+  =|\Omega|\int g_{\xi+\zeta}\,d\mu(\zeta).
+\]
+Consequently,
+\begin{equation}\label{proj:row}
+ \iint B(\xi,\eta)|\Pi-R|^2\,d\bar\xi\,d\bar\eta\le W\int\mathcal C(x)\,d\mu,\qquad
+ \mathcal C(x)=\frac{|\Omega|}W\int_{s_\xi\ge0}
+      \Psi(g_\xi)(g_\xi-g_{\xi+\zeta})\,d\bar\xi.
+\end{equation}
+
+\paragraph{Pairing the rows.}
+Put \(u=-y=(s_\xi+s_\eta)/2\).
+Retain \(B(\xi,\eta)\) only when \(s_\xi\) has the sign of \(u\), setting it to zero otherwise.
+Write \(b_\xi\) for this weight and \(b_\eta\) for its transpose.
+At least one weight is positive off a null set. Set
+\begin{align*}
+ B&=b_\xi+b_\eta, &
+ R_*&=\frac{b_\xi R(\xi,\eta)+b_\eta\overline{R(\eta,\xi)}}{B}.
+\end{align*}
+Self-adjointness of \(\Pi\), convexity and~\eqref{proj:row} imply
+\[
+ \iint B|\Pi-R_*|^2\,d\bar\xi\,d\bar\eta\le2W\int\mathcal C(x)\,d\mu .
+\]
+Near the sphere the reciprocal weight can diverge only if both frequencies approach the boundary. Indeed, for \(t=|(\xi+\eta)\cdot\zeta|/2\) the two values of \(s\) are \(u\pm t\).
+With \(d=\max\{2|u|,|u|+t\}\), the sum \(B\) equals \(d/M\) for \(u>0\) and is at least \(e^{-2u/M}(1-e^{-d/M})\) for \(u<0\).
+
+Write \(R_*=P(\xi,\eta)R_0(\xi,\eta)\), where \(R_0\) is the real factor obtained by replacing \(S\) by \(\sqrt{g_\xi g_\eta}\) in the definitions of \(R\) and \(R_*\).
+For \(\eta=\xi+\zeta\) define
+\begin{equation}\label{proj:rows}
+ \mathcal U(x)=\frac{4x|\Omega|}W\int R_0(\xi,\eta)e^{u/M}\,d\bar\xi,\qquad
+ \mathcal I(x)=\frac{|\Omega|}W\int\frac{x^2e^{2u/M}}B\,d\bar\xi .
+\end{equation}
+By rotation invariance these integrals depend only on \(x\). At \(x=0\) both integrands including the powers of \(x\) vanish almost everywhere.
+Since \(D=4x e^{u/M}P(\xi,\eta)\) in kernel notation, the contribution of \(R_*\) to \(\Tr(\Pi D)\) is \(W\int\mathcal U\,d\mu\), and the integral of \(|D|^2/B\) is \(16W\int\mathcal I\,d\mu\).
+For the remaining term use Cauchy--Schwarz with weight \(B\), followed by \(4\sqrt{2ab}\le3a+8b/3\).
+This gives
+\[
+ \frac{\Tr(\Pi D)}W\le
+ \int\left(\mathcal U+3\mathcal C+\tfrac83\mathcal I\right)\,d\mu.
+\]
+
+\paragraph{A single heat estimate.}
+For \(T=0.4\), Appendix~\ref{supp:projection} proves that there is an \(E>0\) such that
+\begin{equation}\label{proj:joint}
+ \frac{42\mathcal A_n}{n}e^{-rx}J((M-1)rx)
+ +b_n\left(\mathcal U(x)+3\mathcal C(x)+\tfrac83\mathcal I(x)\right)
+ \le 21-E+E(1+Tx/Q)e^{-Tx}
+\end{equation}
+for all \(x\ge0\), with \(Q=0.50342\).
+Equality holds at zero. After angular averaging, Lemma~\ref{proj:scalar}
+reduces the comparison to a polynomial sign test in \(\sqrt x\) and \(n^{-1/2}\).
+Integrating~\eqref{proj:joint} against \(\mu\) and using Lemma~\ref{lem:heat} proves~\eqref{proj:trace}.
+
+\paragraph{The spectral pairs.}
+By Lemma~\ref{lem:power} and~\eqref{proj:trace},
+\[
+ \frac n2(k-W)\le
+ \sum_{X\ge1>Y}\left[\frac{(X+Y)(1-Y^M)}{M(X-Y)}-Y^M\right]q_{il}
+   -\frac{n b_n}{42}\Tr(\Pi D).
+\]
+Use the second identity in~\eqref{eq:cross} to expand \(\Tr(\Pi D)\).
+Divide by \(nk/2\), written as a sum using the first identity in~\eqref{eq:cross}.
+The ratio is bounded by the supremum of the termwise ratios, so
+\[
+ 1-W/k\le\sup_{X\ge1>Y\ge0}
+ \left[1-Y^M\left(1+M\frac{X-Y}{X+Y}\right)
+       -\frac{M n b_n}{21}\frac{(X-Y)^2}{X+Y}\right].
+\]
+For fixed \(Y\) both quotients are nondecreasing in \(X\). Thus the expression is largest at \(X=1\).
+Write \(Y=e^{-2u}\) for \(0<Y<1\).
+Since the hyperbolic tangent is concave on the positive half-line and vanishes at zero,
+\[
+ \frac{1-Y^M}{1+Y^M}=\tanh(Mu)\le M\tanh u=M\frac{1-Y}{1+Y}.
+\]
+The same inequality holds at \(Y=0\) by continuity.
+With \(s=1-Y\) this yields
+\[
+ 1-\frac Wk\le\max_{0\le s\le1}\frac{M(s-nb_n s^2/21)}{2-s}.
+\]
+
+Put \(u=(n-9)^2/n\), \(A=u+16/5\) and \(z=6/A\).
+For the maximum to be at most \(z\), it suffices that
+\(Mnb_n s^2/21-(M+z)s+2z\) have nonpositive discriminant, or
+\[
+ 21M\left(A+\frac{12}{M}+\frac{36}{M^2A}\right)\le48 n b_n .
+\]
+Since \(A\ge4n/5\), the bracket is at most
+\(n-14.8+12/M+91/n\).
+With this substitution the right side minus the left side becomes
+\[
+ p(x)=2.5x^2-62.4x+421.4-4140.5/x^2,\qquad x=\sqrt n .
+\]
+For \(x\ge\sqrt{80}\) we have \(p''(x)=5-24843/x^4>1\).
+Taylor's inequality at \(11\) gives
+\(p(x)\ge p(11)-p'(11)^2/2>0\), since \(p(11)>3\) and \(|p'(11)|<2\).
+Hence \(N_\Omega(n/2)\le W/(1-z)\) and \(c_n\ge(1-z)^{2/n}\).
+Summing the logarithmic series and using \(u\ge63\) gives
+\[
+ 1-c_n\le-\frac2n\log(1-z)
+ \le\frac2n\left(z+\frac{z^2}{2(1-z)}\right)
+ <\frac{12}{nu}=\frac{12}{(n-9)^2}.
+ \qedhere
+\]
+\end{proof}
+
+\subsection{Transport of a spectral average}\label{sec:tail}
+
+Pairs close to the threshold can change the count despite their
+small squared gaps. We widen a spectral average to control these
+pairs and increase a spatial weight to compensate for the change
+of width. This gives the following estimate.
+
+\begin{proposition}\label{prop:tail}
+For $n\ge7.5\times10^{10}$ we have
+\[
+ 1-c_n\le\frac{9}{n^{8/7}}\exp(-n^{1/5}/7).
+\]
+\end{proposition}
+
+\paragraph{The count.}
+In this range put
+\[
+ S_*=n^{1/5}/7,\qquad L=S_*+\tfrac17\log(n/2)-\tfrac74,\qquad h=e^{-L}.
+\]
+Then $S_*>20$ and $h<2\cdot10^{-10}$. Fix a Dirichlet index $k$
+and dilate $\Omega$ to have $\lambda_k(\Omega)=n/2-h/4$.
+Use $W=W_\Omega(n/2)$ and the Gaussian $g=e^{s/2}$ with
+$s(\xi)=n/2-|\xi|^2$. For $0\le\kappa\le0.4$ define
+\begin{align*}
+ m&=\chi+\kappa b, & A_\kappa&=\mathcal T(m)=\sqrt g\,\mathcal Fm\mathcal F^{-1}\sqrt g,\\
+ H&=H_\chi=\mathcal H(1/4), & H_m&=1-\langle m,e^{\Delta/4}m\rangle/|\Omega|,
+\end{align*}
+where the perturbation satisfies
+\begin{equation}\label{tail:b}
+ 0\le b\le1/4,\qquad \int b\le|\Omega|H .
+\end{equation}
+The operator $A_\kappa$ increases with $\kappa$ and is trace class
+since $\sqrt g\,\mathcal F\sqrt m$ is Hilbert--Schmidt.
+Let $(v_i)$ be an orthonormal eigenbasis with eigenvalues $x_i$,
+including the kernel. On the first $k$ Dirichlet modes, $g\ge1+s/2$
+bounds the compression $\chi\mathcal F^{-1}g\mathcal F\chi$
+below by $1+h/8$. Its positive spectrum agrees with that of $A_0$.
+Since $(1+h/8)^2\ge1+h/4$, we obtain
+\begin{equation}\label{tail:lower}
+ K_\kappa(\lambda)=W^{-1}\#\{i:x_i^2\ge\lambda\}\ge k/W
+ \qquad(0<\lambda\le1+h/4).
+\end{equation}
+For a pair $x=x_i$ and $y=x_l$ write $X=x^2$ and $Y=y^2$.
+Retain $q_{il}=\sum_j|\langle \xi_j v_i,v_l\rangle|^2$ for $x>0$.
+For $1/2\le\lambda\le3/2$ put $u=\log\lambda$ and
+$\alpha_u=(1-2u/n)^{n/2}$. Lemma~\ref{tail:identity} weights the coordinate
+identity by $(X/\lambda-1)_+$ and compares the spectral cut with
+$s\ge u$. The resulting discrepancy is
+\begin{align*}
+ D_\lambda&=\lambda(1-2u/n)\big[K_\kappa(\lambda)-\alpha_u(1-H_m)\big]\\
+ &=-\frac1{nW}\sum_{X\ge\lambda>Y}
+ (R_\lambda^{(1)}+R_\lambda^{(2)})q_{il}+\mathcal E_\lambda,
+ \qquad |\mathcal E_\lambda|\le\frac{29H}{\sqrt{n/2}}+\frac{80h^2}n ,
+\end{align*}
+where
+\[
+ R_\lambda^{(1)}=\frac{x+y}{x-y}\left(\frac{X+Y}{2}-\lambda\right),
+ \qquad R_\lambda^{(2)}=-\frac{(x-y)(x+3y)}2 .
+\]
+
+\paragraph{The spectral average.}
+Normalize $w_a(t)=c_0\sqrt a\,(a^2+t^2)^{-3/4}$ to have integral one.
+Section~\ref{supp:windowavg} gives $c_0<c=0.191$. Choose
+\begin{align*}
+ a_0&=0.056(n/2)^{1/3}h^{7/3}, & a_1&=0.056,\\
+ I&=[0.83^2,1.17^2], & J_0&=[0.95,1.05].
+\end{align*}
+Let $\beta$ equal one on $I$ and zero outside $[1/2,3/2]$,
+interpolating linearly in the gaps. For $a_0\le a\le a_1$ put
+$\psi_a(\lambda)=\beta(\lambda)w_a(\lambda-1)$.
+Since $R_\lambda^{(1)}$ has mean zero on $[Y,X]$, subtracting the
+midpoint weight gains a factor $X-Y$. The kernel $R_\lambda^{(2)}$
+already contains $x-y$. We retain them on different bands to sharpen the derivative
+bound. For $x>y$ define
+\begin{align*}
+ F_a(x,y)&=\int_Y^X\big[\ind_{I^2}(X,Y)R_\lambda^{(1)}
+         +\ind_{J_0^2}(X,Y)R_\lambda^{(2)}\big]\psi_a(\lambda)\,d\lambda,\\
+ G(a,\kappa)&=\int_{1/2}^{3/2}\psi_a(\lambda)D_\lambda\,d\lambda,\qquad
+ G_{\rm in}(a,\kappa)=-\frac1{nW}\sum_{x>y}F_a(x,y)q_{il}.
+\end{align*}
+For $G_{\rm out}=G-G_{\rm in}$, Lemma~\ref{tail:outside} gives
+\[
+ \max\{|G_{\rm out}(a,\kappa)|,|G(a_1,\kappa)|\}\le
+ E_*=\frac{220H}{\sqrt{n/2}}+\frac{80h^2}n .
+\]
+
+\paragraph{Heat interpolation.}
+We shall express $a\partial_a F_a$ through a coordinate commutator.
+To compare it with $\partial_\kappa A_\kappa$, interpolate
+$e^{t\Delta}\chi$ back to time zero. Choose
+\begin{align*}
+ Z&=\tfrac{17}6S_*-\tfrac{21}4-\tfrac12\log(S_*/20),
+ &d&=\left\lceil(2Z+8.5)/1.38\right\rceil,\\
+ A&=\tfrac{17}3S_*+12+2\log(S_*/20).
+\end{align*}
+Let $\ell_\nu$ be the polynomial interpolation weights at zero
+for $t_\nu=\sin^2((2\nu-1)\pi/(4d))$ with $1\le\nu\le d$.
+For $U_\nu=e^{t_\nu\Delta}\chi$ take
+\begin{equation}\label{tail:choice}
+ b=\frac1{2d+5.11}\sum_\nu\frac{|\ell_\nu|}{\sqrt{t_\nu}}U_\nu(1-U_\nu).
+\end{equation}
+Concavity of the heat loss gives~\eqref{tail:b}.
+The factors $U_\nu(1-U_\nu)$ control the gradients where
+$\min(U_\nu,1-U_\nu)\ge e^{-A}$. Lemma~\ref{tail:interpolation}
+combines the discarded gradients with the interpolation error to
+give a real vector field $g_\kappa$ satisfying
+\begin{align*}
+ [\xi_j,A_\kappa]&=-\mathrm i\mathcal T((g_\kappa)_j)+R_j,\qquad
+ \sum_j\|R_j\|_{\mathrm{HS}}^2\le e^{-2Z}\sqrt{n/2}\,WH,\\
+ |g_\kappa|&\le\frac{(2d+5.11)\sqrt A}{0.999}(1+0.64\kappa)b .
+\end{align*}
+
+The next estimate determines the rate of increase of $\kappa$.
+\begin{lemma}\label{tail:speed}
+For $a_0\le a\le a_1$ and $0\le\kappa\le0.4$ we have
+\begin{align*}
+ |a\partial_a G_{\rm in}|
+ &\le v(1+0.64\kappa)\big(\partial_\kappa G+1.001(2+\kappa/2)H\big)
+       +\frac{0.62e^{-Z}\sqrt H}{a(n/2)^{1/4}},\\
+ v&=\frac{5.34(2d+5.11)\sqrt A}{4\cdot1.999\cdot0.999\sqrt{n/2}}
+      \sqrt{1+4/n}.
+\end{align*}
 \end{lemma}
 \begin{proof}
-For $C_j(q)=Bf[X_j,\F q\F^{-1}]fB$ we first show that
-\begin{align}\label{display:window:coordinate}
- \sum_j\|[X_j,S]\|_2^2\lesssim H,\qquad \sum_j\|C_j(r)\|_2^2\lesssim H\log^4 n .
-\end{align}
-With $K_b(z)=\int b(\xi)b(\xi+z)\dxi$ and $t=|z|$, the two sums are
-$\int t^2K_f(z)|\widehat\chi(z)|^2\dz$ and
-$\int t^2K_{B^2f^2}(z)|\widehat r(z)|^2\dz$.
-For $t>0$ we write $\xi+z/2=u z/t+y$, $y\perp z$.
-The map from $(u,|y|^2)$ to $(s_1,s_2)=(s(\xi),s(\xi+z))$ has absolute Jacobian $2t$.
-For $s_i\ge-10$ the joint density satisfies
-$$
- \frac{|\mathbb S^{n-2}|}{4t(2\pi)^n}
- \left(\frac n2-\frac{s_1+s_2}{2}-\frac{t^2}{4}-\frac{(s_1-s_2)^2}{4t^2}\right)_+^{(n-3)/2}
- \lesssim\frac wt\,e^{-t^2/8-(s_1+s_2)/3}.
-$$
-Indeed, $|\mathbb S^{n-2}|(n/2)^{(n-3)/2}/((2\pi)^nw)=
-2\Gamma(n/2+1)/(\sqrt\pi\,(n/2)^{3/2}\Gamma((n-1)/2))\lesssim1$ and $1-u\le e^{-u}$. The negative parts of $s_1,s_2$ are bounded by $10$.
-Using also $K_f\le\int f^2\dxi\lesssim w$, we obtain
-$t^2K_f\lesssim w\min(t^2,1)$ and $t^2K_{B^2f^2}\lesssim w\log^4 n$,
-since $\int_{-10}^{n/2} D^{-1}G^2e^{-s/3}\dd s\lesssim \log^2 n$.
-Now \eqref{display:limit:heat} and \eqref{display:window:split} imply \eqref{display:window:coordinate}.
+Set $B=\partial_\kappa A_\kappa=\mathcal T(b)$ and
+$\Pi=\ind_I(A_\kappa^2)$. Let $D_a$ be diagonal, with entries $d_i=x_i^3w_a(x_i^2-1)$
+on the band and zero elsewhere.
+The counting term in $G$ is $W^{-1}\Tr\Phi(A_\kappa)$ with
+\[
+ \Phi(x)=\int_0^{x^2}\psi_a(\lambda)\lambda(1-2\log\lambda/n)\,d\lambda .
+\]
+Its derivative is $W^{-1}\Tr(\Phi'(A_\kappa)B)$ by cyclicity.
+Indeed, approximate $\Phi'$ uniformly on $[0,\|A_{0.4}\|]$ by
+polynomials and integrate from zero. The trace errors before division by $W$ are bounded by the uniform
+error times $\Tr A_\kappa$ and $\Tr B$, respectively.
+Since $\Phi'(A_\kappa)\ge1.999D_a$ and $B\ge0$, the bounds
+$\lambda\alpha_u\le1$ and~\eqref{tail:heatloss} give
+\begin{equation}\label{tail:direction}
+ \partial_\kappa G\ge\frac{1.999}W\Tr(D_a B)-1.001(2+\kappa/2)H .
+\end{equation}
 
-We denote the window block of $X_j$ in the basis of $S$ by $X_j^a$.
-The corresponding block of $[X_j,S]$ is $[X_j^a,\Lambda]$, so
-\begin{align}\label{display:window:block}
- Z_j=\Lambda^{1/2}[X_j^a,\Lambda-8I]\Lambda^{1/2}
- =Mf[X_j,P]fM^*=Y(C_j(v)+C_j(r))Y^* .
-\end{align}
-Compression gives $\sum_j(X_j^a)^2\le(n/2+9)I$. Since $\|\Lambda-8I\|\le a$ and
-$\|\Lambda\|\le9$, the row operator $(Z_1,\ldots,Z_n)$ has norm at most $18a\sqrt{n/2+9}$.
-Thus $\sum_j Z_jZ_j^*\lesssim na^2I$ and $\|\sum_j e_jZ_j\|\lesssim a\sqrt n$ for $|e|=1$.
-We put $T_a=\E\sum_j\|Z_j\|_2^2$ and pair \eqref{display:window:block} with $Z_j$.
-In applying \eqref{display:window:control} to $b_x=Bf e^{-\ii x\cdot\xi}$ or $C_j(r)$,
-we interpolate these polynomials of degree at most two in $\kappa/\kappa_0$
-at $0,1/2,1$. The interpolation weights are bounded, so it suffices to apply
-the average to the three fixed values and use Cauchy--Schwarz.
+For $x_i>x_l$ in the band define
+\[
+ M_a(x_i,x_l)=\frac{a\partial_a F_a(x_i,x_l)}{(x_i-x_l)\sqrt{d_i d_l}} .
+\]
+Extend by antisymmetry with zero diagonal. Lemma~\ref{tail:schur}
+uses $a\partial_a w_a(t)=-(tw_a(t))'$ and Fourier inversion to
+bound the Schur multiplier norm of $M_a$ by $5.34$.
+With $\circ$ denoting entrywise multiplication on the band, put
+$C_j=D_a^{1/2}(M_a\circ(\Pi \xi_j\Pi))D_a^{1/2}$.
+The commutator multiplies the $(i,l)$ entry of $\xi_j$ by $x_l-x_i$.
+Pairing both orders at fixed $\kappa$ gives
+\[
+ \sum_j\Tr(C_j^*\Pi[\xi_j,A_\kappa]\Pi)
+ =-2\sum_{x>y}a\partial_a F_a(x,y)q_{il}=2nW a\partial_a G_{\rm in}.
+\]
 
-For the smooth part $C_j(v)=-\ii\int\partial_j v(x)b_xb_x^*\dd x$,
-we have $\E\|Yb_x\|^2\lesssim aw\log^2 n/\kappa_0$ by \eqref{display:window:moment}.
-Taking $e=\nabla v/|\nabla v|$ wherever $\nabla v\ne0$ gives
-$$
- \left|\E\sum_j\tr Z_j^*YC_j(v)Y^*\right|
- \lesssim a\sqrt n\int |\nabla v(x)|\,\E\|Yb_x\|^2\dd x
- \lesssim a^2\sqrt n\,H\log^2 n/\kappa_0 .
-$$
-For the remainder, \eqref{display:window:coordinate} gives
-$\E\sum_j\|C_j(r)Y^*\|_2^2\lesssim aH\log^4 n/\kappa_0$.
-Splitting $Y$ with $\Pi$ in \eqref{display:window:exception} gives
-$\E\sum_j\|Z_j^*Y\|_2^2\lesssim aT_a+na^3H\log^2 n/\kappa_0$.
-Cauchy--Schwarz therefore yields
-$$
- T_a\lesssim a^2\sqrt n\,H\log^2 n/\kappa_0+
- \big(aT_a+na^3H\log^2 n/\kappa_0\big)^{1/2}\big(aH\log^4 n/\kappa_0\big)^{1/2}.
-$$
-Absorbing the term in $\sqrt{T_a}$ gives $T_a\lesssim a^2 H(\log^4 n+\sqrt n\,\log^3 n)/\kappa_0$.
-Since $\log^2 n\le n$, $\kappa_0=n^{-1/4}$ and $\mu_i\mu_l\ge49$ in the window,
-this proves \eqref{display:window:pair}.
+Every unit vector $w$ in the range of $\Pi$ is the image under
+$\sqrt g\,\mathcal F\sqrt m$ of a vector of norm at most $1/\sqrt{0.83}$
+by singular value decomposition. Thus
+$\int g^{-1}|w|^2\,d\bar\xi\le1.1/0.83$ and Jensen's inequality gives
+$\sum_j\|\xi_j w\|^2\le n/2+2\log(1.1/0.83)\le n/2+2$.
+For $u_z=D_a^{1/2}(\sqrt g\,e^{-\mathrm i\xi\cdot z})$ the kernel of
+$B$ gives $\int b(z)\|u_z\|^2\,dz=\Tr(D_a B)$.
+Apply the Schur bound to the compressed coordinate in the direction
+of $g_\kappa(z)$ wherever it is nonzero. The main pairing in
+Lemma~\ref{tail:interpolation} is then bounded in modulus by
+\[
+ 5.34\sqrt{n/2+2}\int |g_\kappa(z)|\|u_z\|^2\,dz
+ \le 2n\cdot1.999v(1+0.64\kappa)\Tr(D_a B).
+\]
+For the remainder, $|M_a|\le5.34$ and~\eqref{tail:rank} give
+\[
+ \sum_j\|C_j\|_{\mathrm{HS}}^2
+ \le(5.34c\cdot1.17^3/a)^2(n/2+2)\,1.83W
+ \le(4\cdot0.62)^2(n/2)W/a^2 .
+\]
+Apply Cauchy--Schwarz to the pairing with the $R_j$, divide by
+$2nW$ and use~\eqref{tail:direction}.
 \end{proof}
 
-\section{From the trace to the eigenvalue index}\label{sec:sum-rules}
+\begin{proof}[Proof of Proposition~\ref{prop:tail}]
+The time $T=\log(a_1/a_0)=7(S_*-7/4)/3$ grows linearly in $S_*$.
+The bound $vT\le43.2S_*^{5/2}/\sqrt n$ in Section~\ref{supp:windowend}
+explains the choice $S_*=n^{1/5}/7$. Indeed, $7$ is the smallest
+positive integer $q$ for which $43.2/q^{5/2}<1/3$.
+Choose $\kappa_0$ uniformly on $[0,0.02]$ and follow the curves
+\[
+ a=a_0e^\tau,\qquad
+ \kappa=\kappa_0+(\kappa_0+1/0.64)(e^{0.64v\tau}-1),\qquad 0\le\tau\le T .
+\]
+Section~\ref{supp:windowend} gives $vT<1/3$, hence
+$\kappa(T)<0.398$ and $\mathbb E(\kappa(T)-\kappa_0)<0.376$.
+Since $\kappa'=v(1+0.64\kappa)$, Lemma~\ref{tail:speed} yields
+\[
+ \frac{dG}{d\tau}\ge -1.001(2+\kappa/2)\kappa'H
+ -\frac{0.62e^{-Z}\sqrt H}{a(n/2)^{1/4}}+a\partial_a G_{\rm out}.
+\]
+Only $G$ is differentiated along the curve. For $G_{\rm out}$ the
+derivative in $a$ keeps $\kappa$ fixed, so the spectral bands do
+not move. To average the last term, change variables from $(\kappa_0,\tau)$
+to $(\kappa,\tau)$. At fixed $\kappa$ the admissible times form a
+possibly empty interval with decreasing density $e^{-0.64v\tau}/0.02$.
+Integration by parts bounds its contribution by $2E_*/0.02$
+without differentiating any spectral projection.
+Integrating over $\kappa$ and adding the terminal error costs at most
+$(1+2\cdot0.398/0.02)E_*=40.8E_*$. Since
+$\int_0^T a^{-1}\,d\tau\le1/a_0$, Section~\ref{supp:windowend} gives
+\begin{equation}\label{tail:upper}
+ \begin{aligned}
+ \mathbb E G(a_0,\kappa_0)
+ &\le 1.001(2\cdot0.376+0.398^2/4)H+40.8E_*+0.23\sqrt{Hh}\\
+ &\le0.84H+0.001h+0.23\sqrt{Hh}.
+ \end{aligned}
+\end{equation}
 
-We derive a trace identity using coordinate commutators as in~\cite{HarrellStubbe1997,LevitinParnovski2002}.
-In the Fourier representation of $L^2(\Omega)$,
-multiplication by $-\ii x_j$ is a bounded skew-adjoint operator $D_j$.
-We use the two operators $U_j=T(\xi_j f)$ and $V_j=T(\xi_j G')$.
-Integration by parts in the Fourier kernel gives $[D_j,T(q)]=T(\partial_j q)$
-for a smooth compactly supported symbol $q$. Indeed, the kernel in physical space
-acquires the factor $-\ii(x_j-y_j)$. Hence
-\begin{align}\label{display:position:currents}
- [D_j,T]=-2V_j,\qquad [D_j,U_j]=T(f-2\xi_j^2G').
-\end{align}
-For each $\mu_i>0$ we define $d_{il}$ for all $l$, including $v_l\in\ker S$.
-In the basis of $S$ these coefficients are
-$$
- d_{il}=\re\sum_j x_{il}^j\ip{v_l}{X_j(G'/f)v_i}.
-$$
-We extend $G'/f$ by zero on $f=0$. The vectors $X_j(G'/f)v_i$ belong to $L^2$ since $(G')^2\lesssim G$.
+Suppose $k>(1+0.7h)(1-h/(2n))^{n/2}W$.
+Bernoulli's inequality gives $k>(1+0.449h)W$ and
+$\alpha_u\ge1-h/4$ for $|\lambda-1|\le h/4$.
+On this interval, $\lambda\alpha_u\le1$ and~\eqref{tail:lower} imply
+\[
+ D_\lambda\ge(1-2u/n)\big[0.449h+(\lambda-1)(1+0.449h)+(1-h/4)^2H_m\big].
+\]
+The bound $w_a(t)\le c\sqrt a\,|t|^{-3/2}$ gives mass at least
+$1-8c\sqrt{a_0/h}>0.999$ there. The linear term integrates to zero
+by symmetry before multiplication by $1-2u/n$. This factor costs at
+most $h^2$ on the first two terms since $|u|\le h/3$. At $\kappa_0$,
+the estimate~\eqref{tail:heatloss} gives $\mathbb E H_m\ge(1-0.02-0.02^2/12)H$.
+Thus the interval contributes at least $0.977H+0.448h$.
 
-We now express the trace in terms of these coefficients.
-The first commutator in \eqref{display:position:currents} gives
-$(D_j)_{il}=2(V_j)_{il}/(x-y)$ for $x=\mu_i\ne y=\mu_l$ in the basis of $T$.
-On a common eigenspace the block of $V_j$ is zero.
-For $x>0$, taking the trace of the second commutator on the entire $x$-eigenspace eliminates
-the internal commutator. After summing over $j$ and dividing by two, we obtain
-\begin{align}\label{display:position:block}
- \sum_{\mu_i=x}\left(\frac{nx}2-\langle|\xi|^2G'\rangle_i\right)=
- 2\sum_{\mu_i=x,\,\mu_l\ne x}\frac{\re\sum_j(U_j)_{il}(V_j)_{li}}{x-\mu_l}.
-\end{align}
-Both operators vanish on $\ker T$ because $\sqrt f u=0$ there.
-For positive $x,y$, the relation $v_i=\sqrt f u_i/\sqrt x$ gives
-$\re\sum_j(U_j)_{il}(V_j)_{li}=xy d_{il}$. In particular $d_{il}=d_{li}$ for
-positive endpoints and $d_{il}=0$ on a common positive eigenspace.
-Parseval's identity in the full basis of $S$ gives $\langle|\xi|^2G'\rangle_i=x\sum_l d_{il}$.
-The latter sum converges absolutely by Cauchy--Schwarz, including the terms in $\ker S$.
+For both tails together use~\eqref{tail:negative}, counting
+$|\mathcal E_\lambda|$ once. Put $U=1.52(n/2)^{-1/6}H^{1/3}$.
+On the left we also have $-D_\lambda\le1.001(1-\lambda)$
+since $K_\kappa(\lambda)>1$. Bound the two losses using
+$w_{a_0}(t)\le c\sqrt{a_0}\,t^{-3/2}$ for $t>0$. For the second
+bound, extend the majorant integral to zero and split at $U/1.001$.
+We obtain
+\begin{align*}
+ \int_{h/4}^\infty U w_{a_0}(t)\,dt
+ &\le4c\sqrt{a_0/h}\,U\le0.275H^{1/3}h^{2/3},\\
+ \int_{h/4}^\infty \min(1.001t,U)w_{a_0}(t)\,dt
+ &\le4c\sqrt{1.001a_0U}\le0.001H^{1/6}h^{5/6}.
+\end{align*}
+For $r=H/h$ the tangent at $5/2$ bounds
+$0.23\sqrt r+0.275r^{1/3}+0.001r^{1/6}$ by $r/8+0.44$.
+Combining this with~\eqref{tail:upper} and~\eqref{tail:formula}
+and using $\sqrt{n/2}>193000$ gives the contradiction
+\[
+ 0.977r+0.448\le(0.84+1/8+29/\sqrt{n/2})r+0.441+80h/n
+ <0.966r+0.442 .
+\]
+Hence $k\le(1+0.7h)W_\Omega(\lambda_k)$, independently of the dilation.
+By convexity, $1-c_n\le 1-(1+0.7h)^{-2/n}\le1.4h/n$.
+Since $1.4e^{7/4}2^{1/7}<9$, this proves the proposition.
+\end{proof}
 
-We multiply \eqref{display:position:block} by $\vp(x)/x$ and sum over $x>0$.
-Only finitely many $x$ contribute since $\vp$ vanishes below $8-h/2$.
-After subtracting the term with $\vp'$ and pairing the two orders, we obtain
-\begin{align}\label{display:position:crossing}
- \frac n2\tr\vp(S)-\sum_{\mu_i>0}\vp'(\mu_i)\langle|\xi|^2G'\rangle_i
- =\sum_{\mu_i>\mu_l}R(\mu_i,\mu_l)d_{il}.
-\end{align}
-For $x>y>0$ the two orders on the right of \eqref{display:position:block} contribute
-$2(y\vp(x)-x\vp(y))/(x-y)$. Parseval's identity adds
-$\vp(x)-x\vp'(x)+\vp(y)-y\vp'(y)$. Thus the coefficient has the representation
-\begin{align}\label{display:position:coefficient}
+\section{The parameter set and proof of the theorem}\label{sec:assembly}
+
+Propositions~\ref{prop:low} and~\ref{prop:middle} give $1-c_n<d_n$
+through dimension $88$, with $d_n=1-s_n$ for $2\le n\le11$.
+We require $f(n)=d_n$ for $2\le n\le12$.
+
+We retain the exponent $1/5$ from Proposition~\ref{prop:tail} and
+use $1/10$ to fit pairs of consecutive dimensions. Put
+\begin{align*}
+ x_n&=n^{-1/10}\log n,& y_n&=-n^{-1/10}\log d_n,&
+ \beta&=-12^{-1/5}\log(12^{4/3}d_{12}).
+\end{align*}
+Let $\mathcal L$ consist of the triples $(a,b,1/10)$ for which
+$y=ax+b$ joins $(x_m,y_m)$ to $(x_{m+1},y_{m+1})$ for some
+$m\in\{2,4,6,8,10\}$. Define
+\[
+ \mathcal P=\mathcal L\cup
+ \left\{\left(\tfrac43,\beta,\tfrac15\right),
+          \left(1,\tfrac17,\tfrac15\right)\right\}.
+\]
+The first added term equals $d_{12}=0.0338476705$ at $n=12$.
+The second retains the exponential factor in the spectral average.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $2\le n\le11$, direct substitution gives strictly increasing
+abscissae $x_n$ and strictly increasing successive slopes
+$(y_{n+1}-y_n)/(x_{n+1}-x_n)$.
+Each of the five lines thus lies below all the other data points.
+Since $ax_n+b\le y_n$ means $d_n\le n^{-a}e^{-bn^{1/10}}$,
+the minimum of the five bounds recovers all ten values.
+No fewer lines can do so at this exponent, since no line meets three points.
+
+All five intercepts are positive and $0<\beta<1/12$.
+The two added terms exceed $d_n$ for $2\le n\le11$, and the
+term containing $\beta$ is smallest at $12$. For the remaining
+finite comparisons we obtain
+\begin{align*}
+ d_n&<f(n) &&(13\le n\le88),\\
+ d_n&<\min\{0.01,\,n^{-4/3}e^{-n^{1/5}/12},\,12/(n-9)^2\}
+       &&(27\le n\le88).
+\end{align*}
+The refined weight gives $d_{27}=0.0099844546$.
+The exponential term falls below $0.01$ at $28$ and decreases thereafter.
+
+For larger $n$ consider any $(a,b,\gamma)$ in
+$\mathcal P\cup\{(4/3,1/12,1/5)\}$ and put $t=\log n$.
+Let $T$ be the lower endpoint in Proposition~\ref{prop:tail}.
+For $89\le n\le T$, Proposition~\ref{prop:projection} suffices because
+\[
+ at+be^{\gamma t}<2\log(e^t-9)-\log12 .
+\]
+The left side is convex in $t$ and the right side is concave.
+It therefore suffices to verify the inequality at the two endpoints.
+
+For $n\ge T$, Proposition~\ref{prop:tail} and $9^7<T$ give
+$1-c_n<n^{-1}e^{-n^{1/5}/7}$. It remains to show that the
+logarithm of the ratio of $n^{-a}e^{-bn^\gamma}$ to this bound
+is nonnegative. Write
+\[
+ D(t)=(1-a)t+e^{t/5}/7-be^{\gamma t}.
+\]
+At $t=\log T$, all three values $D(t),D'(t),D''(t)$ are nonnegative.
+Since $\gamma\le1/5$, the function
+$e^{-\gamma t}D''(t)=e^{(1/5-\gamma)t}/175-b\gamma^2$
+is nondecreasing. Thus $D''$, then $D'$ and hence $D$ remain
+nonnegative, as required.
+
+The program \texttt{verify\_constants.py} checks these comparisons using rational intervals, with logarithms
+enclosed by exponentiation and Taylor remainder bounds.
+Finally, $f(4)=d_4$ is the largest of $d_2,\ldots,d_{12}$,
+and the term containing $\beta$ decreases from $d_{12}$ for $n\ge12$.
+\end{proof}
+
+\appendix
+\pdfbookmark[0]{Appendices}{appendices}
+
+\section{Certificates for transverse multipliers}\label{supp:transverse}
+
+With $d=n-1$, we verify~\eqref{low:matrix} and bound $\mathcal A(m)$ by $U_n$.
+All tests use rational arithmetic.
+
+\begin{table}[htbp]
+\centering
+\caption{Bounds $U_n$, list lengths $L$, cutoffs $R$ and bounds $\kappa$ for the second derivative.}
+\label{tab:mass}
+\begin{tabular}{@{}rcrrr@{\qquad}rcrrr@{}}
+\toprule
+$n$ & $U_n$ & $L$ & $R$ & $\kappa$ & $n$ & $U_n$ & $L$ & $R$ & $\kappa$\\
+\midrule
+ 2 & 0.82078912794 & 5 &  34 & 368 &  7 & 0.54372134100 & 8 &  48 &  41\\
+ 3 & 0.72583776319 & 8 & 384 &  40 &  8 & 0.51680821816 & 8 &  48 &  43\\
+ 4 & 0.66149175698 & 8 &  96 &  35 &  9 & 0.49366972866 & 8 &  48 &  39\\
+ 5 & 0.61349582124 & 8 &  48 &  33 & 10 & 0.47340743160 & 8 &  48 &  44\\
+ 6 & 0.57525989803 & 8 &  48 &  39 & 11 & 0.45549189754 & 8 &  64 &  58\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Matrices and angular coefficients}
+
+For each list $s$ use $K_s=\rho\,10^{-9}Q_s$ with the integer matrices
+$Q_s$ in \texttt{DATA} of \texttt{verify\_constants.py}. We take $\rho=1$
+for $n=2,9,10$ and use the stored integer \texttt{scalar} for $10^6\rho$
+otherwise. All lists start at zero. The spacings are $j/5$ for $1\le j\le7$
+if $n=2$, and $0.20,0.46$ if $n\ge3$, except that for $n=4$ we use
+\[
+ 100s=(0,36,57,73,85,101,122,158)\quad\text{or}\quad
+ (0,64,110,146,172,208,254,318).
+\]
+Candidate matrices can be obtained by sampling $r$ and replacing $m^2$ in~\eqref{low:matrix}
+by its tangent $2m_0m-m_0^2$ at trial values $m_0$. The tests rely
+only on the stored integers. For each of the $2^L$ principal submatrices of $Q_s$
+specified in Section~\ref{sec:sections}, perform fraction-free elimination
+with $p_0=1$, $p_k=a_{kk}$ and
+$a_{ij}\gets(p_ka_{ij}-a_{ik}a_{kj})/p_{k-1}$ for $i,j>k$.
+By the bordered minor identity the pivots are the leading principal
+minors. All are positive, so the corresponding submatrices of $K_s$ are positive definite since $\rho>0$.
+
+Let $U$ be the first coordinate of a uniformly distributed point
+on the unit sphere in $\R^d$. For $d=1$, use equal probabilities at
+$-1$ and $1$. Define
+\[
+ F(t)=\mathbb E\cos(tU),\qquad
+ J(t)=\mathbb E[U\sin(tU)],\qquad H(t)=\mathbb E[U^2\cos(tU)] .
+\]
+For each displacement $\sigma\ge0$ combine the $3\times3$ blocks
+of $K_s$ (indexed internally from zero) into
+$E=L^{-1}(2-\ind_{\{\sigma=0\}})\sum_s\sum_{s_k-s_j=\sigma}(K_s)_{j,k}$.
+Symmetry accounts for the factor two. Set
+\[
+ (x_\sigma,y_\sigma,z_\sigma,l_\sigma,f_\sigma,g_\sigma)
+ =(E_{00},E_{10}-E_{01},E_{11},E_{02}+E_{20},E_{12}-E_{21},E_{22}).
+\]
+Averaging $e^{i\sigma rU}$ times $1,iU,U^2$ gives $F,-J,H$ at
+$\sigma r$, respectively. The derivative factors $-irU$ and $irU$
+in the conjugated and unconjugated blocks thus give
+\begin{equation}\label{low:coeff}
+ \begin{aligned}
+ a(r)&=\sum_\sigma(x_\sigma F+y_\sigma rJ+z_\sigma r^2H),\\
+ b(r)&=\sum_\sigma(l_\sigma F+f_\sigma rJ),\qquad
+ c(r)=\sum_\sigma g_\sigma F .
+ \end{aligned}
+\end{equation}
+Write $A=r^2-1-a$, $B=b$, $C=1-c$.
+
+\subsection{The interval \texorpdfstring{$0\le r\le3/2$}{0 to 3/2}}
+
+For $\sigma>0$ put $u=r^2$. Integration by parts with density proportional
+to $(1-U^2)^{(d-3)/2}$ gives
+$\mathbb E U^{2j+2}=(2j+1)\mathbb E U^{2j}/(d+2j)$ for $d>1$.
+For $d=1$ both moments equal one. Thus
+\[
+ F(\sigma r)=\sum_{j\ge0}T_j u^j,\qquad
+ T_0=1,\qquad
+ T_{j+1}=-\frac{\sigma^2T_j}{(2j+2)(d+2j)} .
+\]
+Since $J=-F'$ and $H=-F''$, the contribution of $\sigma$ to the
+coefficient of $u^j$ in $(a,b,c)$ is
+\[
+ T_j\left(
+ x_\sigma-\frac{k y_\sigma}{\sigma}
+           -\frac{k(k-1)z_\sigma}{\sigma^2},
+ \ l_\sigma-\frac{k f_\sigma}{\sigma},\ g_\sigma
+ \right),\qquad k=2j .
+\]
+The displacement zero contributes $(x_0+z_0u/d,l_0,g_0)$.
+
+We truncate at $N=31$ in $u$. Since $\sigma\le6.2$, the arguments
+are at most $9.3$. The respective truncations of $F,J,H$ are exact through degree $61$
+by parity and all derivatives have absolute value at most one.
+The sum of the absolute coefficients in~\eqref{low:coeff} is below $10^4$
+and $\max(1,r,r^2)<3$. Rounding down the power and local Bernstein
+coefficients of $A,B,C$ in units of $10^{-36}$ and $10^{-22}$, respectively,
+gives the following error bound for each function by Taylor's theorem
+and the partition of unity of the Bernstein basis.
+\[
+ 3\cdot10^4\frac{9.3^{62}}{62!}
+ +10^{-36}\sum_{j=0}^{31}(9/4)^j+10^{-22}
+ <\tfrac12\,10^{-17}.
+\]
+The off-diagonal entry uses half the error in $B$. Thus subtracting
+$10^{-17}$ from each diagonal coefficient gives a matrix lower bound
+by the absolute row sum estimate.
+
+Set $H_0=1024$ and $t=(H_0^2u-i^2)/(2i+1)$ on $i\le H_0 r\le i+1$,
+so $0\le t\le1$.
+After this substitution the degree-$N$ Bernstein coefficient of
+$t^k$ at index $j$ is $\binom jk/\binom Nk$ for $j\ge k$ and
+zero otherwise. Let $A_j,B_j,C_j$ denote the coefficients after the
+rounding and diagonal correction described above.
+For two nonnegative endpoints $p,q$ choose $m=(1-t)p+tq$.
+The degree-$N$ coefficients of $m$ and $m^2$ are respectively
+\[
+ m_j=p+(q-p)j/N,\qquad
+ m_j^2-\delta_j,\qquad
+ \delta_j=\frac{j(N-j)(q-p)^2}{N^2(N-1)} .
+\]
+Rounding $\delta_j$ up in units of $(N\,10^{10})^{-2}$ to
+$\widehat\delta_j$, we check $0<C_j<1$ and
+\begin{equation}\label{low:bern}
+ -(1-C_j)m_j^2+B_jm_j+C_j(A_j-\widehat\delta_j)-B_j^2/4\ge0
+\end{equation}
+for each $j$. This makes the corrected coefficient matrices positive
+semidefinite and proves~\eqref{low:matrix} by the Bernstein expansion.
+
+To choose $p,q$, take the least nonnegative solutions of~\eqref{low:bern}
+at $j=0,N$, where $\delta_j=0$, rounded up in units of $10^{-10}$.
+With these values compute all $\widehat\delta_j$ and the corresponding
+least nonnegative solutions, rounded up in units of $(N\,10^{10})^{-1}$
+using integer square roots. Increase both $p,q$ by the largest positive
+excess over $m_j$ (zero if none), rounded up in units of $10^{-10}$.
+This preserves $q-p$ and hence every correction. We recheck~\eqref{low:bern}
+to exclude overshooting the upper roots.
+
+Either limiting value works at shared endpoints. With
+$\Delta_k=(i+1)^k-i^k$, the contribution of the interval to
+$\mathcal A(m)$ is
+\begin{equation}\label{low:mass}
+ H_0^{-d}\left[
+ p\Delta_d+\frac{q-p}{2i+1}
+ \left(\frac{d}{d+2}\Delta_{d+2}-i^2\Delta_d\right)
+ \right].
+\end{equation}
+Summing and rounding up to eleven decimal places gives Table~\ref{tab:mass}.
+To verify $s_n^n U_n^2<(\omega_n/(2\omega_{n-1}))^2$, the unsquared
+ratio starts at $1,\pi/4$ for $n=1,2$ and at dimension $n$ equals
+$(n-1)/n$ times its value in dimension $n-2$. We use $\pi>3.141592653589793238$.
+
+\subsection{Frequencies outside the support}
+
+For $r\ge3/2$, test~\eqref{low:matrix} with $m=0$ by congruence with
+$\operatorname{diag}(1/r,1)$. The resulting matrix is
+\[
+ \mathcal D(r)=
+ \begin{pmatrix}
+ 1-(1+a(r))/r^2 & b(r)/(2r)\\
+ b(r)/(2r)&1-c(r)
+ \end{pmatrix}.
+\]
+
+\paragraph{Angular evaluation.}
+For all required $t>0$ put $p=\lceil t\rceil\le1500$ and $M=2p+34$.
+With $V_0=1$, $V_{j+1}=-t^2V_j/[(2j+2)(d+2j)]$, sum the first
+$M$ terms $V_j$, $tV_j/(d+2j)$ and $(2j+1)V_j/(d+2j)$ for $F,J,H$,
+respectively. The first omitted term for $F$ is bounded by
+\[
+ \frac{p^{2M}}{(2M)!}
+ \le\left(\frac{ep}{2M}\right)^{2M}
+ \le(e/4)^{2M}e^{-68},
+\]
+since $2M=4p+68$. Subsequent ratios are at most $1/16$ and a factor
+$p$ covers $J$. The recurrence denominators bound the propagation of
+each rounding error by $\sum_{k\ge0}p^{2k}/(2k)!\le e^p$.
+Using denominator $10^{\lfloor p/2\rfloor+41}$ for the recurrence and
+weighted sums bounds each accumulated error by
+$M(1+pe^p)10^{-\lfloor p/2\rfloor-41}$.
+Including truncation and final rounding to units of $10^{-18}$,
+the error is below $2\cdot10^{-18}$ in each function. At zero we
+use $F(0)=1$, $J(0)=0$ and $H(0)=1/d$, rounded down to the same precision.
+
+\paragraph{Interval test.}
+For $P=F,J,H$ take $k=0,1,2$, respectively. Then
+$|P^{(i)}|\le\mathbb E|U|^{k+i}\le\mu_{k+i}$ for $0\le i\le2$, where
+$(\mu_0,\ldots,\mu_4)=(1,1,1/d,1/d,3/[d(d+2)])$.
+With $\tau=2/3$, we have for $r\ge3/2$ and $j=0,1,2$,
+\[
+ |(r^{-j}P(\sigma r))''|
+ \le \tau^j\big[
+ \sigma^2\mu_{k+2}+2j\tau\sigma\mu_{k+1}
+                  +j(j+1)\tau^2\mu_k\big].
+\]
+Summing with the absolute coefficients in~\eqref{low:coeff} after
+congruence, counting both off-diagonal entries and adding $6\tau^4$
+for $-1/r^2$, gives $\|\mathcal D''\|\le\kappa$ after rounding up.
+For $d=1$ use $\tau=\mu_i=1$.
+
+For entries $\alpha,\beta/2,\gamma$ on and above the diagonal in row order,
+bound the smaller eigenvalue
+$(\alpha+\gamma-\sqrt{(\alpha-\gamma)^2+\beta^2})/2$ from below
+using the integer square root plus one after clearing denominators.
+Subtract $10^{-11}$ for angular errors with coefficient sum below
+$10^4$ and entrywise rounding errors below $10^{-18}$.
+Bisect intervals of initial length $1/2$ on $[3/2,R]$ until both
+endpoint bounds are at least $\kappa\Delta^2/8$ for each interval
+of length $\Delta$. Linear interpolation of each unit vector's
+quadratic form proves nonnegativity throughout.
+
+\paragraph{Tail for $d=1$.}
+As all displacements are multiples of $1/5$, every $r>34$ has the
+same phases as some $r_0\in[3/2,34]$, since $34-3/2>10\pi$.
+At fixed phases the sole quadratic term of $\mathcal D$ in $1/r$
+has upper left coefficient $-1-\sum_\sigma x_\sigma F(\sigma r)\le-1$.
+Indeed, test the positive principal submatrix retaining the first
+coordinate at each point against $(e^{is_jr})_{j=0}^{L-1}$ and sum.
+Thus $\mathcal D$ is concave in $1/r$. Repeating the interval test
+with the explicit factors $1/r$ set to zero proves positivity at
+both $0$ and $1/r_0$, hence at $1/r$.
+
+\paragraph{Tail for $d\ge2$.}
+The moment recurrence gives $F'=-J$ and $J'=H=F-(d-1)J/t$ for $t>0$,
+so $(F^2+J^2)'=-2(d-1)J^2/t\le0$.
+For each $\sigma>0$ bound $(F^2+J^2)^{1/2}$ at $\sigma R$ above
+by $E_\sigma$. We add $3\cdot10^{-18}$ to each computed absolute
+value before squaring and round the square root up. For $r\ge R$
+we may bound both $|F(\sigma r)|$ and $|J(\sigma r)|$ by
+$E_\sigma$ and $|H(\sigma r)|$ by
+$E_\sigma(1+(d-1)/(\sigma R))$. At zero displacement use the
+values at zero. Applying these bounds termwise in~\eqref{low:coeff}
+and replacing $1/r$ by $1/R$ after taking absolute values gives
+upper bounds $a_*,b_*,c_*$ for $|a|/r^2$, $|b|/r$ and $|c|$,
+respectively. The rational checks at the radii in
+Table~\ref{tab:mass} give
+\[
+ c_*<1,\qquad 4(1-c_*)(1-R^{-2}-a_*)>b_*^2 .
+\]
+This proves~\eqref{low:matrix} for $r\ge R$.
+
+\section{Polynomial inequalities for heat loss}\label{supp:heat}
+
+For the polynomial $p$ of Lemma~\ref{lem:heat}, the coefficients of
+$10^7p$ in ascending powers of $w$ are
+\[
+ \begin{aligned}
+ &(2820118,\ 596586,\ 678370,\ -3449291,\ 17709098,\\
+ &\hspace{24mm} -47414764,\ 72654407,\ -58589290,\ 19699603).
+ \end{aligned}
+\]
+
+By convexity of $\log F$, at $s_0\ge0$ with
+$m_0=-F'(s_0)/F(s_0)$, any rational choices
+$0<f_0\le F(s_0)$, $0<m_-\le m_0$, $3/2<\alpha<2$ and
+$\alpha\le1/m_0$ give
+\begin{equation}\label{heat:gradient}
+ F(s)\ge f_0 e^{m_-s_0-s/\alpha},\qquad
+ \frac{\zeta_0}{b}\le c_0 f_0^{-\alpha} b^{2\alpha-3},
+ \qquad c_0\ge (2/\pi)e^{-\alpha s_0m_-}.
+\end{equation}
+
+At $s_0=j/4$ for $0\le j\le44$, use
+\[
+ A(s)=\int_0^1 e^{-s y^2/2}\,dy,\quad
+ F(s)=1-2sA(s)^2/\pi,\quad
+ -F'(s)=2e^{-s/2}A(s)/\pi.
+\]
+Taylor polynomials of degrees $59$ and $60$ for the integrand give
+lower and upper bounds after integration. We enclose $\pi$ by the
+alternating series in $16\arctan(1/5)-4\arctan(1/239)$.
+Rounding the reciprocal of an upper bound for $m_0$ down to a
+multiple of $1/2000$ gives $\alpha$ in~\eqref{heat:gradient}.
+All bounds are rounded outwards.
+
+On an interval with midpoint $b_0>0$, put $\gamma=2\alpha-3$.
+A rational upper bound $B$ for $c_0f_0^{-\alpha} b_0^\gamma$
+is checked by raising both sides to the denominator of $\alpha$.
+Since $0<\gamma<1$, the tangent at $b_0$ gives
+$D(b)=B(1-\gamma+\gamma b/b_0)$.
+After bisection the Bernstein coefficients of $J$ and $J-DL$
+are nonnegative, with $59$ intervals for the latter. Floating-point
+values only select candidate tangents. The rational checks prove~\eqref{heat:target}.
+
+\section{Scalar integration for the weighted rank estimate}\label{supp:middle}
+
+To prove~\eqref{mid:scalar} for \(12\le n\le88\), use the parameters
+\(h,\lambda,\alpha,\beta,\kappa,c,\delta,z,m,B\) in \texttt{MIDDLE\_CSV}.
+The last three correspond to \texttt{z\_upper}, \texttt{mesh} and \texttt{bins}.
+Set \(w(t)=\lambda+\alpha|t|+\beta t+\sigma(|t|-0.6)_+\),
+where \(\sigma=0.725\) for \(n=27\) and zero otherwise.
+The conditions \(\alpha\ge|\beta+\kappa-2\delta|\) and
+\(\sigma\ge0\) give the required lower bound \(w(t)\ge\lambda+(2\delta-\kappa)t\).
+Each row satisfies~\eqref{mid:disc} and the hypotheses of Section~\ref{sec:middle}.
+We have \(\ell\ge0.04\) except for \(n=27\), where \(\ell=0.0065\).
+In that case \(x\ge22\) implies \(y\ge8.5\), hence
+\(b-2\delta x+\kappa e^y\ge\ell+\kappa y^2/2>0.04\).
+
+\paragraph{Tail bounds.}
+We use
+\begin{equation}\label{mid:stirling}
+ \mathcal A_n\le \sqrt{\pi n}\,e^{1/(6n)}
+                   \le \sqrt{\pi n}\,\frac{6n}{6n-1}.
+\end{equation}
+Indeed, the remainder \(R(t)\) in Stirling's formula for \(\log\Gamma(1+t)\)
+tends to zero and, for \(u=1/(2t+1)\), satisfies
+\[
+ R(t)-R(t+1)=\frac{\operatorname{arctanh}u}{u}-1
+ \le \frac{u^2}{3(1-u^2)}=\frac1{12t}-\frac1{12(t+1)}.
+\]
+Summation gives \(R(t)\le1/(12t)\), and \(e^s\le1/(1-s)\) for \(0\le s<1\).
+For \(x\ge22\), the inequality
+\(
+ |b+2cx-y|\le 1+2.1(v+n/2+x)+2cx
+\)
+and the mean and variance of \(V\) bound the left-hand side of~\eqref{mid:scalar} by
+\[
+ \frac{\mathcal A_n}{4\max\{\ell,0.04\}}
+ \left[\big(1+2.1(n+x)+2cx\big)^2+2.1^2 n/2\right].
+\]
+The logarithmic derivative of this polynomial is at most \(2/x<1-h\).
+The comparison at \(x=22\) therefore suffices.
+For \(0\le x\le22\) and \(v\ge n/2+24\), we have \(y\ge24+x\).
+Since \(\max\{|y|,2\sqrt{vx}\,U\}\le y+n/2\) and \(n/2\le44\), the parameters give
+\(b-2\delta x\ge0\) and \(|b+2cx-y|\le16y\).
+Using \(\kappa\ge1/5\) and the decrease of \(y^2e^{-y}\) on this range, we bound the contribution by
+\(\mathcal A_n(5/4)(16\cdot24)^2 e^{-24}\).
+Both tail estimates use~\eqref{mid:stirling} with \(\pi<3.14160\).
+
+\paragraph{Interpolation.}
+For \(\sigma=0\) we have \(b=\lambda+\beta y+\alpha T\) with \(T=\max\{|y|,2\sqrt{vx}\,U\}\).
+Use radial steps \(1/m\). According to the left endpoint in \(x\), use steps
+\(1/m,\lfloor m/6\rfloor/m,\lfloor m/3\rfloor/m\) on
+\([0,2),[2,4),[4,22)\), truncating at \(22\).
+Replace \(B\) by \(10\) on \([2,6)\) and by \(1\) on \([6,22)\).
+Divide \([0,1]\) into \(b_0=\max\{B,\lfloor B\sqrt n/5\rfloor\}\)
+equal angular intervals and merge those after the first \(B\).
+
+On each cell, the maxima of the respective lower and upper bounds for
+\(|y|\) and \(2\sqrt{vx}\,U\) enclose \(T\).
+If \(\min|y|\ge\max 2\sqrt{vx}\), use the affine function \(T=|y|\).
+Let \(y_0\) be the minimum of \(y\) there.
+Replace \(\kappa e^y\) in the denominator by \(q_0(1+y-y_0)\), where \(0\le q_0\le\kappa e^{y_0}\).
+This lower bound follows from \(y\ge y_0\) and convexity.
+The new denominator is affine in \(x,v,T\). We check its positivity at all vertices.
+By joint convexity of \(s^2/t\) for \(t>0\), maximize over the endpoints for \(T\)
+and interpolate successively in \(v,x\).
+After integration in \(v,U\), compare this affine majorant at both
+endpoints in \(x\) with the left tangent to the convex right-hand side of~\eqref{mid:scalar}.
+
+\paragraph{Radial weights.}
+The gamma density multiplied by \(\mathcal A_n\) equals \(e^{n/2-v}(2v/n)^{n/2-1}\).
+On \(i\le mv\le i+1\) set \(t=mv-i\).
+For the two weights \(1-t\) and \(t\), we use
+\[
+ e^{-t/m}\le1-\frac{2m-1}{2m^2}t,\qquad
+ \int (2v/n)^{n/2-1}(mv)^j\,dv
+  =\frac{n}{n+2j}(2v/n)^{n/2}(mv)^j+C.
+\]
+The first bound uses \(e^{-s}\le1-s+s^2/2\) for \(s\ge0\) and \(t^2\le t\).
+For \(j=0,1,2\), round \((2v/n)^{n/2}\) down in units of \(2^{-256}\) by integer square roots.
+After multiplication by \((n+2)(n+4)\), each of the three moments of \(1,t,t^2\) has an error of at most \((2n+10)^2(i+2)^2\) such units, by expanding \(t=mv-i\) at both endpoints.
+For the product of either weight with \(2m^2-(2m-1)t\), the sum of the absolute coefficients is less than \(100m^2\).
+Add this multiple of the moment error before dividing by \(2m^2(n+2)(n+4)\).
+Round \(e^{n/2-i/m}\) upwards initially and at each multiplication
+by an upper bound for \(e^{-1/m}\), then round the weights upwards in units of \(10^{-8}\).
+
+\paragraph{Angular weights and rounding.}
+The density of \(U\) is proportional to the decreasing function \((1-U^2)^{(n-3)/2}\).
+With \(128\) equal subdivisions per original angular interval,
+divide each left sum by the total right sum to bound its mass.
+Enclose the roots by integer square roots and round masses upwards in units of \(10^{-7}\).
+For \(y_0=-n/2+j/m\), let \(V_j\) be a lower approximation to \(2^{208}e^{y_0}\).
+Start with the reciprocal of an upper bound on \(e^{n/2}\), multiply by \(2^{208}\) and round down.
+At each step multiply by a lower bound on \(e^{1/m}\) and round down again.
+With \(G=10^4\), take
+\[
+ q_0=\frac{\min\{10^{13},\lfloor mG\kappa V_j/2^{208}\rfloor\}}{mG}.
+\]
+Round the tangent down at vertices only after interpolation has been justified
+for the affine denominator. This increases the upper bound for \(F\).
+Enclose exponentials by Taylor sums with geometric tail bounds and take reciprocals for negative arguments.
+
+Use units \(1/(mG)\) for linear forms and round \(F\) upwards in units \(1/G\).
+Verify integer square roots by squaring. For signed integer arithmetic,
+check that the absolute scaled numerator is at most \(10^9\) before squaring,
+the scaled angular masses sum to at most \(2\cdot10^7\), and the corresponding
+scaled values of \(F\) are at most \(10^{10}\).
+The sum of scaled radial weights times the largest summand is checked to be below \(2^{63}\).
+
+\paragraph{Refinement for \(n=27\).}
+For \(s=0,\pm0.6\) set \(T_s=\max\{|y-s|,2\sqrt{vx}\,U\}\).
+Averaging \(2(|t|-0.6)_+=|t-0.6|+|t+0.6|-1.2\) gives
+\[
+ b=\lambda+\alpha T_0+\beta y+\sigma((T_{0.6}+T_{-0.6})/2-0.6).
+\]
+For a lower bound on \(T_s\) choose one of \(y-s,s-y,2\sqrt{vx}\,U\)
+at the cell centre and use that branch on the whole cell.
+Its interpolation from the vertices is a lower bound by separate
+concavity. For an upper bound replace \(2\sqrt{vx}\) by \(\tau v+x/\tau\),
+with \(\tau>0\) approximating \(\sqrt{x/v}\) at the centre.
+Interpolate the resulting maximum by separate convexity.
+For \(x\ge6\) use \(b\ge\lambda+(2\delta-\kappa)y=0.616-0.228y\).
+The same convexity argument for \(F\) applies in all three variables.
+
+With \(G=10^5\), integrate the
+two linear angular weights against the normalized density proportional
+to \((1-U^2)^{12}\), rounding upwards in units of \(10^{-8}\).
+Use \(60,12,4\) equal angular intervals on the successive ranges
+of \(x\) ending at \(2,6,22\). The steps in \(x\) are \(1/600,1/60,1/12,1/6\)
+up to \(1/60,2,4,22\), respectively.
+For the exponential tangent round the left endpoint of the \(x\)-interval
+down to a multiple of \(1/60\) when forming \(y_0\).
+The scaled numerator before squaring is at most \(2.5\times10^9\)
+in absolute value. The sums use arbitrary precision when needed.
+
+The endpoint tests establish~\eqref{mid:scalar} with \(r_n\) rounded upwards in units of \(10^{-8}\).
+Integer arithmetic confirms \(r_n^2(1-d_n)^n<1\) for each row.
+
+\section{Scalar estimates for the projection comparison}\label{supp:projection}
+
+For~\eqref{proj:joint} take \(M=13/6\), \(r=4(M-1)/M^2\),
+\(G=M/(M-1)\) and \(w=n^{-1/2}\le1/8\).
+
+\begin{lemma}[Translated Gaussian integral]\label{proj:gaussian}
+For \(L=(M-1)r(1.78w+2w^2)\), \(L_2=(M-1)^2r^2w^2\) and \(x\ge0\),
+\[
+ \frac{2\mathcal A_n}{n} J((M-1)rx)\le1+Lx+L_2x^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Recall that \(J(u)=\mathbb E(|Z+b|^2-n/2)_+\), where \(Z\) has density \(\pi^{-n/2}e^{-|z|^2}\) and \(|b|^2=u\).
+Let \(G_s\) have the gamma distribution with shape \(s\) and rate one.
+Set \(J_j=\mathbb E(G_{n/2+j}-n/2)_+\).
+The Laplace transform of \(|Z+b|^2\) is
+\[
+ (1+t)^{-n/2}e^{-ut/(1+t)}
+ =e^{-u}\sum_{j=0}^\infty \frac{u^j}{j!}(1+t)^{-n/2-j}.
+\]
+Hence \(J(u)\) is the Poisson average of \(J_j\) with mean \(u\).
+Integration by parts gives
+\begin{align*}
+ \mathcal A_nJ_0&=\frac n2,\qquad
+ J_{j+1}-J_j=\Pr(G_{n/2+j+1}\ge n/2),\\
+ \mathcal A_n(J_{j+2}-2J_{j+1}+J_j)
+  &=\prod_{i=1}^{j+1}\frac{n}{n+2i}\le1.
+\end{align*}
+For the first difference at zero we use
+\[
+ \mathcal A_n(J_1-J_0)=1+\mathcal A_n\Pr(G_{n/2}\ge n/2)
+ \le1+\mathcal A_n/2.
+\]
+Indeed, under the substitution \(G_{n/2}=(n/2)e^y\), the density at \(y>0\) divided by that at \(-y\) equals \(e^{n(y-\sinh y)}\le1\).
+Summing the difference bounds and using the first two factorial moments of the Poisson law gives
+\[
+ \mathcal A_n J(u)\le\frac n2+
+ \left(\frac{\mathcal A_n}{2}+1\right)u+\frac{u^2}{2}.
+\]
+Set \(u=(M-1)rx\). By~\eqref{mid:stirling}, we have
+\(\mathcal A_n/\sqrt n\le \sqrt\pi\cdot384/383<1.78\) for \(n\ge64\), which gives the stated coefficients.
+\end{proof}
+
+\paragraph{Integration over the frequency ball.}
+Set
+\[
+ \rho(l)=e^l(1-2l/n)_+^{n/2-1},\qquad
+ \rho_0=1+1.1w^2,\qquad \rho_1=1+2.5w^2.
+\]
+For \(\gamma=1\) and \(\gamma=3/2\), the maximum of
+\(e^l(1-2l/n)_+^{n/2-\gamma}\) occurs at \(l=\gamma\).
+The logarithm of this maximum satisfies
+\[
+ \gamma+(n/2-\gamma)\log(1-2\gamma/n)
+  =\gamma\sum_{j\ge1}\frac{(2\gamma/n)^j}{j(j+1)}
+  \le \frac{\gamma^2}{n-2\gamma}.
+\]
+Exponentiating and using \(e^t\le1/(1-t)\) yields the bounds \(\rho_0\) and \(\rho_1\), respectively, for \(n\ge64\).
+In particular the radial part of \((|\Omega|/W)\,d\bar\xi\) in the variable \(s=s_\xi\) is
+\(e^{-s}\rho(s)\,ds\).
+
+Denote the average over the unit sphere by \(\langle\cdot\rangle\).
+For a uniform direction \(\omega\), \(\omega_1^2\) has the beta law with parameters \(1/2,(n-1)/2\). Thus
+integration of the even powers gives, for \(u\ge0\),
+\begin{equation}\label{proj:spherical}
+ e^u(1-u^2/n)\le
+ \big\langle e^{\sqrt{2nu}\,\omega_1}\big\rangle
+ =\sum_{j\ge0}\frac{u^j}{j!}\prod_{i=0}^{j-1}\frac{n}{n+2i}
+ \le e^u .
+\end{equation}
+For the lower bound we used \(\prod_{i=0}^{j-1}n/(n+2i)\ge1-j(j-1)/n\).
+
+\begin{lemma}\label{proj:error}
+Let
+\begin{align*}
+ C_0&=G+(G^2-1)/M,\qquad C_1=G^2+2(G^3-1)/M,\\
+ C(x)&=\rho_0\left[C_0(1-e^{-rx})+
+  w^2e^{-rx}\left(\frac{8 C_1}{M^2}x+\frac{16 C_0}{M^4}x^2\right)\right].
+\end{align*}
+For every \(x\ge0\), we have \(\mathcal C(x)\le C(x)\).
+\end{lemma}
+
+\begin{proof}
+At fixed \(s=s_\xi\ge0\), apply~\eqref{proj:spherical} with
+\(u=4(1-2s/n)x/M^2\) to the ratio \(g_{\xi+\zeta}/g_\xi=e^{-4x/M-2\xi\cdot\zeta/M}\).
+This gives
+\[
+ \left\langle g_{\xi+\zeta}/g_\xi\right\rangle
+ \ge e^{-rx}\left(1-\frac{8sx}{nM^2}-\frac{16x^2}{nM^4}\right).
+\]
+Multiply the resulting nonnegative upper bound on \(1-\langle g_{\xi+\zeta}/g_\xi\rangle\)
+by \(g_\xi\Psi(g_\xi)\) in~\eqref{proj:row}.
+Use \(\rho(s)\le\rho_0\) and integrate over \(s\ge0\).
+The zeroth and first moments of \(e^{-s}[e^{s/M}+(e^{s/M}-1)s/M]\)
+are \(C_0,C_1\), respectively.
+\end{proof}
+
+\paragraph{Paired kernels.}
+In~\eqref{proj:rows}, angular averaging controls the singularity at \(B=0\).
+\begin{lemma}\label{proj:paired}
+Let \(\varepsilon=0.03\) and define
+\begin{align*}
+ U(x)&=4G\rho_0 x\big[(1-\varepsilon)e^{-x}
+                    +\varepsilon e^{-(1-1/M^2)x}\big],\\
+ J_*(x)&=e^{-x}\big(5\rho_0 x^2+2\rho_1 x^{3/2}\big).
+\end{align*}
+Then \(\mathcal U(x)\le U(x)\) and \(\mathcal I(x)\le J_*(x)\) for \(x\ge0\).
+\end{lemma}
+
+\begin{proof}
+At \(x=0\) both comparisons are equalities. Fix \(x>0\) and \(\zeta\) with \(|\zeta|^2=4x\).
+In the midpoint variable \(m_0=(\xi+\eta)/2\), set \(u=-y=n/2-|m_0|^2-x\) and \(t=|m_0\cdot\zeta|\).
+The radial part of \((|\Omega|/W)\,d\bar m_0\) is \(e^{-x-u}\rho(u+x)\,du\).
+
+\paragraph{The reference term.}
+For \(u<0\) we have \(R_0=0\), since every retained row vanishes outside the ball.
+For \(u>0\), substituting the relative weights of the two rows in~\eqref{proj:rows} gives
+\[
+ R_0=
+\begin{cases}
+ \cosh(t/M)-(t/u)\sinh(t/M),& t\le u,\\
+ e^{-t/M},&t>u .
+ \end{cases}
+\]
+As \(t\sinh(t/M)\ge2M(\cosh(t/M)-1)\), both cases give
+\(R_0\le1+(1-2M/u)_+(\cosh(t/M)-1)\).
+Since \(|m_0|^2\le n/2\), the angular average of \(\cosh(t/M)\) is at most \(e^{x/M^2}\) by~\eqref{proj:spherical}.
+After replacing \(\rho(u+x)\) by \(\rho_0\), we may extend the range to all \(u>0\).
+The remaining exponential \(e^{-u/G}\) has integral \(G\).
+For an exponential variable \(Y\) with mean \(G\), the memoryless property and concavity give
+\[
+ \mathbb E(1-2M/Y)_+
+  =e^{-2M/G}\mathbb E\frac{Y}{Y+2M}
+ \le\frac{e^{-2(M-1)}}{2M-1}<\varepsilon.
+\]
+This proves \(\mathcal U(x)\le U(x)\).
+
+\paragraph{The reciprocal weight.}
+Write \(s=|u|\) and \(d=\max\{2s,s+t\}\).
+For \(u>0\) the sum \(B\) equals \(d/M\).
+For \(u<0\) we have \(B\ge e^{-2u/M}(1-e^{-d/M})\).
+In fact, for \(t>s\) only one row remains, and for \(t\le s\) this follows from
+\[
+ (1-e^{-(s+t)/M})+(1-e^{-(s-t)/M})\ge1-e^{-2s/M}.
+\]
+After removing \(x^2 e^{-x}\) and \(\rho(u+x)\), the two radial integrands in \(\mathcal I(x)\) are bounded by
+\[
+ e^{-\sigma s}\frac M d\quad (u>0),
+ \qquad
+ \frac{e^{-\tau s}}{1-e^{-d/M}}\quad (u<0),
+\]
+where \(\sigma=1-2/M\) and \(\tau=4/M-1\).
+
+Fix \(x>0\) and \(u\) with \(v=n/2-u-x>0\).
+Then \(t=2\sqrt{xv}\,|\omega_1|\).
+The density of \(t\) multiplied by \(\rho(u+x)\) is at most
+\[
+ \frac{\Gamma(n/2)}{\sqrt{\pi xv}\,\Gamma((n-1)/2)}\rho(u+x)
+ \le\frac{\rho_1}{\sqrt{\pi x}}.
+\]
+Indeed, log-convexity gives \(\Gamma(n/2)/\Gamma((n-1)/2)\le\sqrt{(n-1)/2}\),
+leaving the exponent \((n-3)/2\) on \(2v/n\).
+Set \(h=7/4\) and \(d_h=\max\{2s,s+h\}\).
+For any nonnegative decreasing function \(F\), the density bound gives
+\[
+ \rho(u+x)\langle F(d)\rangle
+ \le \rho_0 F(d_h)+
+ \frac{\rho_1}{\sqrt{\pi x}}\int_0^h
+ \big[F(\max\{2s,s+t\})-F(d_h)\big]\,dt .
+\]
+For \(F(d)=1/d\), the integral is
+\[
+ \mathcal J(s)=
+ \begin{cases}
+ \tfrac12+\log((s+h)/(2s))-h/(s+h),&0<s<h,\\
+ 0,&s\ge h.
+ \end{cases}
+\]
+For \(F(d)=(1-e^{-d/M})^{-1}\), the integral is at most \(M\mathcal J(s)\), since
+\[
+ |F'(d)|=\frac{1}{4M\sinh^2(d/(2M))}\le\frac M{d^2},
+ \qquad F(d_h)\le\frac M{d_h}+\frac12+\frac{d_h}{12M}.
+\]
+The latter bound follows from \(\coth z\le1/z+z/3\) for \(z>0\),
+by expansion of \((1+z^2/3)\sinh z-z\cosh z\) as a power series with nonnegative coefficients.
+For \(\ell>0\) define
+\[
+ P_\ell=\int_0^\infty\frac{e^{-\ell s}}{d_h}\,ds,\qquad
+ Q_\ell=\frac1{\sqrt\pi}\int_0^h e^{-\ell s}\mathcal J(s)\,ds .
+\]
+Since \(d_h=s+h+(s-h)_+\), the coefficients of \(\rho_0 x^2 e^{-x}\) and \(\rho_1 x^{3/2}e^{-x}\) in the bound on \(\mathcal I(x)\) are at most
+\begin{align*}
+ M(P_\sigma+P_\tau)+\frac1{2\tau}
+  +\frac{h/\tau+(1+e^{-\tau h})/\tau^2}{12M}&<5,\\
+ M(Q_\sigma+Q_\tau)&<2 .
+\end{align*}
+These inequalities give \(\mathcal I(x)\le J_*(x)\).
+
+The integrand of \(P_\ell\) is convex separately on \([0,h]\) and \([h,160]\).
+Use the trapezoidal sum with step \(1/64\) and add \(e^{-160\ell}/(320\ell)\) for the tail.
+For \(Q_\ell\), bound \(e^{-\ell s}\) from above by its Taylor polynomial of degree \(14\) at zero.
+With \(I_j=\int_0^1 t^j/(1+t)\,dt\), integration by parts yields
+\[
+ \int_0^1 t^j\mathcal J(ht)\,dt=\frac{1/2-jI_j}{j+1},
+ \qquad I_0=\log2,\quad I_j=1/j-I_{j-1}\quad(j\ge1).
+\]
+The program uses \(3.14159<\pi<3.14160\) and
+\(0.69314718055994530<\log 2<0.69314718055994531\).
+It verifies the latter bounds by exponentiation and rounds each exponential in the trapezoidal sums upwards in units of \(2^{-144}\).
+\end{proof}
+
+\paragraph{Comparison with the heat integral.}
+By Lemmas~\ref{proj:gaussian},~\ref{proj:error} and~\ref{proj:paired},
+the next inequality implies~\eqref{proj:joint}.
+Take \(b_n=1-1.3w\), \(T=0.4\) and \(Q=0.50342\).
+Then \(E=21-3 b_n\rho_0 C_0>11\) since \(b_n\le1\) and \(\rho_0\le1.02\).
+\begin{lemma}\label{proj:scalar}
+For \(0\le w\le1/8\) and \(x\ge0\), we have
+\begin{align*}
+ &21e^{-rx}(1+Lx+L_2x^2)
+  +b_n\left(U(x)+3 C(x)+\tfrac83 J_*(x)\right)\\
+ &\hspace{35mm}\le 21-E+E(1+Tx/Q)e^{-Tx}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+At \(x=0\) equality holds. For \(x>0\), subtract the left-hand side from the right-hand side and multiply by \(e^{rx}/x\).
+Set \(d=r-T\) and \(\delta=1-r\). With \(b=r-(1-1/M^2)\), we must prove
+\begin{align*}
+ E\frac{(1+Tx/Q)e^{dx}-1}{x}
+ &\ge 21(L+L_2x)+
+ 3 b_n\rho_0w^2\left(\frac{8 C_1}{M^2}+\frac{16 C_0}{M^4}x\right)\\
+ &\quad+4G b_n\rho_0\big[(1-\varepsilon)e^{-\delta x}+\varepsilon e^{bx}\big]\\
+ &\quad+\tfrac83 b_ne^{-\delta x}
+       \big(5\rho_0x+2\rho_1\sqrt x\big).
+\end{align*}
+Use \(e^{-\delta x}\le1-\delta x+(\delta x)^2/2\) on the right.
+The coefficient of \(x^j\) from the two growing exponentials in the difference is
+\[
+ \frac{E(d/(j+1)+T/Q)d^j-4G b_n\rho_0\varepsilon b^j}{j!}.
+\]
+Since \(E>11\) and \(d>b>0\), positivity follows from \(11T/Q>4G\cdot1.02\varepsilon\).
+We retain the terms with \(0\le j\le3\), obtaining a polynomial lower bound
+\(\sum_{i=0}^6p_i(w)(\sqrt x)^i\).
+
+We verify the sign of this polynomial in the Bernstein basis.
+Set \(\sqrt x=t/(1-t)\) and multiply by \((1-t)^6\).
+Writing \(p_i(w)=\sum_{j=0}^5 a_{ij}w^j\), the Bernstein coefficients on the unit square in \(t\) and \(8w\) are
+\[
+ b_{il}=\frac{1}{\binom{6}{i}}\sum_{j=0}^l
+        \frac{\binom{l}{j}}{\binom{5}{j}}\,\frac{a_{ij}}{8^j}
+ \qquad(0\le i\le6,\ 0\le l\le5).
+\]
+The Bernstein basis is nonnegative. Bisect any rectangle with a negative coefficient,
+alternating \(t\) and \(8w\), starting with \(t\).
+In each row along the chosen variable, repeated adjacent averaging gives the two sets
+of coefficients on the boundaries of the resulting triangle, the right boundary
+read in reverse order. Rational subdivision gives seven rectangles with all coefficients nonnegative.
+\end{proof}
+
+\section{Estimates for the spectral average}\label{supp:window}
+
+We retain the notation of Section~\ref{sec:tail}, with
+$n\ge7.5\times10^{10}$, $0\le\kappa\le0.4$ and $E=e^{\Delta/4}$.
+At $n=7.5\times10^{10}$ we have $21.35<S_*<22$ and $23<L<24$.
+Since $dL/d\log n=S_*/5+1/7$, the functions $L/\sqrt{n/2}$,
+$a_0/h$ and $(n/2)^{1/12}h^{1/3}$ decrease with $n$.
+In particular, $h<2\cdot10^{-10}$ and $\sqrt{n/2}>193000$.
+
+\subsection{The count at a variable threshold}
+
+\begin{lemma}\label{tail:identity}
+For $b$ satisfying~\eqref{tail:b} and $1/2\le\lambda\le3/2$, the discrepancy
+$D_\lambda$ satisfies
+\begin{equation}\label{tail:formula}
+ D_\lambda=-\frac1{nW}\sum_{X\ge\lambda>Y}R_\lambda(x,y)q_{il}
+       +\mathcal E_\lambda,\qquad
+ |\mathcal E_\lambda|\le \frac{29H}{\sqrt{n/2}}+\frac{80h^2}{n},
+\end{equation}
+where $R_\lambda=R_\lambda^{(1)}+R_\lambda^{(2)}
+=2Y-(\lambda-Y)(x+y)/(x-y)$. Moreover,
+\begin{equation}\label{tail:gap}
+ \sum_{X\ge\lambda>Y}\frac{x+y}{x-y}q_{il}=nW K_\kappa(\lambda),
+ \qquad
+ \sum_{x>y}(x-y)^2 q_{il}\le 1.52^3\sqrt{n/2}\,WH .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $r=s-u$, $g=e^{r/2}$, $\mu_i=x_i/\sqrt\lambda$ and
+$T(g)=\sqrt m\,\mathcal F^{-1}g\mathcal F\sqrt m$.
+Let $(e_i)$ be an orthonormal eigenbasis of $T(g)$ and put
+$w_i=\mathcal F(\sqrt m\,e_i)$. We match the bases on the positive spectrum by
+$v_i=\sqrt{g/\mu_i}\,w_i$. These vectors belong to the domain of every $\xi_j$.
+If $e_i$ belongs to the kernel of $T(g)$, then $w_i=0$ since $g>0$. The two kernels can be indexed independently. Parseval's identity gives
+$\sum_i|w_i(\xi)|^2=\int m$.
+
+Summing the row identity in Lemma~\ref{lem:coord} ($M=2$, weight $m$)
+over $\mu_i\ge1$ cancels internal pairs and gives the equality
+in~\eqref{tail:gap}, since scaling by $1/\sqrt\lambda$ preserves the ratios.
+
+Next multiply the coordinate identity by $\phi(\mu_i)=(\mu_i^2-1)_+$ and combine the two orders of each pair. With the right derivative $\phi'(t)=2t\ind_{\{t\ge1\}}$, the residual kernel for $\mu>\nu$ is
+\[
+ (\mu+\nu)\frac{\phi(\mu)-\phi(\nu)}{\mu-\nu}
+ -\mu\phi'(\mu)-\nu\phi'(\nu)
+ =-(\mu-\nu)^2\ind_{\{\mu\ge1\}}
+   +R_\lambda(x,y)\lambda^{-1}\ind_{\{\mu\ge1>\nu\}},
+\]
+where $\mu=x/\sqrt\lambda$ and $\nu=y/\sqrt\lambda$.
+The terms $\mu_i\phi'(\mu_i)$ sum against the row sums of $q_{il}$. Entries within the same positive eigenspace vanish by Lemma~\ref{lem:coord}. Substituting $|\xi|^2=n/2-u-r$, we obtain
+\begin{equation}\label{tail:trace}
 \begin{aligned}
- R(x,y)&=(x+y)\frac{\vp(x)-\vp(y)}{x-y}-x\vp'(x)-y\vp'(y)\\
-       &=\int_y^x\left(\frac{2y(x-t)}{x-y}-t\right)\vp''(t)\dd t .
+ (n/2-u)W K_\kappa(\lambda)
+ &=\sum_{\mu_i\ge1}\mu_i^2\langle v_i,r v_i\rangle
+     +u\Tr\phi(T(g))\\
+ &\quad+\frac12\sum_{\mu_i\ge1,\,x>y}(\mu_i-\mu_l)^2 q_{il}
+     -\frac1{2\lambda}\sum_{X\ge\lambda>Y}R_\lambda(x,y)q_{il}.
 \end{aligned}
-\end{align}
-The second equality follows by integration by parts. For $y=0$ only the Parseval
-term $\vp(x)-x\vp'(x)=R(x,0)$ remains.
-In particular, \eqref{display:position:coefficient} vanishes unless $x>8-h/2$ and $y<8$.
-With $d=\max(|x-8|,|y-8|)$ we have
-\begin{align}\label{display:position:kernel}
- |R(x,y)|\lesssim\min\left(1,\frac{(x-y)^2}{\max(d,h)^2}\right).
-\end{align}
-Indeed, the factor multiplying $\vp''(t)$ in \eqref{display:position:coefficient} lies in $[-t,t]$. If $R\ne0$ and $d\ge h$, then $x-y\ge d/2$.
-If $d<h$, the coefficient is $y(1-2u/(x-y))-u$ with $u=t-y$.
-The first factor in parentheses has zero integral, so we can subtract
-$\vp''((x+y)/2)$ from its density. The bounds $\|\vp'''\|_\infty\lesssim h^{-2}$
-and $\|\vp''\|_\infty\lesssim h^{-1}$ give \eqref{display:position:kernel}.
+\end{equation}
+Only finitely many upper indices occur, and each row is absolutely summable.
 
-Summing over the windows gives
-\begin{align}\label{display:position:pairs}
- \E\sum_{\mu_i>\mu_l,\,j}|R(\mu_i,\mu_l)||x_{il}^j|^2
- \lesssim n^{3/4}H\log^5 n.
-\end{align}
-For $d>1$ this follows from \eqref{display:window:coordinate} since $x-y\ge d/2$
-on the support. For $d\le1$, each band $a/2<d\le a$ contributes at most
-$O(n^{3/4}H\log^3 n)$ by \eqref{display:position:kernel} and the bound
-\eqref{display:window:pair} in Lemma~\ref{lem:pair}. There are $O(\log^2 n)$ dyadic
-scales down to $h$, and the innermost window $d\le h$ satisfies the same bound.
+\paragraph{Gaussian integrals.}
+Recall $\mathcal A_n$ from Section~\ref{sec:middle} and set
+\[
+ G_m=\frac1{|\Omega|}\int(1-e^{-|z|^2/4})|\widehat m(z)|^2\,d\bar z .
+\]
+Stirling's bound gives $\mathcal A_n \le\sqrt{\pi n}\,e^{1/(6n)}\le2.51\sqrt{n/2}$.
+The triangle inequality and~\eqref{tail:b} give $G_m\le(1+\kappa/2)^2H\le1.44H$. Also,
+\begin{equation}\label{tail:gauss}
+ \int g(\xi)g(\xi+z)\,d\bar\xi=e^{-u}\mathcal A_n \frac{W}{|\Omega|}e^{-|z|^2/4}.
+\end{equation}
+Using the kernels of $[\xi_j,A_\kappa]$ and putting $t=|z|^2/4$, we obtain
+\[
+ \sum_{x>y}(x-y)^2q_{il}
+ =\frac12\sum_j\|[\xi_j,A_\kappa]\|_{\mathrm{HS}}^2
+ =\frac{2\mathcal A_n W}{|\Omega|}\int t e^{-t}|\widehat m(z)|^2\,d\bar z .
+\]
+By Lemma~\ref{lem:heat} at heat time $1/4$, the last integral for
+$\chi$ is at most $0.50342|\Omega|H$. For $b$ we use $te^{-t}\le1/e$
+and $\int b^2\le|\Omega|H/4$. Hence the right side is at most
+\[
+ 2\mathcal A_n W\big(\sqrt{0.50342}+\kappa/(2\sqrt e)\big)^2H
+ \le 1.52^3\sqrt{n/2}\,WH .
+\]
+The inequality $te^{-t}\le1-e^{-t}$ also bounds the positive pair term in~\eqref{tail:trace} by $e^{-u}\mathcal A_n WG_m$.
 
-To estimate $d_{il}$ we compare $G'/f$ with $\sigma/\mu_i$ for $\mu_i\ge8-h$.
-On $f>0$ we have
-$$
- \frac f{\mu_i}\left|\frac{G'}f-\frac{\sigma}{\mu_i}\right|^2
- \lesssim (f-\mu_i)^2+\kappa_0^2\ind_{\{s\le0\}} .
-$$
-For $f\le4$ this follows from $(G')^2\lesssim G$ and $\mu_i\ge7$.
-For $f>4$ we use $|G'-\sigma|\le\kappa_0\ind_{\{s\le0\}}$.
-As $|\xi|^2\le n/2+9$ on the support, \eqref{display:window:comm} and
-\eqref{display:window:mass} give
-$$
- \sum_{\mu_i\ge8-h,\,j}
- \|X_j(G'/f-\sigma/\mu_i)v_i\|^2
- \lesssim n\big[H+\kappa_0^2(hw|\Omega|+H\log^4 n)\big]\lesssim n(H+hw|\Omega|).
-$$
-These estimates allow us to recover the contribution of the upper eigenspaces from the trace. We obtain
-\begin{align}\label{display:position:recovery}
- \E\tr\vp(S)=\E\sum_{\mu_i>0}\vp'(\mu_i)\langle(1-2s/n)G'\rangle_i
- +o\big(H+hw|\Omega|\big).
-\end{align}
-We divide \eqref{display:position:crossing} by $n/2$ and average in $\kappa$.
-Replacing $G'/f$ by $\sigma/\mu_i$ in $d_{il}$ gives
-$(\sigma/\mu_i)\sum_j|x_{il}^j|^2$. By \eqref{display:position:pairs} this part
-contributes $O(n^{-1/4}H\log^5 n)$.
-For the difference we apply Cauchy--Schwarz with weight $|R|$ and use $|R|\le8$
-in the second factor. Parseval's identity and the last two estimates bound the error by
-$$
- \frac{2}{n}
- \left(\E\sum_{\mu_i>\mu_l,\,j}|R(\mu_i,\mu_l)||x_{il}^j|^2\right)^{1/2}
- \left(8\E\sum_{\mu_i\ge8-h,\,j}\|X_j(G'/f-\sigma/\mu_i)v_i\|^2\right)^{1/2}.
-$$
-This is $O(n^{-1/8}(\log n)^{5/2}\sqrt{H(H+hw|\Omega|)})$.
-Both errors are $o(H+hw|\Omega|)$ uniformly in $\Omega$ and $k$.
+\paragraph{Replacing the spectral cut by a frequency cut.}
+Splitting the integrals over $\Omega$ and its complement yields
+\[
+ \|m\|_\infty\le1.1,\quad \int m\le1.4|\Omega|,\quad
+ \int m(m-1)^2\le0.4|\Omega|H,\quad
+ \int m|m-1|\le0.44|\Omega|H .
+\]
+Define $B(\xi)=\sum_i|(\mu_i-g(\xi))w_i(\xi)|^2$. With $M=\mathcal Fm\mathcal F^{-1}$ the eigenvalue equation gives
+\[
+ (\mu_i-g)w_i=\big([M,g]\mathcal F\sqrt m+
+           g\mathcal F(m-1)\sqrt m\big)e_i .
+\]
+By~\eqref{tail:gauss}, $\|[M,g]\|_{\mathrm{HS}}^2=2e^{-u}\mathcal A_n WG_m$. Hence
+\[
+ \int B\,d\bar\xi\le
+  (\sqrt{2\cdot1.1\cdot1.44}+\sqrt{0.4})^2 e^{-u}\mathcal A_n WH
+ \le6e^{-u}\mathcal A_n WH .
+\]
+We also need a local estimate without $\mathcal A_n$. For $|r|\le8$ we have $|s|\le9$. At fixed $s$, the angular average satisfies
+\[
+ \left\langle e^{-2\xi\cdot z}\right\rangle
+ =\sum_{j\ge0}\frac{|z|^{2j}}{j!}
+ \prod_{i=0}^{j-1}\frac{n/2-s}{n/2+i}
+ \le 1+1.2(e^{|z|^2}-1).
+\]
+Indeed, the squared spherical coordinate has beta parameters
+$1/2,(n-1)/2$. At most nine factors exceed one, with product
+at most $(1+18/n)^9<1.2$. Using also $\langle e^{-\xi\cdot z}\rangle\ge1$, we obtain
+\[
+ \left\langle |g(\xi+z)-g(\xi)|^2\right\rangle
+ \le e^r[0.2(1-e^{-|z|^2})+2(1-e^{-|z|^2/2})]
+ \le 4.8e^r(1-e^{-|z|^2/4}).
+\]
+The radial density of $d\bar\xi$ in $s$ is
+$(W/|\Omega|)(1-2s/n)^{n/2-1}$ for $s<n/2$. Its last factor is at most $1.14e^{-s}$ here. Applying the same row estimate to the formula for $(\mu_i-g)w_i$, we conclude for each interval $I'\subset[-8,8]$ that
+\[
+ \int_{\{r\in I'\}} B\,d\bar\xi
+ \le1.14(\sqrt{4.8\cdot1.1\cdot1.44}+\sqrt{0.4})^2e^{-u}WH|I'|
+ \le16e^{-u}WH|I'| .
+\]
 
-\begin{proof}[Proof of Theorem~\ref{thm:limit}]
-The condition $g'\ne1$ implies $f\le1$. Consequently
-$$
- G'\ge\sigma-\tfrac16(8-h/2-f)_+-\kappa\ind_{\{s\le0\}},\qquad sG'\le\sigma s_+ .
-$$
-Since $(1-2s/n)G'\ge0$ and $\vp'=1$ on $[8,\infty)$,
-the bounds \eqref{display:heat:minmax}, \eqref{display:heat:loss} and
-\eqref{display:window:mass}, together with $\sum_i\langle s_+\rangle_i=nw|\Omega|/(n+2)$, give
-$$
- \sum_{\mu_i>0}\vp'(\mu_i)\langle(1-2s/n)G'\rangle_i
- \ge\sigma k-\tfrac16\Delta_\kappa-\frac{2\sigma w|\Omega|}{n+2}
- -O\big(\kappa_0(hw|\Omega|+H\log^4 n)\big).
-$$
-We average in $\kappa$ and combine \eqref{display:position:recovery} with
-\eqref{display:heat:upper}. The terms with denominator $n+2$ cancel.
-Since $\kappa_0\log^4 n\to0$, we obtain
-$$
- (\E\sigma)(w|\Omega|-k)\ge\tfrac56\E\Delta_\kappa-\tfrac23(\E\sigma)hw|\Omega|
- -o\big(H+hw|\Omega|\big).
-$$
-The first bound in \eqref{display:heat:loss} absorbs the $o(H)$ term.
-Since $\E\sigma\ge1$, the remaining error is at most $(\E\sigma)hw|\Omega|/3$
-for all sufficiently large $n$. This proves \eqref{display:limit:count}.
+Write $I_i=|\ind_{\{\mu_i\ge1\}}-\ind_{\{r\ge0\}}|$. The total error on replacing both cuts is bounded by
+\[
+ \mathcal B=\sum_i\int I_i\big(|r|\mu_i g+|u|\,|g^2-1|\big)
+                           |w_i|^2\,d\bar\xi .
+\]
+On opposite sides of the threshold, division of the expression in parentheses by $(\mu_i-g)^2$ gives at most
+\[
+ \frac{|r|}{4\sinh^2(|r|/4)}+0.694\coth(|r|/4).
+\]
+This quantity is less than $0.88$ for $|r|\ge8$ and at most $6.78/|r|+0.694$ elsewhere. On $|r|<h$ we use $\mu_i g\le3g^2/2+(\mu_i-g)^2/2$ and $|g^2-1|\le1.11|r|$ instead. The integrand summed over $i$ is then at most $|r|(3\int m+B/2)$. Integrating on the three regions gives
+\begin{equation}\label{tail:mismatch}
+ \mathcal B\le e^{-u}W\big\{
+ [0.88\cdot6 \mathcal A_n +32(6.78(L+2.08)+5.56)]H+40h^2\big\}.
+\end{equation}
 
-It follows from \eqref{display:intro:count} and \eqref{display:limit:count} that
-$c_n\ge(1+h)^{-2/n}$. Since $1-e^{-x}\le x$ for $x\ge0$, we have
-$$
- 0\le 1-c_n\le 1-(1+h)^{-2/n}\le \frac{2}{n}\log(1+h)
- \le \frac{2h}{n}=2n^{-1-\log n}.
-$$
-This proves \eqref{display:limit:deficit}.
+\paragraph{Evaluation after the replacement.}
+Put $J(z)=\int r_+(\xi)g(\xi)g(\xi+z)\,d\bar\xi$ and
+$I_g=\int_{\{r\ge0\}}g^2\,d\bar\xi$. Integrating the derivative of
+$(n/2-s)e^{s-u}(1-2s/n)^{n/2-1}$ over $s\ge u$ gives
+$J(0)=(n/2)\alpha_u W/|\Omega|-uI_g$.
+Completing the square and translating to the midpoint gives, for $t=|z|^2/4$,
+\[
+ e^{-t}(J(0)-tI_g)\le J(z)\le e^{-t}J(0).
+\]
+For the upper bound, the integral of the product of two radially decreasing functions is maximal at zero displacement, by decomposition into balls. For the lower bound use
+$(r+\xi\cdot z-t)_+\ge r_++\ind_{\{r\ge0\}}(\xi\cdot z-t)$
+and integrate the odd term. The first term of~\eqref{tail:trace} after replacement is
+$\Tr(r_+(A_\kappa/\sqrt\lambda)^2)=\int J(z)|\widehat m(z)|^2\,d\bar z$.
+Its difference from $J(0)\langle m,Em\rangle$ is bounded by $e^{-u}\mathcal A_n WG_m$.
+
+For the second term we first claim that
+\[
+ \sum_{\mu_i\ge1}
+ \left|\mu_i^2-1-\int(g^2-1)|w_i|^2\,d\bar\xi\right|
+ \le 2.4 e^{-u}\mathcal A_n WH .
+\]
+Indeed, $\mu_i^2-\int g^2|w_i|^2\,d\bar\xi$ is the quadratic form of $m-1$ on $\mathcal F^{-1}(gw_i)$. Replacing $m-1$ by $|m-1|$ and summing over all indices gives
+$e^{-u}\mathcal A_n (W/|\Omega|)\int|m-1|\,Em$, since the normalized square of the inverse Fourier transform of $g$ is the convolution kernel of $E$.
+The remaining absolute differences between $\int|w_i|^2\,d\bar\xi$ and one sum over $\mu_i\ge1$ to at most
+$\Tr(|m-1|T(g)^2)=e^{-u}\mathcal A_n (W/|\Omega|)\int m|m-1|\,Em$.
+The inequality $|m-1|\le1-\chi+\kappa b$ bounds the first physical integral by $(1+2.1\kappa)|\Omega|H$. The second is at most $1.1\cdot0.44|\Omega|H$.
+
+After replacing the cut in the resulting integral, we obtain
+$(I_g-\alpha_u W/|\Omega|)\int m$. Combining both main terms gives
+\[
+ (n/2-u)\alpha_u W(1-H_m)+
+ u(I_g-\alpha_u W/|\Omega|)\left(\int m-\langle m,Em\rangle\right).
+\]
+The difference in the last parentheses is nonnegative and bounded by $1.4|\Omega|H$. Indeed,
+\begin{equation}\label{tail:heatloss}
+ (1-2\kappa-\kappa^2/4)H\le H_m\le H,\qquad
+ |\partial_\kappa H_m|\le(2+\kappa/2)H ,
+\end{equation}
+by~\eqref{tail:b} and $0\le Eb\le1/4$. We now substitute these comparisons and~\eqref{tail:mismatch} into~\eqref{tail:trace}. Multiplication by $\lambda/((n/2)W)$ bounds the coefficient of $H/\sqrt{n/2}$ by
+\[
+ 2.51[0.88\cdot6+2.88+0.694\cdot3.8]
+ +\frac{32[6.78(L+2.08)+5.56]}{\sqrt{n/2}}<29 .
+\]
+This proves~\eqref{tail:formula}.
 \end{proof}
 
-\medskip
-\noindent\textbf{AI assistance.} OpenAI Codex assisted with the derivation, verification and writing.
+For $X\ge\lambda>Y$, we have $-2\lambda\le R_\lambda\le2Y$ because $(x+y)/(x-y)\le(\sqrt\lambda+y)/(\sqrt\lambda-y)$.
+By H\"older's inequality,
+\[
+ \sum_{X\ge\lambda>Y} q_{il}
+ \le \big(nW K_\kappa(\lambda)\big)^{2/3}
+ \left(\sum_{X\ge\lambda>Y}
+     \frac{(x-y)^2}{(x+y)^2}q_{il}\right)^{1/3}.
+\]
+Since $x+y\ge\sqrt\lambda$, the two estimates in~\eqref{tail:gap} give
+\[
+ |D_\lambda-\mathcal E_\lambda|
+ \le 2.42(n/2)^{-1/6}(\lambda K_\kappa(\lambda))^{2/3} H^{1/3}.
+\]
+Here, we used $4\cdot1.52^3<2.42^3$.
+Since $\lambda\alpha_u\le1$ and $(n/2)^{-1/6}<0.036$, this gives
+\begin{equation}\label{tail:rank}
+ \lambda K_\kappa(\lambda)\le1.2,\qquad
+ \#\{i:0.83^2\le x_i^2\le1.17^2\}\le1.83W .
+\end{equation}
+Indeed, for $v=\lambda K_\kappa(\lambda)\ge1.2$, the bound
+$0.999(v-1)\le|\mathcal E_\lambda|+2.42\cdot0.036\,v^{2/3}$ fails already at $1.2$, and division by $v$ preserves the contradiction for larger $v$.
+If $D_\lambda<0$, then $\lambda K_\kappa(\lambda)\le1$.
+In the same H\"older estimate, $R_\lambda\le2Y$ replaces
+$1/(x+y)^2$ by $Y^3/(x+y)^2\le\lambda^2/4$, cancelling the
+factor $4^{1/3}$. Thus
+\begin{equation}\label{tail:negative}
+ -D_\lambda\le|\mathcal E_\lambda|+1.52(n/2)^{-1/6}H^{1/3}.
+\end{equation}
+This also holds when $D_\lambda\ge0$.
 
-{\small
-\bibliographystyle{amsplain}
+\subsection{A positive perturbation from heat interpolation}
+
+\begin{lemma}\label{tail:interpolation}
+The function $b$ in~\eqref{tail:choice} satisfies~\eqref{tail:b}
+and the commutator decomposition and bounds for $g_\kappa,R_j$
+in Section~\ref{sec:tail} hold for $0\le\kappa\le0.4$.
+\end{lemma}
+\begin{proof}
+Let $\theta_\nu=(2\nu-1)\pi/(4d)$, so $t_\nu=\sin^2\theta_\nu$.
+The polynomial $T_d(1-2t)$, with $T_d(\cos v)=\cos(dv)$, has these zeros. Its derivative at a zero gives $|\ell_\nu|=\cot\theta_\nu/d$. The logarithmic derivative at zero gives $\sum_\nu1/t_\nu=2d^2$. In particular,
+\[
+ \sum_\nu\frac{|\ell_\nu|}{\sqrt{t_\nu}}\le2d,\qquad
+ \frac1{2d\sqrt{t_1}}<0.638 ,
+\]
+where the last inequality follows from $\sin v\ge v-v^3/6$ and $d\ge30$.
+Let $V_0=\sum_\nu\ell_\nu U_\nu$ be the interpolant at zero.
+The pointwise bound in~\eqref{tail:b} follows from $0\le U_\nu\le1$.
+By Fourier transformation, the heat loss is increasing and concave
+and vanishes at zero. Hence
+$\int U_\nu(1-U_\nu)\le\max(1,8t_\nu)|\Omega|H$.
+The additional weight costs at most
+\[
+ 8\sum_\nu|\ell_\nu|\sqrt{t_\nu}
+ =\frac8d\sum_\nu\cos\theta_\nu
+ =\frac8{2d\sin(\pi/(4d))}<5.11 .
+\]
+This proves the integral bound in~\eqref{tail:b}.
+
+We first estimate the commutator of $\mathcal T(\chi-V_0)$. For $r\ge0$ the error $1-\sum_\nu\ell_\nu e^{-t_\nu r}$ is the distribution function at $r$ of a sum of independent exponential random variables of rates $t_\nu$. Indeed, the Laplace transform of the density is $\prod_\nu t_\nu/(t_\nu+s)$, whose partial fractions have numerators $t_\nu\ell_\nu$. By the exponential moment bound at $s=0.124$, the error lies between zero and
+\[
+ e^{0.124r}\prod_\nu\frac{t_\nu}{t_\nu+0.124}
+ =\frac{e^{0.124r}}{T_d(1.248)}
+ \le2e^{0.124r-0.69d},
+\]
+since $\cosh(0.69)<1.248$.
+With $r=|z|^2$, formula~\eqref{tail:gauss} at $u=0$ bounds the sum of the squared Hilbert--Schmidt norms by $800\mathcal A_n  e^{-1.38d}WH$. Here, we used
+$r e^{-0.002r}/(1-e^{-r/4})\le(r+4)e^{-0.002r}\le200$.
+
+For the smooth part, let $m_\nu=\min(U_\nu,1-U_\nu)$. Gaussian differentiation gives
+\[
+ |\nabla(U_\nu(1-U_\nu))|\le|\nabla U_\nu|
+ \le m_\nu\sqrt{\log(1/m_\nu)/t_\nu}.
+\]
+To see the second inequality, take the Gaussian event of probability $m_\nu$ corresponding to the set or its complement. For a standard normal coordinate $Y$ in any direction, Jensen's inequality on this event gives
+$\exp(s|\mathbb E[Y\mid\text{event}]|)\le e^{s^2/2}/m_\nu$ for $s>0$. Minimizing the resulting bound and using the Gaussian scale $\sqrt{2t_\nu}$ proves the claim.
+
+In $\nabla(V_0+\kappa b)$ keep each node contribution only where $m_\nu\ge e^{-A}$. Denote the resulting sum by $g_\kappa$.
+Where $m_\nu\le0.001$, use $m_\nu\le U_\nu(1-U_\nu)/0.999$.
+On the rest use $2\sqrt{\log 1000}\le\sqrt A$.
+The claimed bound for $|g_\kappa|$ follows since
+$2d+5.11+\kappa/\sqrt{t_1}\le(2d+5.11)(1+0.64\kappa)$.
+
+On a discarded part, $m_\nu\log(1/m_\nu)\le Ae^{-A}$. Here $\int m_\nu\le2\int U_\nu(1-U_\nu)\le2\max(1,8t_\nu)|\Omega|H$.
+Since $\sqrt{\max(1,8t_\nu)}\le\max(1,8t_\nu)$, the preceding weight estimate bounds the $L^2$ norm of the discarded vector field by
+\[
+ (2d+5.11)(1+0.64\kappa)\sqrt{2Ae^{-A}|\Omega|H}.
+\]
+Indeed, for the derivative of $b$ one first bounds the extra factor $1/\sqrt{t_\nu}$ by $1/\sqrt{t_1}$. Applying~\eqref{tail:gauss} again and adding the two errors, we obtain
+\[
+ \sum_j\|R_j\|_{\mathrm{HS}}^2
+ \le 2\mathcal A_n WH\left[800e^{-1.38d}
+     +((2d+5.11)1.26)^2\,2A e^{-A}\right].
+\]
+Since $S_*>20$, we have $2d+5.11\le8.44S_*$ and $A\le6.27S_*$,
+using $\log(S_*/20)\le S_*/20-1$. Also $e^{2Z-A}=e^{-45/2}(20/S_*)^3$.
+The coefficient after division by $e^{-2Z}\sqrt{n/2}\,WH$ is at most
+$5.02[800e^{-8.5}+(8.44\cdot1.26)^2\,12.54\cdot20^3 e^{-45/2}]<0.85$.
+\end{proof}
+
+\subsection{The exterior pairs and the terminal width}\label{supp:windowavg}
+
+Substitute $t=x^{-2}$ on the positive tail and keep the first eighteen
+terms in the expansion of $(1+x^j)^{-3/4}$ in powers of $1-x^j$.
+All coefficients are nonnegative, so
+\[
+ c_0^{-1}=2\int_0^1\big[(1+x^2)^{-3/4}+2(1+x^4)^{-3/4}\big]\,dx
+ \ge 2^{1/4}\sum_{k=0}^{17}b_k(M_{2,k}+2M_{4,k})>1/c .
+\]
+Here, $M_{j,k}=\int_0^1(1-x^j)^k\,dx$. The rational calculation starts from $b_0=M_{j,0}=1$ and uses
+$b_{k+1}/b_k=(k+3/4)/(2k+2)$ and $M_{j,k+1}/M_{j,k}=j(k+1)/(j(k+1)+1)$.
+
+Only finitely many rows contribute when integrating~\eqref{tail:formula}
+against $\psi_a$. Since $|R_\lambda|\le3$ on crossing pairs and
+each row is summable, we may integrate termwise.
+
+\begin{lemma}\label{tail:outside}
+For $a_0\le a\le a_1$ and $0\le\kappa\le0.4$,
+$\max\{|G_{\rm out}(a,\kappa)|,|G(a_1,\kappa)|\}\le E_*$.
+\end{lemma}
+\begin{proof}
+Write $\delta=x-y>0$. Suppose first that at least one of $X$ and $Y$ lies outside $I$. We bound the full integral by $108\delta^2$. If $[Y,X]$ crosses one, then $\delta\ge0.17$ and $3\le108\delta^2$. If the interval lies on one side of one and $\delta\ge0.12$, its mass is at most $1/2$, and $1.5\le108\delta^2$.
+
+For $\delta<0.12$, any contributing interval has $x+y\le2\sqrt{1.5}+0.12<2.57$. Either $x<0.95$ or $y>1.05$, which implies $|\lambda-1|\ge0.097$ throughout the interval. On this interval we have
+\[
+ \|\psi_a\|_\infty\le c/0.097,\qquad
+ \operatorname{Lip}(\psi_a)\le0.75c/0.097^2+8c/0.31 .
+\]
+Indeed, $\sqrt v/(1+v^2)^{7/4}<1/2$ for $v>0$, and $\beta$ has slope of modulus at most $8$ supported where $|\lambda-1|\ge0.31$. Subtracting the midpoint value of $\psi_a$ in the integral of $R^{(1)}_\lambda$ gives
+\[
+ \frac{1}{\delta^2}\left|\int_Y^X R_\lambda\psi_a(\lambda)\,d\lambda\right|
+ \le \frac{(x+y)^4}{12}\operatorname{Lip}(\psi_a)
+           +(x+y)^2\|\psi_a\|_\infty<108 .
+\]
+
+Suppose next that both endpoints lie in $I$ and at least one lies outside $J_0$. Only the integral of $R_\lambda^{(2)}\psi_a(\lambda)$ is omitted from $F_a$. Its integrand is bounded in modulus by $2.34\delta\psi_a$. If the interval crosses one then $\delta\ge0.05/2.17$ since $x+y\le2.17$. Otherwise the mass is at most $1/2$. Either estimate gives the bound $108\delta^2$ for $\delta\ge0.011$. For smaller $\delta$ we have $|\lambda-1|\ge0.05-2.34\cdot0.011$, so the bound after division by $\delta^2$ is at most $2.34^2c/(0.05-2.34\cdot0.011)<108$.
+
+At $a=a_1$ we bound both integrals for any $X,Y\in I$ by the midpoint estimate. Since $v/(1+v^2)^{7/4}<0.36$ for $v>0$, the bound after division by $\delta^2$ is at most
+\[
+ \frac{2.34^4}{12}\frac{1.5c\cdot0.36}{a_1^2}
+        +\frac{2.34^2c}{a_1}<108.
+\]
+Now apply~\eqref{tail:formula} and~\eqref{tail:gap}. The common coefficient is bounded by $29+108\cdot1.52^3/2<220$.
+\end{proof}
+
+\subsection{A Schur multiplier for changes of width}
+
+Write $\|K\|_{\rm Sch}$ for the supremum over finite point sets of the
+norm of entrywise multiplication by $(K(t_i,s_j))_{ij}$ on matrices
+with the Euclidean operator norm. This norm is submultiplicative under
+pointwise products. If $K(t,s)=\langle b(t),d(s)\rangle$, then
+$\|K\|_{\rm Sch}\le\sup_t\|b(t)\|\sup_s\|d(s)\|$.
+Indeed, compress the tensor product of the matrix and the identity
+using the maps that tensor each coordinate vector with $b(t_i)$ or $d(s_j)$.
+
+\begin{lemma}\label{tail:schur}
+The kernel $M_a$ in the proof of Lemma~\ref{tail:speed} satisfies
+$\|M_a\|_{\rm Sch}<5.34$ on $[0.83,1.17]$ for every $a>0$.
+\end{lemma}
+\begin{proof}
+Write $w=w_a$, $D(t)=tw(t)$ and $J(t)=\int_0^t D(v)\,dv$.
+We first consider a kernel on the whole line,
+\[
+ K(t,s)=\frac1{\sqrt{w(t)w(s)}}
+ \left(\frac{D(t)+D(s)}{t-s}-\frac{2(J(t)-J(s))}{(t-s)^2}\right)
+ \quad(t\ne s),\qquad K(t,t)=0 .
+\]
+To factor this kernel, put $r=(a^2+t^2)^{1/4}$ and $v=(a^2+s^2)^{1/4}$. With
+$u=\log(r/v)$, $z=(2\cosh u)^{-1}$ and
+$F(u)=\tanh(u/2)/(2\cosh(u/2))$, set
+$g_0(u)=F(u)(3z+4z^2)$ and $g_1=F+g_0$. Then
+\begin{equation}\label{tail:factor}
+ K(t,s)=-g_0(u)+\frac{ts-a^2}{r^2v^2}g_1(u).
+\end{equation}
+To verify this identity, cancel $c_0\sqrt a$ throughout, which leaves $D(t)=t/r^3$ and $J(t)=2(r-\sqrt a)$. Put $B=r^2+v^2$ and $q=rv$. The numerator simplifies by
+\[
+ (tv^3+sr^3)(t-s)-4q^3(r-v)
+ =(r-v)\big[(ts+a^2)(B+q)-3q^3\big].
+\]
+Using $F(u)=\sqrt q(r-v)/(r+v)^2$, we obtain
+\[
+ K=F(u)\frac{(B+2q)((B+q)(ts+a^2)/q^2-3q)}{(t-s)^2}.
+\]
+Substitute $B^2=(t-s)^2+2(q^2+ts+a^2)$ and $q^4-(ts+a^2)^2=a^2(t-s)^2$ to obtain~\eqref{tail:factor} with $z=q/B$. Both sides vanish for $t=s$.
+The coefficient of $g_1$ is the inner product of the unit vectors $(t,a)/r^2$ and $(s,-a)/v^2$.
+
+We next bound the two multipliers in~\eqref{tail:factor}. Fourier inversion separates each phase $e^{\mathrm i\eta u}$ into factors of modulus one in $r$ and $v$. Hence the Schur norm of $g(u)$ is at most $(2\pi)^{-1}\int|\widehat g|$. For $g=g_0,g_1$, we claim that $\mathrm i\widehat g$ is nonnegative on the positive half-line. Shifting the contour for the Fourier transform of
+$\operatorname{sech} u=1/\cosh u$ upward by $\mathrm i\pi$ gives
+$(1+e^{\pi\eta})\widehat{\operatorname{sech}}(\eta)=2\pi e^{\pi\eta/2}$
+by the residue at $\mathrm i\pi/2$, since the vertical integrals vanish at infinity.
+Thus $\widehat{\operatorname{sech}}(\eta)=\pi\operatorname{sech}(\pi\eta/2)$.
+As $F=-(\operatorname{sech}(u/2))'$, the function $\mathrm i\widehat F$ is odd and nonnegative on the positive half-line.
+The transform of $3z+4z^2$ is nonnegative, even and decreasing on the positive half-line. These properties are preserved by convolution, as follows by decomposing even decreasing functions into indicators of centered intervals. Pairing $\eta$ and $-\eta$ in the convolution with $\mathrm i\widehat F$ proves the claim, since $|\xi-\eta|\le\xi+\eta$ for $\xi,\eta>0$.
+
+Sine inversion now gives
+\[
+ \frac1{2\pi}\int_{\mathbb R}|\widehat g(\eta)|\,d\eta
+   =\frac2\pi\int_0^\infty\frac{g(u)}u\,du .
+\]
+Indeed, insert $e^{-\varepsilon u}$ on the right, integrate the sine term to obtain $\arctan(\eta/\varepsilon)$, and let $\varepsilon\downarrow0$. The functions and their derivatives decay exponentially, which justifies inversion and the limit. Consequently,
+\[
+ \|K\|_{\rm Sch}\le\frac2\pi\int_0^\infty
+      \frac{F(u)(1+6z+8z^2)}u\,du <1.223 .
+\]
+The integrand decreases from $3/2$. Indeed, $\tanh(u/2)/u$ decreases, as do $\operatorname{sech}(u/2)$ and $z$. The tail after $20$ is at most $0.6e^{-10}$. For the integral up to $20$, use the left sum of mesh $1/500$. At $u=j/500$ put $b=e^{-j/1000}$, so
+$F(u)=b(1-b^2)/(1+b^2)^2$ and $z=b^2/(1+b^4)$.
+Enclose $e^{-1/1000}$ by its alternating Taylor sums through degrees $7$ and $8$. Multiply successively with outward rounding to multiples of $10^{-18}$, and round each upper summand upward to a multiple of $10^{-12}$. The resulting upper sum plus the tail, multiplied by $2/3.14159$, is less than $1.223$.
+
+Finally put $t=X-1$ and $s=Y-1$. On $[Y,X]\subset I$ we have $a\partial_a\psi_a(\lambda)=-D'(\lambda-1)$. Integration by parts yields
+\[
+ \int_s^t -D'(b)((t+s)/2-b)\,db
+ =\tfrac12(t-s)(D(t)+D(s))-J(t)+J(s).
+\]
+It follows that
+\[
+ \begin{aligned}
+ M_a(x,y)
+ &=4\cosh^3((\log x-\log y)/2)K(t,s)\\
+ &\quad+\ind_{J_0^2}(X,Y)
+ \frac{x+y+2\min(x,y)}{2(xy)^{3/2}}\,
+ \frac{D(t)-D(s)}{\sqrt{w(t)w(s)}} .
+ \end{aligned}
+\]
+Put $q_x=\tfrac12\log(x/\sqrt{0.83\cdot1.17})$. Then $|2q_x|\le\tfrac12\log(1.17/0.83)<0.172$. The factor $\cosh(q_x-q_y)$ is the inner product of $(\cosh q_x,\sinh q_x)$ and $(\cosh q_y,-\sinh q_y)$, whose norms are at most $\sqrt{\cosh(0.172)}$.
+For the second term, the indicator gives a compression. The kernel $\min(x,y)$ is the Gram kernel of $\ind_{[0,x]}$, with Schur norm at most $\sqrt{1.05}$ on this compression. Moreover,
+\[
+ \sup_{|t|\le0.05}\frac{|t|}{(a^2+t^2)^{3/8}}
+ \sup_{|s|\le0.05}(a^2+s^2)^{3/8}=0.05 .
+\]
+This bounds each separated term from $D(t)-D(s)$. Combining the estimates gives
+\[
+ \|M_a\|_{\rm Sch}
+ \le4\cosh^3(0.172)\cdot1.223+
+ \frac{4\cdot0.05\sqrt{1.05}}{0.95^{3/2}}<5.34 .
+\]
+\end{proof}
+
+\subsection{Integration along the curves and endpoint estimates}\label{supp:windowend}
+
+\paragraph{The speed.}
+Put $p=34/(3\cdot1.38)$. The ceiling in $d$ gives
+\[
+ \frac{2d+5.11}{p}\le S_*+0.52-\frac3{17}\log(S_*/20).
+\]
+Since $3T/7=S_*-7/4$ and $3A/17=S_*+36/17+(6/17)\log(S_*/20)$,
+the weighted arithmetic mean of $(2d+5.11)/p$, $3T/7$ and $3A/17$
+with weights $2/5,2/5,1/5$ is at most $S_*$. The logarithms cancel.
+The geometric mean bound and Lemma~\ref{tail:speed} now give
+\[
+ vT\le \frac{5.34p\cdot(7/3)}{4\cdot1.999\cdot0.999}
+ \sqrt{\frac{34}{3}\left(1+\frac4n\right)}
+ \frac{S_*^{5/2}}{\sqrt n}
+ <43.2\frac{S_*^{5/2}}{\sqrt n}<\frac13 .
+\]
+
+\paragraph{Integration over the starting point.}
+At fixed $\kappa$, the inverse
+$\kappa_0=(\kappa+1/0.64)e^{-0.64v\tau}-1/0.64$ decreases in $\tau$,
+so the admissible times form an interval. To see that $G_{\rm in}$ and
+$a\partial_aG_{\rm in}$ are measurable, list the eigenvalues of
+$A_\kappa^2$ by the min--max principle and restrict to $I$.
+Each spectral projection is a strong limit of continuous functions of
+$A_\kappa^2$ localized near the corresponding eigenvalue. The sums
+over two eigenspaces are squared Hilbert--Schmidt norms of coordinate
+blocks, hence measurable by truncating the coordinate multipliers
+and passing to the limit.
+The rank bound~\eqref{tail:rank}, the coordinate bound in the proof
+of Lemma~\ref{tail:speed} and $a\ge a_0>0$ give uniform bounds at
+fixed $n$ and $\Omega$. The full average and its width derivative are
+continuous by the trace representation. This justifies Fubini's theorem.
+If $[l,r]$ is a nonempty time interval and
+$\rho(\tau)=e^{-0.64v\tau}/0.02$, integration by parts gives
+\[
+ \left|\int_l^r\rho(\tau)a\partial_aG_{\rm out}(a_0e^\tau,\kappa)\,d\tau\right|
+ \le E_*\left(\rho(l)+\rho(r)-\int_l^r\rho'(\tau)\,d\tau\right)
+ \le 2E_*/0.02 .
+\]
+
+\paragraph{Endpoint coefficients.}
+With $\gamma=e^{0.64/3}-1$, the terminal displacement
+is bounded by $\gamma(\kappa_0+1/0.64)$. Therefore
+\[
+ \kappa(T)\le0.02+\gamma(0.02+1/0.64)<0.398,\qquad
+ \mathbb E(\kappa(T)-\kappa_0)\le\gamma(0.01+1/0.64)<0.376 .
+\]
+We use $\int_0^T a^{-1}\,d\tau\le1/a_0$ and
+\[
+ \frac{0.62 e^{-Z}}{a_0(n/2)^{1/4}\sqrt h}
+ =\frac{0.62}{0.056}e^{7/24}(S_*/20)^{1/2}(n/2)^{-5/28}<0.23 .
+\]
+The last expression decreases with $n$ since $1/10<5/28$.
+The coefficient of $H$ in~\eqref{tail:upper} is at most
+$1.001(2\cdot0.376+0.398^2/4)+40.8\cdot220/\sqrt{n/2}<0.84$.
+The remaining part of $40.8E_*$ is $40.8\cdot80h^2/n<0.001h$.
+
+At the initial width,
+$8c\sqrt{a_0/h}<0.001$ by monotonicity of $a_0/h$.
+The two lower bounds for the coefficients of $H$ and $h$ from
+the central interval follow from
+\[
+ 0.999^2(1-h/4)^2(1-0.02-0.02^2/12)>0.977,\qquad
+ 0.999(0.449-h)>0.448 .
+\]
+After substituting $a_0$ and $U$, the right and left tail coefficients
+are bounded respectively by
+\[
+ 4c\cdot1.52\sqrt{0.056}<0.275,\qquad
+ 4c\sqrt{0.056\cdot1.001\cdot1.52}\,(n/2)^{1/12}h^{1/3}<0.001 .
+\]
+For the tangent estimate, use
+$r^{1/j}\le (5/2)^{1/j}(1-1/j+2r/(5j))$ for $r\ge0$.
+The bounds $(5/2)^{1/2}<1.582$ and $(5/2)^{1/3}<1.358$ together
+with $(5/2)^{1/6}<1.165$ give a slope less than $1/8$ and an
+intercept less than $0.44$.
+
+\begingroup
+\small
+\pdfbookmark[0]{References}{references}
+\bibliographystyle{plain}
 \bibliography{references}
-}
+\endgroup
 \end{document}
