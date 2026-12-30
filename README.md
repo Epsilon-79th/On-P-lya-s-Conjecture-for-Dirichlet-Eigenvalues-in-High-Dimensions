@@ -22,9 +22,9 @@ $$
 
 In particular, $c_n>0.94365523$ for all $n\ge2$, and $c_n>0.95$ for $n=2$ and $n\ge7$. For $n\ge27$ we obtain $c_n>0.99$ with the explicit estimate
 
-$$
+```math
 1-c_n<\min\left\{0.01,\ n^{-4/3}e^{-n^{1/5}/12},\ \frac{12}{(n-9)^2}\right\}.
-$$
+```
 
 ## Individual bounds
 
